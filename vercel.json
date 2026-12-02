@@ -4,7 +4,8 @@
     { "source": "/dialer", "destination": "/dialer/", "permanent": false },
     { "source": "/outreach", "destination": "/outreach/", "permanent": false },
     { "source": "/auction-demo", "destination": "/auction-demo/", "permanent": false },
-    { "source": "/ideas/", "destination": "/ideas", "permanent": false }
+    { "source": "/ideas/", "destination": "/ideas", "permanent": false },
+    { "source": "/ads/", "destination": "/ads", "permanent": false }
   ],
   "rewrites": [
     { "source": "/crm/", "destination": "https://groundwork-au-pipeline.vercel.app/" },
@@ -16,6 +17,8 @@
     { "source": "/stats", "destination": "https://gw-site.bibbinsazi.workers.dev/stats" },
     { "source": "/stats/:path*", "destination": "https://gw-site.bibbinsazi.workers.dev/stats/:path*" },
     { "source": "/ideas", "destination": "https://gw-ideas.bibbinsazi.workers.dev/ideas" },
-    { "source": "/ideas/:path*", "destination": "https://gw-ideas.bibbinsazi.workers.dev/ideas/:path*" }
+    { "source": "/ideas/:path*", "destination": "https://gw-ideas.bibbinsazi.workers.dev/ideas/:path*" },
+    { "source": "/ads", "destination": "https://gw-site.bibbinsazi.workers.dev/ads" },
+    { "source": "/ads/:path*", "destination": "https://gw-site.bibbinsazi.workers.dev/ads/:path*" }
   ]
 }
