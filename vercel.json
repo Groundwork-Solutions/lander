@@ -34,6 +34,11 @@
       "source": "/ebay",
       "destination": "/ebay/",
       "permanent": false
+    },
+    {
+      "source": "/filter",
+      "destination": "/filter/",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -92,6 +97,14 @@
     {
       "source": "/ebay/:path*",
       "destination": "https://gw-bots-home.tail273213.ts.net:8443/ebay/:path*"
+    },
+    {
+      "source": "/filter/",
+      "destination": "https://gw-bots-home.tail273213.ts.net:10000/filter/"
+    },
+    {
+      "source": "/filter/:path*",
+      "destination": "https://gw-bots-home.tail273213.ts.net:10000/filter/:path*"
     }
   ]
 }
