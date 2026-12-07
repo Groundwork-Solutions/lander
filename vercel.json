@@ -39,6 +39,11 @@
       "source": "/filter",
       "destination": "/filter/",
       "permanent": false
+    },
+    {
+      "source": "/osim",
+      "destination": "/osim/",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -105,6 +110,14 @@
     {
       "source": "/filter/:path*",
       "destination": "https://gw-bots-home.tail273213.ts.net:10000/filter/:path*"
+    },
+    {
+      "source": "/osim/",
+      "destination": "https://groundwork-osim.vercel.app/"
+    },
+    {
+      "source": "/osim/:path*",
+      "destination": "https://groundwork-osim.vercel.app/:path*"
     }
   ]
 }
