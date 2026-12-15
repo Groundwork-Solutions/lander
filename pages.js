@@ -36,6 +36,10 @@ const PAGES = {
     title: 'About us',
     desc: 'Groundwork is a team of engineers that works as the AI department for consulting and recruiting firms. How we work, what we need from you, and how we look after your data.',
   },
+  'custom-build': {
+    title: 'Custom build',
+    desc: 'Need something more specific? We consult and take on one-off builds for consulting and recruiting firms: integrations, data moves, reports, internal tools and AI workflows, quoted per job before any work starts.',
+  },
   contact: {
     title: 'Contact',
     desc: 'Tell us how your firm works and what slows the team down. We reply within one business day.',
@@ -46,6 +50,7 @@ const NAV = [
   ['recruiting', 'Recruiting'],
   ['consulting', 'Consulting'],
   ['custom-crm', 'Custom CRM'],
+  ['custom-build', 'Custom build'],
   ['pricing', 'Pricing'],
   ['about', 'About'],
 ];
