@@ -654,3 +654,40 @@ footer{background:var(--frame);border-top:0}
 .foot nav{color:var(--ink-muted)}
 :focus-visible{outline-color:var(--brand)}
 .skip{background:var(--ink)}
+
+/* 2026-12-15: consulting and recruiting focus. Custom CRM example card and seat pricing. */
+.crm{padding:20px 20px 22px;display:flex;flex-direction:column;gap:16px}
+.crm-top{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--hair)}
+.crm-top .logo-mark{width:32px;height:32px;border-radius:10px;background:var(--ink)}
+.crm-top b{display:block;font-size:14px}
+.crm-top small{display:block;font-size:12px;color:var(--ink-muted)}
+.crm-top .pill{margin-left:auto}
+.crm-rec{display:flex;flex-direction:column;gap:14px}
+.crm-who{display:flex;align-items:center;gap:12px}
+.crm-who b{display:block;font-size:15px}
+.crm-who small{display:block;font-size:12.5px;color:var(--ink-muted)}
+.crm-av{width:40px;height:40px;border-radius:50%;background:#e3f3ef;color:var(--brand-deep);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.crm-stages{display:flex;flex-wrap:wrap;gap:6px}
+.crm-stages span{font-size:11.5px;font-weight:500;padding:4px 10px;border-radius:999px;background:var(--canvas);color:var(--ink-faint);border:1px solid var(--hair)}
+.crm-stages .on{color:var(--ink-muted)}
+.crm-stages .now{background:var(--brand);color:#fff;border-color:var(--brand)}
+.crm-log{display:flex;flex-direction:column;border:1px solid var(--hair);border-radius:14px;overflow:hidden}
+.crm-log div{display:grid;grid-template-columns:54px 1fr;gap:10px;padding:10px 14px;font-size:13px;border-top:1px solid var(--hair)}
+.crm-log div:first-child{border-top:0}
+.crm-log time{font-family:var(--mono);font-size:11px;color:var(--ink-faint);padding-top:2px}
+.crm-log span{color:var(--ink-soft)}
+.crm-conn{display:flex;flex-direction:column;gap:10px;padding-top:4px}
+.crm-tools{display:flex;flex-wrap:wrap;gap:6px}
+.crm-tools span{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:5px 11px;border-radius:999px;background:#fff;border:1px solid var(--hair);color:var(--ink-soft)}
+.crm-tools span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--positive)}
+
+.build-fee{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:#fff;border:1px solid var(--hair);border-radius:28px;padding:28px;margin-bottom:16px;box-shadow:var(--shadow-lift)}
+.build-fee > div:first-child{display:flex;flex-direction:column;gap:8px;max-width:560px}
+.price{display:flex;align-items:baseline;gap:8px}
+.price b{font-family:var(--display);font-weight:600;font-size:clamp(2.2rem,4vw,2.9rem);letter-spacing:-.03em;line-height:1;color:var(--ink)}
+.price span{font-size:.9375rem;color:var(--ink-muted)}
+.plan-card .price{margin:6px 0 2px}
+.plan-card.hot .price b{color:var(--brand)}
+.included{margin-top:16px;background:#eef6f4;border:1px solid #d4e9e4;border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.included .checks{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 32px;margin:0;width:100%}
+@media (max-width:700px){.included .checks{grid-template-columns:1fr}}

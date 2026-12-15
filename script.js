@@ -23,72 +23,74 @@
 
   // ── conversation scripts: [speaker, text]. them = person, ai = agent, sys = status line
   var SCRIPTS = {
-    rec: [
-      ['sys','Incoming call · Sun 7:40pm'],
-      ['them','Hi, water is coming through my kitchen ceiling. Can someone come out?'],
-      ['ai','I can help. Is it still running, or have you shut off the main?'],
-      ['them','Shut it off. It stopped.'],
-      ['ai','Good. I have a tech at 8am tomorrow, or an emergency visit tonight for $189. Which works?'],
-      ['them','8am is fine.'],
-      ['cal',{day:'Mon, Sep 28',rows:[['7am','Water heater swap','Dave'],['8am','Ceiling leak · 12 Birch Ln','Mike',1],['9am']]}],
-      ['ai','You’re booked for 8am. Mike will text when he’s on the way.'],
-      ['ok','✓ Added to calendar · summary texted to owner']
+    crm: [
+      ['them','Who on the VP Finance search haven’t we spoken to this week?'],
+      ['sys','Checked CRM · Gmail · calendar · call notes'],
+      ['ai','3 of 8. Priya Shah hasn’t replied since Monday, Tom Walsh missed Tuesday’s call, and Ana Ruiz is waiting on the salary range.'],
+      ['them','Draft a nudge for all three.'],
+      ['ai','Done. Three drafts in your outbox, each picking up where you left off.'],
+      ['ok','✓ Logged on each record']
+    ],
+    screen: [
+      ['sys','New applicant · Senior Accountant · Boston'],
+      ['ai','Hi Maya, thanks for applying. Three quick questions: are you a CPA, how many years in audit, and are you open to hybrid in Boston?'],
+      ['them','Yes CPA, 6 years at a Big 4 firm, and hybrid is great.'],
+      ['sys','Scored 88 against the brief'],
+      ['ai','Great fit. Jess on our team can speak Thursday at 11 or 3. Which suits you?'],
+      ['them','11 works'],
+      ['cal',{day:'Thu, Dec 17',rows:[['10am','Client call · Hartwell','Jess'],['11am','Screen · Maya Chen, CPA','Jess',1],['12pm']]}],
+      ['ok','✓ Booked · CV and answers on her record']
     ],
     book: [
-      ['them','Any chance Thursday afternoon for the furnace tune-up?'],
-      ['ai','Thursday works. I have 2:00 or 4:30. Which is better?'],
-      ['them','2 please'],
-      ['cal',{day:'Thu, Oct 1',rows:[['1pm','Boiler service','Ray'],['2pm','Furnace tune-up · 14 Oak St','Ray',1],['3pm']]}],
-      ['ai','You’re booked Thu 2:00pm. I’ll text a reminder Wednesday evening.'],
-      ['ok','✓ Added to calendar · reminder queued']
-    ],
-    tix: [
-      ['them','Where’s my order? #48812'],
-      ['sys','Read order history + shipping policy'],
-      ['ai','Hi Sam, it shipped Monday with UPS and arrives tomorrow by 7pm. Tracking is below.'],
-      ['them','Perfect, thanks!'],
-      ['ok','✓ Ticket closed in 90 seconds']
+      ['them','Can we see Daniel again next week? Tuesday or Wednesday afternoon.'],
+      ['sys','Checked Daniel’s availability · your calendar'],
+      ['ai','Daniel is free Tuesday 2:00 or Wednesday 3:30. Shall I lock in Tuesday?'],
+      ['them','Tuesday please'],
+      ['cal',{day:'Tue, Dec 22',rows:[['1pm','Intake · Corbin Legal','You'],['2pm','2nd interview · Daniel Park','Client',1],['3pm']]}],
+      ['ai','Booked. Invites with the video link are with you and Daniel.'],
+      ['ok','✓ Stage moved to second interview']
     ],
     lead: [
-      ['them','Find more companies like our three best accounts.'],
-      ['sys','Searching 3 counties · checking contacts'],
-      ['leads',{title:'12 matches',meta:'top 3 shown',rows:[
-        ['Ridgeline Property Mgmt','40 rentals · Dana Kim, Ops','Hiring maintenance lead','#2d6a73'],
-        ['Summit HOA Services','12 communities · Raj Patel, GM','Won new contract','#7a4bb0'],
-        ['Blue Oak Apartments','220 units · Lisa Moreno, Owner','Opened 2nd site','#2f6fd6']]}],
-      ['ai','Top pick is Ridgeline. They just posted a maintenance job, so the opener mentions it.'],
-      ['mail',{to:'dana@ridgelinepm.com',subject:'Your maintenance lead opening',body:'Hi Dana, saw Ridgeline is <mark>hiring a maintenance lead</mark> for its 40 rentals. While you look, we can cover after-hours calls for your tenants…'}],
-      ['ai','Queue all 12 for tomorrow morning?'],
+      ['them','Find firms like our three best clients that are hiring right now.'],
+      ['sys','Checked job posts, news and funding · verifying contacts'],
+      ['leads',{title:'14 matches',meta:'top 3 shown',rows:[
+        ['Harbor Logistics','600 staff · Dana Kim, VP People','Posted 4 finance roles','#2d6a73'],
+        ['Summit Health Partners','3 clinics · Raj Patel, COO','Opened a new site','#7a4bb0'],
+        ['Blue Oak Capital','80 staff · Lisa Moreno, CFO','Raised a new fund','#2f6fd6']]}],
+      ['ai','Top pick is Harbor. They posted four finance roles this month, so the opener mentions it.'],
+      ['mail',{label:'Draft opener',count:'1 of 14',to:'dana@harborlogistics.com',subject:'Your finance hiring',body:'Hi Dana, saw Harbor has <mark>four finance roles open</mark> right now. We place senior finance people in logistics, and have two candidates you might want to meet…'}],
+      ['ai','Send all 14 tomorrow at 9am?'],
       ['them','Yes, queue them.'],
-      ['ok','✓ 12 openers scheduled for 9am']
+      ['ok','✓ 14 openers scheduled · logged in your CRM']
     ],
     inv: [
-      ['sys','New email from Ferguson · 1 PDF attached'],
-      ['doc',{name:'INV-88412.pdf',po:'PO #2207',more:'10 more lines match',rows:[
-        ['L7','1/2" PEX, 100 ft','6','6'],
-        ['L8','SharkBite couplings','30','30'],
-        ['L9','3/4" copper elbows','40','24'],
-        ['L10','Pipe insulation','12','12']]}],
-      ['ai','13 of 14 lines match. Line 9 bills 40 elbows, but you ordered 24. That\u2019s $38.40 extra.'],
-      ['them','Good catch. Post the rest, I’ll call them about line 9.'],
-      ['ai','Posted to QuickBooks. Line 9 is held with a note.'],
-      ['ok','✓ Posted · 1 exception']
+      ['sys','Week ending Dec 11 · 4 timesheets in'],
+      ['doc',{name:'Timesheets · Week 50',po:'SOW limits',cols:['Hours','Limit'],more:'12 more consultants match',rows:[
+        ['MK','M. Kaplan · Acme rollout','40','40'],
+        ['JL','J. Lee · Acme rollout','38','38'],
+        ['RN','R. Nair · Delta audit','46','40'],
+        ['SO','S. Ortiz · Delta audit','32','32']]}],
+      ['ai','15 of 16 match. Raj Nair billed 46 hours on Delta, but the SOW caps him at 40.'],
+      ['them','Invoice the rest. I’ll ask Delta to approve the extra 6.'],
+      ['ai','Invoices sent. Raj’s week is held with a note.'],
+      ['ok','✓ 15 invoiced · 1 held']
+    ],
+    notes: [
+      ['sys','Call ended · Corbin Legal intake · 32 min'],
+      ['ai','Notes saved to Corbin Legal: two associate roles, litigation, start by March, fee agreed at 22%.'],
+      ['sys','Created 2 roles · set next steps'],
+      ['ai','Follow-up email drafted with the role summary and fee terms for your OK.'],
+      ['them','Looks good, send it.'],
+      ['ok','✓ Sent · reminder set for Friday']
     ],
     sup: [
       ['sys','Sat 11:42pm · message to your engineers'],
-      ['them','The booking bot just sent a customer last week’s address.'],
+      ['them','Interview invites just went out with last week’s video link.'],
       ['ai','On it. Checking the logs now.'],
-      ['sys','Cause found · the calendar app renamed a field today'],
-      ['ai','Fixed. 2 bookings were affected. Both customers have been re-sent the right address.'],
+      ['sys','Cause found · Zoom changed how it returns links today'],
+      ['ai','Fixed. 2 invites were affected. Both candidates and the client have the right link now.'],
       ['them','That was quick, thank you.'],
       ['ok','✓ Ticket closed in 18 min · in your monthly report']
-    ],
-    kb: [
-      ['them','What’s the warranty on the RX-40?'],
-      ['sys','Searched manuals + price lists'],
-      ['ai','3 years parts, 1 year labour. Source: RX-40 manual, page 14.'],
-      ['them','Does that cover the pump?'],
-      ['ai','Yes. The pump is listed under parts, same page, section 2.']
     ]
   };
 
@@ -116,14 +118,14 @@
     }
     if (kind === 'mail'){
       d.className = 'xcard mail';
-      d.innerHTML = '<div class="x-h"><svg><use href="#i-inbox"/></svg>Draft opener<span>1 of 12</span></div>' +
+      d.innerHTML = '<div class="x-h"><svg><use href="#i-inbox"/></svg>' + (text.label || 'Draft opener') + '<span>' + (text.count || '1 of 12') + '</span></div>' +
         '<div class="to"><span>To</span><b>' + text.to + '</b><span>Subject</span><b>' + text.subject + '</b></div><p>' + text.body + '</p>';
       return d;
     }
     if (kind === 'doc'){
       d.className = 'xcard doc';
       var g = '<span class="scan"></span><div class="x-h"><svg><use href="#i-doc"/></svg>' + text.name + '<span>vs ' + text.po + '</span></div>' +
-        '<div class="drow head"><span>#</span><span>Item</span><span class="n">Billed</span><span class="n">PO</span><span></span></div>';
+        '<div class="drow head"><span>#</span><span>Item</span><span class="n">' + ((text.cols||[])[0] || 'Billed') + '</span><span class="n">' + ((text.cols||[])[1] || 'PO') + '</span><span></span></div>';
       text.rows.forEach(function(r, i){
         var bad = r[3] !== r[2];
         g += '<div class="drow' + (bad ? ' flag' : '') + '" style="--k:' + i + '"><code>' + r[0] + '</code><span>' + r[1] + '</span>' +
@@ -200,14 +202,14 @@
   // ── hero dashboard: a week of work from the client's Groundwork team
   // [colour, icon, what happened, detail, pill class, pill text, kpi to bump, by how much]
   var POOL = [
-    ['brand','i-check','Went live','Missed-call text-back, watched by us','p-done','Live','wf',1],
-    ['jade','i-shield','Fixed','Booking app changed its API, workflow updated','p-done','Fixed',null,0],
-    ['flame','i-inbox','Your ticket','Change the wording on quote follow-ups','p-done','Done','hrs',2],
-    ['blue','i-chat','Weekly call','New idea: reorder alerts from stock levels','p-hand','Priced','hrs',3],
-    ['teal','i-doc','Report','Morning sales brief sent to the owner','p-done','Sent','hrs',1],
-    ['brand','i-check','Went live','Supplier invoices checked against POs','p-done','Live','wf',1],
+    ['brand','i-check','Went live','Applicant screening for the Boston roles','p-done','Live','wf',1],
+    ['jade','i-shield','Fixed','Calendar app changed its API, scheduling updated','p-done','Fixed',null,0],
+    ['flame','i-inbox','Your ticket','Add a "client feedback" field to candidates','p-done','Done','hrs',2],
+    ['blue','i-chat','Weekly call','New idea: weekly pipeline email to each client','p-hand','Priced','hrs',3],
+    ['teal','i-doc','Report','Monday pipeline summary sent to the partners','p-done','Sent','hrs',1],
+    ['brand','i-check','Went live','Timesheets checked against every SOW','p-done','Live','wf',1],
     ['jade','i-shield','Monitoring','All workflows healthy, 0 open issues','p-done','OK','hrs',2],
-    ['amber','i-target','Spec ready','Lead research workflow, waiting for your yes','p-you','Your call',null,0]
+    ['amber','i-target','Spec ready','Business development workflow, waiting for your yes','p-you','Your call',null,0]
   ];
   var feed = document.getElementById('feed');
   var K = {wf: document.getElementById('k-wf'), hrs: document.getElementById('k-hrs')};
@@ -307,24 +309,24 @@
   // Side notes, keyed by each card's conversation id (data-s). Every line restates
   // or narrows something the card copy already says.
   var NOTES = {
-    rec:  {does:['Answers on the first ring, day or night','Qualifies the caller','Books real jobs into your calendar'],
-           back:'Big quotes and anything outside your rules get texted to you with a summary.',
-           tools:'Your existing number · SMS · Google Calendar'},
-    book: {does:['Takes requests by text, email or web','Checks real availability first','Confirms, reminds and reschedules'],
-           back:'Anything it can’t fit without breaking a rule you set comes to you.',
-           tools:'Google · Outlook · Calendly'},
-    tix:  {does:['Finds the answer in your docs and order history','Replies in your voice','Logs every action it takes'],
-           back:'Refunds over your limit and the hard cases go to a person.',
-           tools:'Gmail · Outlook · help desks'},
-    lead: {does:['Finds companies like your best customers','Verifies the contact','Drafts the opener'],
-           back:'You see the list and the drafts. You decide who hears from you.',
-           tools:'Slack · HubSpot'},
-    inv:  {does:['Reads invoices and POs','Checks them against what you expected','Posts the ones that match'],
-           back:'Only what’s wrong, flagged line by line.',
-           tools:'Accounts inbox · QuickBooks'},
-    kb:   {does:['Pricing rules and warranty terms','Which vendor, which part','Answered from your own files, source cited'],
-           back:'Questions your files don’t cover go to the person who knows.',
-           tools:'Teams · Slack · your own files'}
+    crm:    {does:['Candidates, clients, roles and engagements','Kept current from email, calendar and calls','Answers questions about your own pipeline'],
+             back:'You decide what it sends. Drafts wait for your OK.',
+             tools:'Gmail · Outlook · your ATS · Slack'},
+    screen: {does:['Asks your screening questions','Scores each answer against the brief','Books the good ones with a recruiter'],
+             back:'Borderline applicants come to a person with the answers attached.',
+             tools:'Text · email · job boards · your CRM'},
+    book:   {does:['Matches candidate and client calendars','Sends invites with the video link','Handles every reschedule'],
+             back:'Anything that clashes with a rule you set comes to you.',
+             tools:'Google · Outlook · Zoom · Teams'},
+    lead:   {does:['Spots companies hiring, growing or changing','Verifies the right contact','Drafts an opener you approve'],
+             back:'You see the list and the drafts. You decide who hears from you.',
+             tools:'Slack · your CRM · email'},
+    inv:    {does:['Reads every timesheet','Checks it against the contract or SOW','Invoices the ones that match'],
+             back:'Only what doesn’t match, flagged line by line.',
+             tools:'Billing inbox · QuickBooks · Xero'},
+    notes:  {does:['Writes notes on the right record','Creates roles and next steps','Drafts the follow-up email'],
+             back:'Nothing goes to a client or candidate without your OK.',
+             tools:'Zoom · Teams · your CRM'}
   };
 
   function mod(n, m){ return ((n % m) + m) % m; }
