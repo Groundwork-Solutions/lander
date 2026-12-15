@@ -1093,11 +1093,11 @@ footer .logo{color:#fff}
 .wk-ex{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);border:1px solid var(--hair);border-radius:999px;padding:2px 8px}
 .wk-all{margin-left:auto;font:600 12.5px var(--sans);color:#fff;background:var(--brand);border:0;border-radius:10px;padding:8px 12px;cursor:pointer;transition:background .15s}
 .wk-all:hover{background:var(--brand-deep)}
-.wk-grid{display:grid;grid-template-columns:22px repeat(5,1fr);gap:4px;touch-action:none}
+.wk-grid{display:grid;grid-template-columns:22px repeat(5,1fr);gap:4px;touch-action:none;container-type:inline-size}
 .wk-d{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink-faint);text-align:center;padding-bottom:2px}
 .wk-h{font-family:var(--mono);font-size:10px;color:var(--ink-faint);display:flex;align-items:center}
-.wk-t{position:relative;display:block;height:30px;padding:0;border:0;background:none;perspective:500px;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.wk-t .f,.wk-t .b{position:absolute;inset:0;border-radius:7px;display:flex;align-items:center;padding:0 7px;font-size:10.5px;font-weight:600;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:transform .6s cubic-bezier(.3,1.35,.5,1) var(--dl,0ms),background .2s}
+.wk-t{position:relative;display:block;height:32px;padding:0;border:0;background:none;perspective:500px;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wk-t .f,.wk-t .b{position:absolute;inset:0;border-radius:7px;display:flex;align-items:center;padding:0 clamp(3px,1.2cqi,6px);font-size:clamp(8px,2.45cqi,10.5px);font-weight:600;line-height:1.08;white-space:normal;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:transform .6s cubic-bezier(.3,1.35,.5,1) var(--dl,0ms),background .2s}
 .wk-t .f{background:#eceef3;color:#6c6c71}
 .wk-t:hover .f{background:#e1e4ec}
 .wk-t .b{background:var(--brand);color:#fff;transform:rotateX(180deg)}

@@ -572,6 +572,14 @@
                'lead prospecting','ATS sync','client reports','proposal drafts','timesheet checks',
                'placement billing','call notes','next big idea'];
   var i = 0;
+  // Azi 2026-12-15 "these dont fit": a long phrase shrinks until it fits its line instead of being cut off.
+  function fit(w){
+    w.style.fontSize = '';
+    var room = box.clientWidth, need = w.scrollWidth;
+    if (room && need > room) w.style.fontSize = (Math.floor(room / need * 100) / 100 - 0.01) + 'em';
+  }
+  var first = box.querySelector('.rot-w'); if (first) fit(first);
+  window.addEventListener('resize', function(){ var w = box.querySelector('.rot-w:not(.out)'); if (w) fit(w); });
   setInterval(function(){
     if (document.hidden) return;
     i = (i + 1) % WORDS.length;
@@ -580,6 +588,7 @@
     next.className = 'rot-w in';
     next.textContent = WORDS[i] + ',';
     box.appendChild(next);
+    fit(next);
     if (old){ old.classList.add('out'); setTimeout(function(){ old.remove(); }, 520); }
     setTimeout(function(){ next.classList.remove('in'); }, 30);
   }, 2300);
