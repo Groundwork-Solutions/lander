@@ -46,7 +46,7 @@ module.exports = async function handler(req, res) {
   const key = process.env.RESEND_API_KEY;
   if (!key) {
     console.error('contact: RESEND_API_KEY is not set');
-    return res.status(500).json({ ok: false, error: 'The form is not connected yet. Please email us instead.' });
+    return res.status(500).json({ ok: false, error: 'The form is not connected yet. Please email azi@trygroundworksolutions.com instead.' });
   }
 
   const rows = [
@@ -76,11 +76,11 @@ module.exports = async function handler(req, res) {
     });
     if (!r.ok) {
       console.error('contact: Resend responded', r.status, await r.text());
-      return res.status(502).json({ ok: false, error: 'We could not send that just now. Please email us instead.' });
+      return res.status(502).json({ ok: false, error: 'We could not send that just now. Please email azi@trygroundworksolutions.com instead.' });
     }
     return res.status(200).json({ ok: true });
   } catch (e) {
     console.error('contact: send failed', e);
-    return res.status(502).json({ ok: false, error: 'We could not send that just now. Please email us instead.' });
+    return res.status(502).json({ ok: false, error: 'We could not send that just now. Please email azi@trygroundworksolutions.com instead.' });
   }
 };
