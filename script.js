@@ -588,7 +588,7 @@
 /* ── Page polish: sections rise in gently as they scroll into view. Skipped under reduced motion. */
 (function(){
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var sel = '.s-head, .pipe li, .feat, .firm, .col, .stepcard, .plan-card, .build-fee, .included, .split-copy, .split > .card, .teaser, .faq details, .term, .stat, .side-card, .ptable-wrap, .closer';
+  var sel = '.s-head, .pipe li, .feat, .firm, .col, .stepcard, .plan-card, .build-fee, .included, .split-copy, .split > .card, .teaser, .per-job, .faq details, .term, .stat, .side-card, .ptable-wrap, .closer';
   var items = Array.prototype.filter.call(document.querySelectorAll(sel), function(n){ return !n.closest('#ring, .hero, .page-hero'); });
   if ('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(es){
