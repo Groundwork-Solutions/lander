@@ -1126,3 +1126,14 @@ footer .logo{color:#fff}
   .wk-out b{font-size:1.4rem}
 }
 @media (prefers-reduced-motion:reduce){.wk-t .f,.wk-t .b{transition:none}}
+
+/* per-job consulting and quotes (pricing page block, home pricing line) */
+.per-job{margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:clamp(24px,3.4vw,36px);border-radius:18px;background-color:var(--ink);background-image:var(--blueprint);background-size:56px 56px;color:#fff}
+.per-job > div{display:flex;flex-direction:column;gap:8px;max-width:620px}
+.per-job .eyebrow{color:var(--brand-light)}
+.per-job .h3{color:#fff;font-size:clamp(1.35rem,2.2vw,1.7rem)}
+.per-job .body{color:var(--on-dark);margin:0}
+.per-job .btn{background:#fff;color:var(--ink)}
+.per-job .btn:hover{background:var(--brand-tint)}
+.per-job-line{margin:6px 0 0;font-size:.95rem;color:var(--ink-muted)}
+.per-job-line a{color:var(--brand);font-weight:600;border-bottom:1px solid rgba(27,68,224,.35)}

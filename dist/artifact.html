@@ -1132,6 +1132,17 @@ footer .logo{color:#fff}
 }
 @media (prefers-reduced-motion:reduce){.wk-t .f,.wk-t .b{transition:none}}
 
+/* per-job consulting and quotes (pricing page block, home pricing line) */
+.per-job{margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:clamp(24px,3.4vw,36px);border-radius:18px;background-color:var(--ink);background-image:var(--blueprint);background-size:56px 56px;color:#fff}
+.per-job > div{display:flex;flex-direction:column;gap:8px;max-width:620px}
+.per-job .eyebrow{color:var(--brand-light)}
+.per-job .h3{color:#fff;font-size:clamp(1.35rem,2.2vw,1.7rem)}
+.per-job .body{color:var(--on-dark);margin:0}
+.per-job .btn{background:#fff;color:var(--ink)}
+.per-job .btn:hover{background:var(--brand-tint)}
+.per-job-line{margin:6px 0 0;font-size:.95rem;color:var(--ink-muted)}
+.per-job-line a{color:var(--brand);font-weight:600;border-bottom:1px solid rgba(27,68,224,.35)}
+
 </style>
 
 <a class="skip" href="#main">Skip to content</a>
@@ -1424,7 +1435,7 @@ footer .logo{color:#fff}
 <section class="s canvas" id="plans">
   <div class="wrap">
     <div class="teaser">
-      <div><span class="eyebrow">Pricing</span><h2 class="h2">No build fee. <span class="accent">From $350 a seat a month.</span></h2><p class="lead">Building, support, changes and maintenance all included. The more seats, the less each one costs.</p></div>
+      <div><span class="eyebrow">Pricing</span><h2 class="h2">No build fee. <span class="accent">From $350 a seat a month.</span></h2><p class="lead">Building, support, changes and maintenance all included. The more seats, the less each one costs.</p><p class="per-job-line">Looking for something else, or more specific? We consult and quote per job. <a href="/contact/">Get a quote</a></p></div>
       <a class="btn btn-ink btn-lg" href="/pricing/">See pricing<svg><use href="#i-arrow"/></svg></a>
     </div>
   </div>
@@ -2063,7 +2074,7 @@ footer .logo{color:#fff}
 /* ── Page polish: sections rise in gently as they scroll into view. Skipped under reduced motion. */
 (function(){
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var sel = '.s-head, .pipe li, .feat, .firm, .col, .stepcard, .plan-card, .build-fee, .included, .split-copy, .split > .card, .teaser, .faq details, .term, .stat, .side-card, .ptable-wrap, .closer';
+  var sel = '.s-head, .pipe li, .feat, .firm, .col, .stepcard, .plan-card, .build-fee, .included, .split-copy, .split > .card, .teaser, .per-job, .faq details, .term, .stat, .side-card, .ptable-wrap, .closer';
   var items = Array.prototype.filter.call(document.querySelectorAll(sel), function(n){ return !n.closest('#ring, .hero, .page-hero'); });
   if ('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(es){
