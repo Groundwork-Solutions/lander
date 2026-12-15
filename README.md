@@ -39,17 +39,23 @@ bots. `python3 -m http.server` can't run the function; use `vercel dev` to test 
 
 ## Design system
 
-Light-only, white page with a cool grey canvas band. Loosely inspired by crewplatforms.com,
-but with Groundwork's own brand blue, type and layout.
+Light-only. Restyled 2026-12-15 after finterest.com: a soft grey frame (header and footer)
+with the page as one rounded white sheet, a centered hero with an email box, pill buttons,
+teal mono section labels, and headings whose second half is in the accent colour. The new
+look is one layer at the end of `styles.css`; the older rules above it are still the base.
 
-| role            | value                                   |
-| --------------- | --------------------------------------- |
-| brand           | `#1b44e0` (buttons, links, closing CTA) |
-| ink / muted     | `#0f1012` / `#6c6c71`                    |
-| canvas          | `#f4f5f8`                                |
-| display type    | Bricolage Grotesque                      |
-| body type       | Hanken Grotesk                           |
-| mono labels     | IBM Plex Mono                            |
+| role            | value                                            |
+| --------------- | ------------------------------------------------ |
+| accent          | `#08806f` (links, labels, heading accents)       |
+| main button     | gradient `#0fa58d` → `#0e7fa8`                   |
+| ink / muted     | `#0a1614` / `#4b5a57`                            |
+| frame / canvas  | `#ecf0ef` / `#f5f8f7`                            |
+| display type    | Inter Tight                                      |
+| body type       | Inter                                            |
+| mono labels     | system mono (ui-monospace)                       |
+
+The hero email box doesn't send anything itself: it copies the email into the contact form
+at the bottom and moves the visitor there, so one form still sends every enquiry.
 
 Each agent has an accent colour (receptionist clay, booking blue, ticket support moss,
 lead finder plum, invoices ochre, knowledge teal), set inline on its card as `--acc`,
