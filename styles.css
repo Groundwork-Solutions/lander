@@ -1137,3 +1137,11 @@ footer .logo{color:#fff}
 .per-job .btn:hover{background:var(--brand-tint)}
 .per-job-line{margin:6px 0 0;font-size:.95rem;color:var(--ink-muted)}
 .per-job-line a{color:var(--brand);font-weight:600;border-bottom:1px solid rgba(27,68,224,.35)}
+
+/* WhatsApp add-on row (pricing page) */
+.addon{margin-top:16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 22px;border-radius:18px;background:#fff;border:1px solid var(--hair)}
+.addon > div{flex:1;min-width:240px;display:flex;flex-direction:column;gap:3px}
+.addon b{font-family:var(--display);font-weight:600;letter-spacing:-.02em;font-size:1.08rem}
+.addon p{margin:0;color:var(--ink-muted);font-size:.95rem}
+.addon > a{display:inline-flex;align-items:center;gap:6px;color:var(--brand);font-weight:600;white-space:nowrap}
+.addon > a svg{width:16px;height:16px}
