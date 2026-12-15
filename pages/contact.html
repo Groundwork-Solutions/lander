@@ -1,0 +1,31 @@
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Contact</span>
+    <h1 class="display">Tell us how your firm works. <span class="accent">We'll show you what to build first.</span></h1>
+    <p class="lead">Fill this in and we reply within one business day. Or book a call and talk it through.</p>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap contact-wrap">
+    <form class="contact" id="contact" action="/api/contact" method="post" novalidate>
+        <div class="f-grid">
+          <label>Name<input name="name" autocomplete="name" required maxlength="120"></label>
+          <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+          <label>Company<input name="company" autocomplete="organization" maxlength="160"></label>
+          <label>Company size<select name="size"><option value="">Choose…</option><option>1–10</option><option>11–50</option><option>51–200</option><option>201–1,000</option><option>1,000+</option></select></label>
+          <label class="wide">What do you want built?<textarea name="message" rows="4" required maxlength="5000" placeholder="Your CRM, sourcing, scheduling, timesheets, or the work that eats your week. Not sure yet? Tell us about the firm."></textarea></label>
+          <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <div class="f-foot">
+          <button type="submit" class="btn btn-ink btn-lg">Send<svg><use href="#i-arrow"/></svg></button>
+          <p class="f-status" id="contact-status" role="status" aria-live="polite">We reply within one business day.</p>
+        </div>
+      </form>
+    <aside class="contact-side">
+      <div class="side-card"><span class="ic"><svg><use href="#i-cal"/></svg></span><h3 class="h3">Prefer to talk?</h3><p class="body">Book a kickoff call. We'll map where your team's hours go and price each idea in dollars and hours.</p><a class="btn btn-ink" href="https://calendar.app.google/C2f3wrVxgt5ZZfZe9">Book a call<svg><use href="#i-arrow"/></svg></a></div>
+      <div class="side-card"><span class="ic"><svg><use href="#i-inbox"/></svg></span><h3 class="h3">Email us</h3><p class="body"><a href="mailto:dothan@trygroundworksolutions.com">dothan@trygroundworksolutions.com</a></p></div>
+      <div class="side-card"><span class="ic"><svg><use href="#i-clock"/></svg></span><h3 class="h3">What happens next</h3><p class="body">We read it, ask anything we need, and come back with what we'd build first and what it would save.</p></div>
+    </aside>
+  </div>
+</section>

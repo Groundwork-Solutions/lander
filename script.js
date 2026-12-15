@@ -209,7 +209,7 @@
     ['teal','i-doc','Report','Monday pipeline summary sent to the partners','p-done','Sent','hrs',1],
     ['brand','i-check','Went live','Timesheets checked against every SOW','p-done','Live','wf',1],
     ['jade','i-shield','Monitoring','All workflows healthy, 0 open issues','p-done','OK','hrs',2],
-    ['amber','i-target','Spec ready','Business development workflow, waiting for your yes','p-you','Your call',null,0]
+    ['amber','i-target','Spec ready','Client acquisition workflow, waiting for your yes','p-you','Your call',null,0]
   ];
   var feed = document.getElementById('feed');
   var K = {wf: document.getElementById('k-wf'), hrs: document.getElementById('k-hrs')};
@@ -557,5 +557,237 @@
     form.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'});
     var next = v ? form.elements.name : form.elements.email;
     if (next) setTimeout(function(){ next.focus({preventScroll: true}); }, 450);
+  });
+})();
+
+/* Hero headline: "We build ___ for consulting and recruiting firms." The middle
+   line cycles through what we build, ending on "whatever you need". It sits on
+   its own line so changing its width never pushes the other words around.
+   Reduced motion: stays on the first phrase. */
+(function(){
+  var box = document.getElementById('rot');
+  if (!box) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var WORDS = ['custom CRMs','candidate sourcing','CV screening','interview scheduling','ATS integrations',
+               'client reports','call notes','proposal drafts','research briefs','timesheet checks',
+               'placement billing','knowledge search','lead prospecting','client acquisition','whatever you need'];
+  var i = 0;
+  setInterval(function(){
+    if (document.hidden) return;
+    i = (i + 1) % WORDS.length;
+    var old = box.querySelector('.rot-w');
+    var next = document.createElement('span');
+    next.className = 'rot-w in';
+    next.textContent = WORDS[i];
+    box.appendChild(next);
+    if (old){ old.classList.add('out'); setTimeout(function(){ old.remove(); }, 520); }
+    setTimeout(function(){ next.classList.remove('in'); }, 30);
+  }, 2300);
+})();
+
+/* ── Connection map: the firm's CRM in the middle, its tools floating around it.
+   Data pulses flow from each tool into the CRM. Visitors can drag a tool (it
+   springs back when let go, with whatever fling they gave it), click a tool to
+   send a burst and see what that connection does, or click the centre to sync
+   everything at once. Any element with class "net" gets one; data-set picks
+   the tool list. Reduced motion: no floating or automatic pulses, still clickable. */
+(function(){
+  var nets = document.querySelectorAll('.net');
+  if (!nets.length) return;
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var T = {
+    gmail:['Gmail','#ea4335','Emails land on the right record by themselves','Email from Priya Shah logged on her record'],
+    outlook:['Outlook','#0a64d6','Every email logged, nobody types it twice','Reply from Dana Kim logged on Harbor Logistics'],
+    cal:['Calendar','#1a73e8','Meetings booked and synced both ways','Second interview booked, Tue 2:00'],
+    zoom:['Zoom','#2d8cff','Notes saved to the record after every call','Call notes saved to Corbin Legal'],
+    slack:['Slack','#7a3e8f','Ask your CRM anything, right in Slack','Pipeline question answered in #search-team'],
+    ats:['Your ATS','#2b4fe0','Candidates synced both ways, no double entry','Maya Chen moved to Screened'],
+    boards:['Job boards','#0e9f6e','Applicants pulled in and screened','14 new applicants pulled in'],
+    sign:['DocuSign','#d4a017','Offers and SOWs out for signature','Offer letter signed by Daniel Park'],
+    qb:['QuickBooks','#2ca01c','Invoices raised when the work is done','Placement fee invoiced to Blue Oak'],
+    xero:['Xero','#13b5ea','Invoices and payments matched','Payment matched to invoice 1042'],
+    drive:['Drive','#0f9d58','Files attached to the right client','Proposal v3 filed under Delta audit'],
+    teams:['Teams','#5059c9','Meetings and notes synced','Kickoff notes saved to Acme rollout'],
+    hub:['HubSpot','#ff7a59','Your existing CRM, kept in sync','12 contacts synced from HubSpot'],
+    time:['Harvest','#f36c00','Timesheets checked against the SOW','Week 50 timesheets checked, 1 held']
+  };
+  var SETS = {
+    home:['gmail','cal','ats','zoom','slack','boards','qb','sign','drive','outlook'],
+    recruiting:['ats','boards','gmail','cal','zoom','sign','qb','slack','outlook'],
+    consulting:['hub','gmail','cal','zoom','drive','time','qb','sign','slack','teams']
+  };
+
+  Array.prototype.forEach.call(nets, function(el){
+    var keys = SETS[el.getAttribute('data-set')] || SETS.home;
+    var NS = 'http://www.w3.org/2000/svg';
+    var gid = 'ng' + Math.random().toString(36).slice(2, 7);
+    el.innerHTML = '<svg class="net-lines" aria-hidden="true"><defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9db4ff"/><stop offset="1" stop-color="#c7a8ff"/></linearGradient><radialGradient id="' + gid + 'p"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#c7d4ff"/><stop offset="1" stop-color="#7a4fe3" stop-opacity="0"/></radialGradient></defs></svg>' +
+      '<button type="button" class="net-core" aria-label="Sync every tool"><span class="core-ring"></span><span class="core-ring r2"></span><svg class="core-mark"><use href="#i-root"/></svg><b>Your CRM</b><small>Click to sync</small></button>' +
+      '<div class="net-cap" aria-live="polite"><i></i><span>Drag a tool. Click one to see what it does.</span></div>';
+    var svg = el.querySelector('svg'), core = el.querySelector('.net-core'), cap = el.querySelector('.net-cap span'), capDot = el.querySelector('.net-cap i');
+    var W = 0, H = 0, cx = 0, cy = 0, mx = 0, my = 0, active = null, visible = true, hold = 0;
+    var nodes = keys.map(function(k, i){
+      var t = T[k];
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'net-node';
+      b.innerHTML = '<i style="background:' + t[1] + '">' + t[0].replace('Your ', '').charAt(0) + '</i><span>' + t[0] + '</span>';
+      b.setAttribute('aria-label', t[0] + ': ' + t[2]);
+      el.appendChild(b);
+      var path = document.createElementNS(NS, 'path');
+      path.setAttribute('stroke', 'url(#' + gid + ')');
+      svg.appendChild(path);
+      return {t:t, el:b, path:path, i:i, x:0, y:0, vx:0, vy:0, hx:0, hy:0, ph:Math.random()*6.28, depth:.5 + Math.random(), drag:null, w:0, h:0};
+    });
+    var pulses = [];
+
+    function layout(){
+      var r = el.getBoundingClientRect();
+      var first = !W;
+      W = r.width; H = r.height; cx = W/2; cy = H/2;
+      var small = W < 520, rx = W * (small ? .36 : .39), ry = H * (small ? .41 : .37), n = nodes.length;
+      nodes.forEach(function(o, i){
+        var a = -Math.PI/2 + i * 2*Math.PI/n + (i % 2 ? .12 : -.12);
+        var rr = i % 2 ? 1 : (small ? .8 : .86);
+        o.hx = cx + Math.cos(a) * rx * rr; o.hy = cy + Math.sin(a) * ry * rr;
+        o.w = o.el.offsetWidth; o.h = o.el.offsetHeight;
+        if (first){ o.x = cx; o.y = cy; }   // they burst out from the centre on load
+      });
+    }
+    layout();
+    window.addEventListener('resize', layout);
+    if (window.ResizeObserver) new ResizeObserver(layout).observe(el);
+
+    function bez(o, t){
+      var qx = (o.x + cx)/2 + (cy - o.y)*.18, qy = (o.y + cy)/2 + (o.x - cx)*.18;
+      var u = 1 - t;
+      return [u*u*o.x + 2*u*t*qx + t*t*cx, u*u*o.y + 2*u*t*qy + t*t*cy, qx, qy];
+    }
+    function pulse(o, delay){
+      var g = document.createElementNS(NS, 'circle');
+      g.setAttribute('r', '9'); g.setAttribute('fill', 'url(#' + gid + 'p)'); g.setAttribute('class', 'net-pulse');
+      svg.appendChild(g);
+      pulses.push({o:o, t:-(delay || 0), sp:.011 + Math.random()*.006, g:g});
+    }
+    function say(o, text, keep){
+      if (keep) hold = performance.now() + 4000;
+      cap.textContent = o.t[0] + ' · ' + text;
+      capDot.style.background = o.t[1];
+    }
+    function pick(o){
+      if (active && active !== o){ active.el.classList.remove('on'); active.path.classList.remove('on'); }
+      active = o; o.el.classList.add('on'); o.path.classList.add('on');
+      say(o, o.t[2], true);
+      for (var k = 0; k < 4; k++) pulse(o, k * .18);
+    }
+    core.addEventListener('click', function(){
+      nodes.forEach(function(o, i){ pulse(o, i * .05); o.vx += (o.x - cx) * .08; o.vy += (o.y - cy) * .08; });
+      hold = performance.now() + 3000; cap.textContent = 'Everything synced'; capDot.style.background = '#9db4ff';
+    });
+
+    // dragging: follow the pointer, spring home on release with the fling velocity
+    nodes.forEach(function(o){
+      o.el.addEventListener('pointerdown', function(e){
+        if (e.button) return;
+        o.el.setPointerCapture(e.pointerId);
+        var r = el.getBoundingClientRect();
+        o.drag = {id:e.pointerId, dx:e.clientX - r.left - o.x, dy:e.clientY - r.top - o.y, moved:0, lx:o.x, ly:o.y};
+        o.el.classList.add('drag');
+      });
+      o.el.addEventListener('pointermove', function(e){
+        if (!o.drag || e.pointerId !== o.drag.id) return;
+        var r = el.getBoundingClientRect();
+        var nx = Math.max(0, Math.min(W, e.clientX - r.left - o.drag.dx));
+        var ny = Math.max(0, Math.min(H, e.clientY - r.top - o.drag.dy));
+        o.vx = nx - o.x; o.vy = ny - o.y;
+        o.drag.moved += Math.abs(o.vx) + Math.abs(o.vy);
+        o.x = nx; o.y = ny;
+      });
+      function end(e){
+        if (!o.drag) return;
+        var moved = o.drag.moved; o.drag = null; o.el.classList.remove('drag');
+        if (moved < 6) pick(o);
+        else { say(o, 'stretched and still connected', true); pulse(o, 0); }
+      }
+      o.el.addEventListener('pointerup', end);
+      o.el.addEventListener('pointercancel', end);
+      o.el.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pick(o); } });
+    });
+    el.addEventListener('pointermove', function(e){
+      var r = el.getBoundingClientRect();
+      mx = ((e.clientX - r.left)/r.width - .5) * 2; my = ((e.clientY - r.top)/r.height - .5) * 2;
+    });
+    el.addEventListener('pointerleave', function(){ mx = 0; my = 0; });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }).observe(el);
+
+    var last = 0, nextAuto = 900, t0 = performance.now();
+    function frame(now){
+      requestAnimationFrame(frame);
+      if (!visible || document.hidden) return;
+      var dt = Math.min(now - last, 50); last = now;
+      var s = (now - t0) / 1000;
+      nodes.forEach(function(o){
+        if (!o.drag){
+          var fx = calm ? 0 : Math.sin(s*.7 + o.ph) * 7, fy = calm ? 0 : Math.cos(s*.55 + o.ph) * 7;
+          var tx = o.hx + fx - mx * 12 * o.depth, ty = o.hy + fy - my * 12 * o.depth;
+          o.vx = (o.vx + (tx - o.x) * .05) * .86; o.vy = (o.vy + (ty - o.y) * .05) * .86;
+          o.x += o.vx; o.y += o.vy;
+        }
+        o.el.style.transform = 'translate(' + (o.x - o.w/2).toFixed(1) + 'px,' + (o.y - o.h/2).toFixed(1) + 'px)';
+        var b = bez(o, 0);
+        o.path.setAttribute('d', 'M' + o.x.toFixed(1) + ' ' + o.y.toFixed(1) + 'Q' + b[2].toFixed(1) + ' ' + b[3].toFixed(1) + ' ' + cx + ' ' + cy);
+      });
+      for (var i = pulses.length - 1; i >= 0; i--){
+        var p = pulses[i];
+        p.t += p.sp * dt / 16;
+        if (p.t < 0){ p.g.setAttribute('opacity', '0'); continue; }
+        if (p.t >= 1){
+          p.g.remove(); pulses.splice(i, 1);
+          core.classList.remove('hit'); void core.offsetWidth; core.classList.add('hit');
+          if (performance.now() > hold && Math.random() < .5) say(p.o, p.o.t[3]);
+          continue;
+        }
+        var q = bez(p.o, p.t);
+        p.g.setAttribute('cx', q[0].toFixed(1)); p.g.setAttribute('cy', q[1].toFixed(1));
+        p.g.setAttribute('opacity', String(Math.min(1, p.t * 6, (1 - p.t) * 6)));
+      }
+      if (!calm && now > nextAuto){
+        pulse(nodes[Math.floor(Math.random() * nodes.length)], 0);
+        nextAuto = now + 650 + Math.random() * 700;
+      }
+    }
+    requestAnimationFrame(frame);
+  });
+})();
+
+/* ── Page polish: sections rise in as they scroll into view, cards tilt toward
+   the pointer, and the hero glow follows the mouse. All skipped under reduced motion. */
+(function(){
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var sel = '.s-head, .pipe li, .feat, .firm, .col, .stepcard, .plan-card, .build-fee, .included, .split-copy, .split > .card, .teaser, .faq details, .term, .stat, .side-card, .ptable-wrap, .closer';
+  var items = Array.prototype.filter.call(document.querySelectorAll(sel), function(n){ return !n.closest('#ring, .hero, .page-hero'); });
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
+    }, {rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(n){
+      var sib = n.parentElement ? Array.prototype.indexOf.call(n.parentElement.children, n) : 0;
+      n.style.setProperty('--rd', Math.min(sib, 6) * 70 + 'ms');
+      n.classList.add('rv'); io.observe(n);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.firm, .feat, .plan-card'), function(c){
+    c.addEventListener('pointermove', function(e){
+      if (e.pointerType !== 'mouse') return;
+      var r = c.getBoundingClientRect(), x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
+      c.style.transform = 'perspective(900px) rotateX(' + (-y*6).toFixed(2) + 'deg) rotateY(' + (x*6).toFixed(2) + 'deg) translateY(-3px)';
+      c.style.setProperty('--gx', ((x + .5)*100).toFixed(1) + '%'); c.style.setProperty('--gy', ((y + .5)*100).toFixed(1) + '%');
+    });
+    c.addEventListener('pointerleave', function(){ c.style.transform = ''; });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.hero, .page-hero'), function(h){
+    h.addEventListener('pointermove', function(e){
+      var r = h.getBoundingClientRect();
+      h.style.setProperty('--mx', (e.clientX - r.left) + 'px'); h.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
   });
 })();
