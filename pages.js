@@ -38,7 +38,7 @@ const PAGES = {
   },
   'custom-build': {
     title: 'Custom build',
-    desc: 'Need something more specific? We consult and take on one-off builds for consulting and recruiting firms: integrations, data moves, reports, internal tools and AI workflows, quoted per job before any work starts.',
+    desc: 'Need something more specific? We consult and take on one-off builds for consulting and recruiting firms: knowledge bases, integrations, data moves, reports, internal tools and AI workflows, quoted per job before any work starts.',
   },
   contact: {
     title: 'Contact',
