@@ -63,6 +63,28 @@
       ['them','Yes, queue them.'],
       ['ok','✓ 14 openers scheduled · logged in your CRM']
     ],
+    prospect: [
+      ['them','Find VPs of Sales at logistics companies, 50 to 500 staff, in the Northeast.'],
+      ['sys','Checked LinkedIn · company sites · your CRM'],
+      ['leads',{title:'38 matches',meta:'top 3 shown',rows:[
+        ['Harbor Logistics','420 staff · Dana Kim, VP Sales','Hired 3 reps this month','#2d6a73'],
+        ['Northpoint Freight','210 staff · Mark Ellis, VP Sales','Opened a site in Newark','#7a4bb0'],
+        ['Bluewater Shipping','140 staff · Sara Quinn, Head of Sales','New regional territory','#2f6fd6']]}],
+      ['ai','None of the 38 are in your CRM yet. Openers are written in your voice, from your past messages.'],
+      ['mail',{label:'LinkedIn opener',count:'1 of 38',to:'Dana Kim · Harbor Logistics',subject:'Connection request',body:'Hi Dana, saw Harbor <mark>brought on three new reps</mark> this month. We help logistics sales teams get new reps selling sooner. Worth a quick chat?'}],
+      ['ai','Send 20 a day from your account, spread through the day?'],
+      ['them','Yes, start tomorrow.'],
+      ['ok','✓ 38 queued · logged in your CRM']
+    ],
+    reply: [
+      ['sys','New LinkedIn reply · Mark Ellis, Northpoint Freight'],
+      ['them','Thanks for reaching out. Good timing, we’re growing the team. What does next week look like?'],
+      ['ai','Glad to hear it, Mark. I have Tuesday at 10 or Wednesday at 2 Eastern. Which suits you?'],
+      ['them','Wednesday at 2'],
+      ['cal',{day:'Wed, Dec 23',rows:[['1pm','Demo · Bluewater','You'],['2pm','Intro call · Mark Ellis, Northpoint','You',1],['3pm']]}],
+      ['ai','Booked. The invite and video link are with you and Mark.'],
+      ['ok','✓ Deal moved to Meeting set · reminder the day before']
+    ],
     inv: [
       ['sys','Week ending Dec 11 · 4 timesheets in'],
       ['doc',{name:'Timesheets · Week 50',po:'SOW limits',cols:['Hours','Limit'],more:'12 more consultants match',rows:[
@@ -626,6 +648,8 @@
                  people:['Candidate call','Client call','Interview','Sourcing call','Offer chat','Pitch meeting','Briefing']},
     consulting: {who:'A consultant’s week', admin:['Meeting notes','Timesheets','Proposal draft','Desk research','CRM updates','Status report','Invoicing','Scheduling','Slide formatting','Follow-ups','Expense reports','Data pulls'],
                  people:['Client workshop','Client call','Analysis','Partner review','Pitch','Site visit','Strategy session']},
+    sales:      {who:'A sales rep’s week', admin:['CRM updates','Lead research','List building','Chasing replies','Call notes','Follow-ups','Scheduling','Pipeline report','Data entry','Proposal draft','Quote prep','Writing openers'],
+                 people:['Discovery call','Demo','Prospect call','Negotiation','Client meeting','Pitch','Renewal call']},
     home:       {who:'A week at your firm', admin:['CRM updates','Scheduling','Call notes','Chasing replies','Timesheets','Invoicing','Status report','Data entry','Proposal draft','Follow-ups','Reference checks','Lead research'],
                  people:['Client call','Candidate call','Pitch meeting','Interview','Client workshop','Strategy session','Briefing']}
   };

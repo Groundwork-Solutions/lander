@@ -775,7 +775,8 @@ header .logo{color:#fff}
 @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
 
 /* two kinds of firms */
-.firms{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.firms{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media (max-width:1020px){.firms{grid-template-columns:1fr 1fr}.firms .firm:nth-child(3){grid-column:1/-1}}
 @media (max-width:760px){.firms{grid-template-columns:1fr}}
 .firm{display:flex;flex-direction:column;gap:14px;padding:clamp(24px,3vw,36px);border-radius:22px;border:1px solid var(--hair);background:#fff;box-shadow:var(--shadow-lift);color:var(--ink);transition:transform .2s,box-shadow .2s,border-color .2s}
 .firm:hover{transform:translateY(-3px);border-color:rgba(43,79,224,.35);box-shadow:0 1px 2px rgba(11,21,48,.05),0 24px 44px -20px rgba(43,79,224,.35)}
@@ -1019,6 +1020,7 @@ header .logo,.logo{color:var(--ink);font-family:var(--display);font-weight:700;l
 .firm{border-radius:22px;border:0;box-shadow:var(--shadow-lift);color:#fff;padding:clamp(28px,3.4vw,44px)}
 .firm:first-child{background:var(--ink)}
 .firm + .firm{background:var(--brand)}
+.firm + .firm + .firm{background:var(--ink)}
 .firm::after{display:none}
 .firm:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(6,18,80,.6)}
 .firm .h3{font-size:clamp(1.6rem,2.6vw,2.1rem);color:#fff}
@@ -1181,6 +1183,7 @@ footer .logo{color:#fff}
     <nav class="navlinks" aria-label="Main">
       <a href="/recruiting/">Recruiting</a>
       <a href="/consulting/">Consulting</a>
+      <a href="/sales/">Sales</a>
       <a href="/custom-crm/">Custom CRM</a>
       <a href="/custom-build/">Custom build</a>
       <a href="/pricing/">Pricing</a>
@@ -1188,7 +1191,7 @@ footer .logo{color:#fff}
     </nav>
     <div class="navcta">
       <a class="btn btn-ink" href="https://calendar.app.google/Ekydx6XUnrUcvtT69">Book a call<svg><use href="#i-arrow"/></svg></a>
-      <details class="menu"><summary aria-label="Menu"><span></span><span></span></summary><nav aria-label="Menu"><a href="/recruiting/">Recruiting</a><a href="/consulting/">Consulting</a><a href="/custom-crm/">Custom CRM</a><a href="/custom-build/">Custom build</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></details>
+      <details class="menu"><summary aria-label="Menu"><span></span><span></span></summary><nav aria-label="Menu"><a href="/recruiting/">Recruiting</a><a href="/consulting/">Consulting</a><a href="/sales/">Sales</a><a href="/custom-crm/">Custom CRM</a><a href="/custom-build/">Custom build</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></details>
     </div>
   </div>
 </header>
@@ -1205,7 +1208,7 @@ footer .logo{color:#fff}
         <input id="capture-email" type="email" autocomplete="email" placeholder="you@yourfirm.com">
         <button type="submit" class="btn btn-ink">Tell us what to build</button>
       </form>
-      <p class="hero-links fade" style="--d:520ms"><a href="https://calendar.app.google/Ekydx6XUnrUcvtT69">Book a call</a><span>·</span><a href="/recruiting/">For recruiters</a><span>·</span><a href="/consulting/">For consultants</a></p>
+      <p class="hero-links fade" style="--d:520ms"><a href="https://calendar.app.google/Ekydx6XUnrUcvtT69">Book a call</a><span>·</span><a href="/recruiting/">For recruiters</a><span>·</span><a href="/consulting/">For consultants</a><span>·</span><a href="/sales/">For sales teams</a></p>
       <p class="caption fade" style="--d:560ms">No build fee · from $350 a seat a month · <a href="/pricing/">See pricing</a></p>
     </div>
 
@@ -1218,7 +1221,7 @@ footer .logo{color:#fff}
   <div class="wrap">
     <div class="s-head">
       <span class="eyebrow">Who it's for</span>
-      <h2 class="h2">Two kinds of firms. <span class="accent">Built around how each one works.</span></h2>
+      <h2 class="h2">Three kinds of teams. <span class="accent">Built around how each one works.</span></h2>
     </div>
     <div class="firms">
       <a class="firm" href="/recruiting/">
@@ -1234,6 +1237,13 @@ footer .logo{color:#fff}
         <p class="body">Less admin around the work, more hours billed on it.</p>
         <ul class="checks"><li><svg><use href="#i-check"/></svg>Proposals and research briefs</li><li><svg><use href="#i-check"/></svg>Meeting notes and follow-ups</li><li><svg><use href="#i-check"/></svg>Timesheets checked against the SOW</li><li><svg><use href="#i-check"/></svg>Answers from your past work</li><li><svg><use href="#i-check"/></svg>Finding new clients</li></ul>
         <span class="go">See consulting <svg><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="firm" href="/sales/">
+        <span class="ic"><svg><use href="#i-loop"/></svg></span>
+        <h3 class="h3">Sales outreach</h3>
+        <p class="body">Fewer hours building lists, more of them on calls.</p>
+        <ul class="checks"><li><svg><use href="#i-check"/></svg>Lead lists that fit your best customers</li><li><svg><use href="#i-check"/></svg>LinkedIn and email in your own voice</li><li><svg><use href="#i-check"/></svg>Replies answered the same hour</li><li><svg><use href="#i-check"/></svg>Meetings booked on your calendar</li><li><svg><use href="#i-check"/></svg>Pipeline reports every Monday</li></ul>
+        <span class="go">See sales <svg><use href="#i-arrow"/></svg></span>
       </a>
     </div>
     <div class="per-job rv">
@@ -1487,7 +1497,7 @@ footer .logo{color:#fff}
         <p>The AI engineering team for consulting and recruiting firms. Custom CRMs and workflows, built, connected and run 24/7.</p>
       </div>
       <div class="foot-cols">
-        <nav aria-label="For firms"><b>For firms</b><a href="/recruiting/">Recruiting &amp; search</a><a href="/consulting/">Consulting &amp; advisory</a></nav>
+        <nav aria-label="For firms"><b>For firms</b><a href="/recruiting/">Recruiting &amp; search</a><a href="/consulting/">Consulting &amp; advisory</a><a href="/sales/">Sales outreach</a></nav>
         <nav aria-label="Product"><b>What we build</b><a href="/custom-crm/">Custom CRM</a><a href="/#build">Workflows</a><a href="/pricing/">Pricing</a></nav>
         <nav aria-label="Company"><b>Company</b><a href="/about/">About</a><a href="/contact/">Contact</a><a href="https://calendar.app.google/Ekydx6XUnrUcvtT69">Book a call</a></nav>
       </div>
@@ -1561,6 +1571,28 @@ footer .logo{color:#fff}
       ['ai','Send all 14 tomorrow at 9am?'],
       ['them','Yes, queue them.'],
       ['ok','✓ 14 openers scheduled · logged in your CRM']
+    ],
+    prospect: [
+      ['them','Find VPs of Sales at logistics companies, 50 to 500 staff, in the Northeast.'],
+      ['sys','Checked LinkedIn · company sites · your CRM'],
+      ['leads',{title:'38 matches',meta:'top 3 shown',rows:[
+        ['Harbor Logistics','420 staff · Dana Kim, VP Sales','Hired 3 reps this month','#2d6a73'],
+        ['Northpoint Freight','210 staff · Mark Ellis, VP Sales','Opened a site in Newark','#7a4bb0'],
+        ['Bluewater Shipping','140 staff · Sara Quinn, Head of Sales','New regional territory','#2f6fd6']]}],
+      ['ai','None of the 38 are in your CRM yet. Openers are written in your voice, from your past messages.'],
+      ['mail',{label:'LinkedIn opener',count:'1 of 38',to:'Dana Kim · Harbor Logistics',subject:'Connection request',body:'Hi Dana, saw Harbor <mark>brought on three new reps</mark> this month. We help logistics sales teams get new reps selling sooner. Worth a quick chat?'}],
+      ['ai','Send 20 a day from your account, spread through the day?'],
+      ['them','Yes, start tomorrow.'],
+      ['ok','✓ 38 queued · logged in your CRM']
+    ],
+    reply: [
+      ['sys','New LinkedIn reply · Mark Ellis, Northpoint Freight'],
+      ['them','Thanks for reaching out. Good timing, we’re growing the team. What does next week look like?'],
+      ['ai','Glad to hear it, Mark. I have Tuesday at 10 or Wednesday at 2 Eastern. Which suits you?'],
+      ['them','Wednesday at 2'],
+      ['cal',{day:'Wed, Dec 23',rows:[['1pm','Demo · Bluewater','You'],['2pm','Intro call · Mark Ellis, Northpoint','You',1],['3pm']]}],
+      ['ai','Booked. The invite and video link are with you and Mark.'],
+      ['ok','✓ Deal moved to Meeting set · reminder the day before']
     ],
     inv: [
       ['sys','Week ending Dec 11 · 4 timesheets in'],
@@ -2125,6 +2157,8 @@ footer .logo{color:#fff}
                  people:['Candidate call','Client call','Interview','Sourcing call','Offer chat','Pitch meeting','Briefing']},
     consulting: {who:'A consultant’s week', admin:['Meeting notes','Timesheets','Proposal draft','Desk research','CRM updates','Status report','Invoicing','Scheduling','Slide formatting','Follow-ups','Expense reports','Data pulls'],
                  people:['Client workshop','Client call','Analysis','Partner review','Pitch','Site visit','Strategy session']},
+    sales:      {who:'A sales rep’s week', admin:['CRM updates','Lead research','List building','Chasing replies','Call notes','Follow-ups','Scheduling','Pipeline report','Data entry','Proposal draft','Quote prep','Writing openers'],
+                 people:['Discovery call','Demo','Prospect call','Negotiation','Client meeting','Pitch','Renewal call']},
     home:       {who:'A week at your firm', admin:['CRM updates','Scheduling','Call notes','Chasing replies','Timesheets','Invoicing','Status report','Data entry','Proposal draft','Follow-ups','Reference checks','Lead research'],
                  people:['Client call','Candidate call','Pitch meeting','Interview','Client workshop','Strategy session','Briefing']}
   };

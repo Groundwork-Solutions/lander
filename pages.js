@@ -24,6 +24,10 @@ const PAGES = {
     title: 'For consulting and advisory firms',
     desc: 'Custom CRMs and AI workflows for consulting and advisory firms: proposals, research briefs, meeting notes, timesheets against the SOW, and answers from your past work. Built, connected and run for you.',
   },
+  sales: {
+    title: 'For sales teams',
+    desc: 'Custom CRMs and AI workflows for sales teams: lead lists, LinkedIn and email outreach in your own voice, replies answered, meetings booked and pipeline reports. Built, connected and run for you.',
+  },
   'custom-crm': {
     title: 'Custom CRM, connected to everything you use',
     desc: 'A CRM built around how your firm works, connected to your email, calendar, calls, ATS, job boards, e-sign and accounting. We build it, move your data over and run it.',
@@ -49,6 +53,7 @@ const PAGES = {
 const NAV = [
   ['recruiting', 'Recruiting'],
   ['consulting', 'Consulting'],
+  ['sales', 'Sales'],
   ['custom-crm', 'Custom CRM'],
   ['custom-build', 'Custom build'],
   ['pricing', 'Pricing'],
@@ -84,7 +89,7 @@ const FOOTER = `<footer>
         <p>The AI engineering team for consulting and recruiting firms. Custom CRMs and workflows, built, connected and run 24/7.</p>
       </div>
       <div class="foot-cols">
-        <nav aria-label="For firms"><b>For firms</b><a href="/recruiting/">Recruiting &amp; search</a><a href="/consulting/">Consulting &amp; advisory</a></nav>
+        <nav aria-label="For firms"><b>For firms</b><a href="/recruiting/">Recruiting &amp; search</a><a href="/consulting/">Consulting &amp; advisory</a><a href="/sales/">Sales outreach</a></nav>
         <nav aria-label="Product"><b>What we build</b><a href="/custom-crm/">Custom CRM</a><a href="/#build">Workflows</a><a href="/pricing/">Pricing</a></nav>
         <nav aria-label="Company"><b>Company</b><a href="/about/">About</a><a href="/contact/">Contact</a><a href="${CAL}">Book a call</a></nav>
       </div>
