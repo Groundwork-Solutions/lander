@@ -33,7 +33,7 @@ body-only fragment, for hosts that supply their own document shell.
 The form in the closing section posts JSON to `api/contact.js`, a Vercel function that
 emails each enquiry through Resend (Vercel Marketplace integration on the
 groundwork-solutions team). It needs `RESEND_API_KEY` on the project; `CONTACT_TO`
-(default dothan@) and `CONTACT_FROM` (default website@trygroundworksolutions.com, which
+(default azi@) and `CONTACT_FROM` (default website@trygroundworksolutions.com, which
 must be on a domain verified in Resend) are optional. A hidden `website` field catches
 bots. `python3 -m http.server` can't run the function; use `vercel dev` to test it.
 
