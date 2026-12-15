@@ -43,6 +43,42 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ ok: false, error: 'Please add your name, a valid email and what you want built.' });
   }
 
+  const rowsText = [
+    ['Name', f.name], ['Email', f.email], ['Company', f.company || '—'], ['Company size', f.size || '—'],
+  ].map(([k, v]) => k + ': ' + v).join('\n');
+
+  // Azi 2026-12-15 "Let's just add composio key": send through azi@'s Gmail, already connected in Composio for the
+  // email outreach (connection "azi"). The enquiry goes from azi@ to azi@, with the visitor's email inside to reply to.
+  // Needs COMPOSIO_API_KEY on the Vercel project. Without it, falls back to Resend below.
+  const ckey = process.env.COMPOSIO_API_KEY;
+  if (ckey) {
+    try {
+      const r = await fetch('https://backend.composio.dev/api/v3.1/tools/execute/GMAIL_SEND_EMAIL', {
+        method: 'POST',
+        headers: { 'x-api-key': ckey, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          connected_account_id: process.env.COMPOSIO_GMAIL_ACCOUNT || 'ca_5lm6HMn-3e99',
+          user_id: process.env.COMPOSIO_USER_ID || 'azi',
+          arguments: {
+            user_id: 'me',
+            recipient_email: TO,
+            subject: 'Website enquiry: ' + f.name + (f.company ? ' · ' + f.company : '') + ' (reply to ' + f.email + ')',
+            body: 'New enquiry from the website. Reply to ' + f.email + '\n\n' + rowsText + '\n\n' + f.message,
+            is_html: false,
+          },
+        }),
+      });
+      const out = await r.json().catch(() => ({}));
+      if (r.ok && out.successful) return res.status(200).json({ ok: true });
+      console.error('contact: Composio responded', r.status, JSON.stringify(out).slice(0, 500));
+    } catch (e) {
+      console.error('contact: Composio failed', e && e.message);
+    }
+    if (!process.env.RESEND_API_KEY) {
+      return res.status(502).json({ ok: false, error: 'We could not send that just now. Please email azi@trygroundworksolutions.com instead.' });
+    }
+  }
+
   const key = process.env.RESEND_API_KEY;
   if (!key) {
     console.error('contact: RESEND_API_KEY is not set');
