@@ -110,7 +110,7 @@ function page(slug, meta, body) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title}</title>
 <meta name="description" content="${meta.desc}">
-<meta name="theme-color" content="#f5f1ea">
+<meta name="theme-color" content="#1b44e0">
 <meta name="color-scheme" content="light">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${meta.desc}">
@@ -120,7 +120,7 @@ function page(slug, meta, body) {
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Instrument+Serif:ital@1&display=swap">
 <link rel="stylesheet" href="/styles.css">
 <script src="/v.js" defer></script>
 </head>

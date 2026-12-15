@@ -585,180 +585,6 @@
   }, 2300);
 })();
 
-/* ── Connection map: the firm's CRM in the middle, its tools floating around it.
-   Data pulses flow from each tool into the CRM. Visitors can drag a tool (it
-   springs back when let go, with whatever fling they gave it), click a tool to
-   send a burst and see what that connection does, or click the centre to sync
-   everything at once. Any element with class "net" gets one; data-set picks
-   the tool list. Reduced motion: no floating or automatic pulses, still clickable. */
-(function(){
-  var nets = document.querySelectorAll('.net');
-  if (!nets.length) return;
-  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var T = {
-    gmail:['Gmail','#ea4335','Emails land on the right record by themselves','Email from Priya Shah logged on her record'],
-    outlook:['Outlook','#0a64d6','Every email logged, nobody types it twice','Reply from Dana Kim logged on Harbor Logistics'],
-    cal:['Calendar','#1a73e8','Meetings booked and synced both ways','Second interview booked, Tue 2:00'],
-    zoom:['Zoom','#2d8cff','Notes saved to the record after every call','Call notes saved to Corbin Legal'],
-    slack:['Slack','#7a3e8f','Ask your CRM anything, right in Slack','Pipeline question answered in #search-team'],
-    ats:['Your ATS','#2b4fe0','Candidates synced both ways, no double entry','Maya Chen moved to Screened'],
-    boards:['Job boards','#0e9f6e','Applicants pulled in and screened','14 new applicants pulled in'],
-    sign:['DocuSign','#d4a017','Offers and SOWs out for signature','Offer letter signed by Daniel Park'],
-    qb:['QuickBooks','#2ca01c','Invoices raised when the work is done','Placement fee invoiced to Blue Oak'],
-    xero:['Xero','#13b5ea','Invoices and payments matched','Payment matched to invoice 1042'],
-    drive:['Drive','#0f9d58','Files attached to the right client','Proposal v3 filed under Delta audit'],
-    teams:['Teams','#5059c9','Meetings and notes synced','Kickoff notes saved to Acme rollout'],
-    hub:['HubSpot','#ff7a59','Your existing CRM, kept in sync','12 contacts synced from HubSpot'],
-    time:['Harvest','#f36c00','Timesheets checked against the SOW','Week 50 timesheets checked, 1 held']
-  };
-  var SETS = {
-    home:['gmail','cal','ats','zoom','slack','boards','qb','sign','drive','outlook'],
-    recruiting:['ats','boards','gmail','cal','zoom','sign','qb','slack','outlook'],
-    consulting:['hub','gmail','cal','zoom','drive','time','qb','sign','slack','teams']
-  };
-
-  Array.prototype.forEach.call(nets, function(el){
-    var keys = SETS[el.getAttribute('data-set')] || SETS.home;
-    var NS = 'http://www.w3.org/2000/svg';
-    var gid = 'ng' + Math.random().toString(36).slice(2, 7);
-    el.innerHTML = '<svg class="net-lines" aria-hidden="true"><defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#15140f"/><stop offset="1" stop-color="#15140f"/></linearGradient><radialGradient id="' + gid + 'p"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#c7d4ff"/><stop offset="1" stop-color="#7a4fe3" stop-opacity="0"/></radialGradient></defs></svg>' +
-      '<button type="button" class="net-core" aria-label="Sync every tool"><span class="core-ring"></span><span class="core-ring r2"></span><svg class="core-mark"><use href="#i-root"/></svg><b>Your CRM</b><small>Click to sync</small></button>' +
-      '<div class="net-cap" aria-live="polite"><i></i><span>Drag a tool. Click one to see what it does.</span></div>';
-    var svg = el.querySelector('svg'), core = el.querySelector('.net-core'), cap = el.querySelector('.net-cap span'), capDot = el.querySelector('.net-cap i');
-    var W = 0, H = 0, cx = 0, cy = 0, mx = 0, my = 0, active = null, visible = true, hold = 0;
-    var nodes = keys.map(function(k, i){
-      var t = T[k];
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'net-node';
-      b.innerHTML = '<i style="background:' + t[1] + '">' + t[0].replace('Your ', '').charAt(0) + '</i><span>' + t[0] + '</span>';
-      b.setAttribute('aria-label', t[0] + ': ' + t[2]);
-      el.appendChild(b);
-      var path = document.createElementNS(NS, 'path');
-      path.setAttribute('stroke', 'url(#' + gid + ')');
-      svg.appendChild(path);
-      return {t:t, el:b, path:path, i:i, x:0, y:0, vx:0, vy:0, hx:0, hy:0, ph:Math.random()*6.28, depth:.5 + Math.random(), drag:null, w:0, h:0};
-    });
-    var pulses = [];
-
-    function layout(){
-      var r = el.getBoundingClientRect();
-      var first = !W;
-      W = r.width; H = r.height; cx = W/2; cy = H/2;
-      var small = W < 520, rx = W * (small ? .36 : .39), ry = H * (small ? .41 : .37), n = nodes.length;
-      nodes.forEach(function(o, i){
-        var a = -Math.PI/2 + i * 2*Math.PI/n + (i % 2 ? .12 : -.12);
-        var rr = i % 2 ? 1 : (small ? .8 : .86);
-        o.hx = cx + Math.cos(a) * rx * rr; o.hy = cy + Math.sin(a) * ry * rr;
-        o.w = o.el.offsetWidth; o.h = o.el.offsetHeight;
-        if (first){ o.x = cx; o.y = cy; }   // they burst out from the centre on load
-      });
-    }
-    layout();
-    window.addEventListener('resize', layout);
-    if (window.ResizeObserver) new ResizeObserver(layout).observe(el);
-
-    function bez(o, t){
-      var qx = (o.x + cx)/2 + (cy - o.y)*.18, qy = (o.y + cy)/2 + (o.x - cx)*.18;
-      var u = 1 - t;
-      return [u*u*o.x + 2*u*t*qx + t*t*cx, u*u*o.y + 2*u*t*qy + t*t*cy, qx, qy];
-    }
-    function pulse(o, delay){
-      var g = document.createElementNS(NS, 'circle');
-      g.setAttribute('r', '3.2'); g.setAttribute('fill', '#9c7a45'); g.setAttribute('class', 'net-pulse');
-      svg.appendChild(g);
-      pulses.push({o:o, t:-(delay || 0), sp:.011 + Math.random()*.006, g:g});
-    }
-    function say(o, text, keep){
-      if (keep) hold = performance.now() + 4000;
-      cap.textContent = o.t[0] + ' · ' + text;
-      capDot.style.background = o.t[1];
-    }
-    function pick(o){
-      if (active && active !== o){ active.el.classList.remove('on'); active.path.classList.remove('on'); }
-      active = o; o.el.classList.add('on'); o.path.classList.add('on');
-      say(o, o.t[2], true);
-      for (var k = 0; k < 4; k++) pulse(o, k * .18);
-    }
-    core.addEventListener('click', function(){
-      nodes.forEach(function(o, i){ pulse(o, i * .05); o.vx += (o.x - cx) * .08; o.vy += (o.y - cy) * .08; });
-      hold = performance.now() + 3000; cap.textContent = 'Everything synced'; capDot.style.background = '#9db4ff';
-    });
-
-    // dragging: follow the pointer, spring home on release with the fling velocity
-    nodes.forEach(function(o){
-      o.el.addEventListener('pointerdown', function(e){
-        if (e.button) return;
-        o.el.setPointerCapture(e.pointerId);
-        var r = el.getBoundingClientRect();
-        o.drag = {id:e.pointerId, dx:e.clientX - r.left - o.x, dy:e.clientY - r.top - o.y, moved:0, lx:o.x, ly:o.y};
-        o.el.classList.add('drag');
-      });
-      o.el.addEventListener('pointermove', function(e){
-        if (!o.drag || e.pointerId !== o.drag.id) return;
-        var r = el.getBoundingClientRect();
-        var nx = Math.max(0, Math.min(W, e.clientX - r.left - o.drag.dx));
-        var ny = Math.max(0, Math.min(H, e.clientY - r.top - o.drag.dy));
-        o.vx = nx - o.x; o.vy = ny - o.y;
-        o.drag.moved += Math.abs(o.vx) + Math.abs(o.vy);
-        o.x = nx; o.y = ny;
-      });
-      function end(e){
-        if (!o.drag) return;
-        var moved = o.drag.moved; o.drag = null; o.el.classList.remove('drag');
-        if (moved < 6) pick(o);
-        else { say(o, 'stretched and still connected', true); pulse(o, 0); }
-      }
-      o.el.addEventListener('pointerup', end);
-      o.el.addEventListener('pointercancel', end);
-      o.el.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pick(o); } });
-    });
-    el.addEventListener('pointermove', function(e){
-      var r = el.getBoundingClientRect();
-      mx = ((e.clientX - r.left)/r.width - .5) * 2; my = ((e.clientY - r.top)/r.height - .5) * 2;
-    });
-    el.addEventListener('pointerleave', function(){ mx = 0; my = 0; });
-    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }).observe(el);
-
-    var last = 0, nextAuto = 900, t0 = performance.now();
-    function frame(now){
-      requestAnimationFrame(frame);
-      if (!visible || document.hidden) return;
-      var dt = Math.min(now - last, 50); last = now;
-      var s = (now - t0) / 1000;
-      nodes.forEach(function(o){
-        if (!o.drag){
-          var fx = calm ? 0 : Math.sin(s*.7 + o.ph) * 7, fy = calm ? 0 : Math.cos(s*.55 + o.ph) * 7;
-          var tx = o.hx + fx - mx * 12 * o.depth, ty = o.hy + fy - my * 12 * o.depth;
-          o.vx = (o.vx + (tx - o.x) * .05) * .86; o.vy = (o.vy + (ty - o.y) * .05) * .86;
-          o.x += o.vx; o.y += o.vy;
-        }
-        o.el.style.transform = 'translate(' + (o.x - o.w/2).toFixed(1) + 'px,' + (o.y - o.h/2).toFixed(1) + 'px)';
-        var b = bez(o, 0);
-        o.path.setAttribute('d', 'M' + o.x.toFixed(1) + ' ' + o.y.toFixed(1) + 'Q' + b[2].toFixed(1) + ' ' + b[3].toFixed(1) + ' ' + cx + ' ' + cy);
-      });
-      for (var i = pulses.length - 1; i >= 0; i--){
-        var p = pulses[i];
-        p.t += p.sp * dt / 16;
-        if (p.t < 0){ p.g.setAttribute('opacity', '0'); continue; }
-        if (p.t >= 1){
-          p.g.remove(); pulses.splice(i, 1);
-          core.classList.remove('hit'); void core.offsetWidth; core.classList.add('hit');
-          if (performance.now() > hold && Math.random() < .5) say(p.o, p.o.t[3]);
-          continue;
-        }
-        var q = bez(p.o, p.t);
-        p.g.setAttribute('cx', q[0].toFixed(1)); p.g.setAttribute('cy', q[1].toFixed(1));
-        p.g.setAttribute('opacity', String(Math.min(1, p.t * 6, (1 - p.t) * 6)));
-      }
-      if (!calm && now > nextAuto){
-        pulse(nodes[Math.floor(Math.random() * nodes.length)], 0);
-        nextAuto = now + 650 + Math.random() * 700;
-      }
-    }
-    requestAnimationFrame(frame);
-  });
-})();
-
 /* ── Page polish: sections rise in gently as they scroll into view. Skipped under reduced motion. */
 (function(){
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -774,4 +600,126 @@
       n.classList.add('rv'); io.observe(n);
     });
   }
+})();
+
+/* ── "Your week": the centrepiece. One person's working week as 40 hour tiles.
+   Grey tiles are admin, white tiles are client and candidate time. Drag across the
+   grey hours (or press "Hand it all off") and they flip to Groundwork blue. Two
+   sliders turn that into hours and dollars back per month, from the visitor's own
+   numbers, not ours. Until someone touches it, it plays a slow wave on its own.
+   Any element with class "wk" gets one; data-set picks the role. */
+(function(){
+  var boxes = document.querySelectorAll('.wk');
+  if (!boxes.length) return;
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SETS = {
+    recruiting: {who:'A recruiter’s week', admin:['ATS updates','Scheduling','Chasing replies','Call notes','CV formatting','Reference checks','Client updates','Timesheets','Invoicing','Job posts','Data entry','Follow-ups'],
+                 people:['Candidate call','Client call','Interview','Sourcing call','Offer chat','Pitch meeting','Briefing']},
+    consulting: {who:'A consultant’s week', admin:['Meeting notes','Timesheets','Proposal draft','Desk research','CRM updates','Status report','Invoicing','Scheduling','Slide formatting','Follow-ups','Expense reports','Data pulls'],
+                 people:['Client workshop','Client call','Analysis','Partner review','Pitch','Site visit','Strategy session']},
+    home:       {who:'A week at your firm', admin:['CRM updates','Scheduling','Call notes','Chasing replies','Timesheets','Invoicing','Status report','Data entry','Proposal draft','Follow-ups','Reference checks','Lead research'],
+                 people:['Client call','Candidate call','Pitch meeting','Interview','Client workshop','Strategy session','Briefing']}
+  };
+  // which of the 40 hours are admin (1) — fixed so the picture is the same every visit
+  var MAP = '1101001101100110100110011011001101011001';
+  var DAYS = ['Mon','Tue','Wed','Thu','Fri'], HOURS = ['9','10','11','12','1','2','3','4'];
+  function money(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+
+  Array.prototype.forEach.call(boxes, function(box){
+    var set = SETS[box.getAttribute('data-set')] || SETS.home;
+    var html = '<div class="wk-top"><span class="wk-who">' + set.who + '</span><span class="wk-ex">Example</span>' +
+      '<button type="button" class="wk-all">Hand it all off</button></div>' +
+      '<div class="wk-grid" role="group" aria-label="One working week, by the hour. Grey hours are admin; click or drag across them to hand them to Groundwork.">' +
+      '<span></span>' + DAYS.map(function(d){ return '<span class="wk-d">' + d + '</span>'; }).join('');
+    var ai = 0, pi = 0;
+    for (var r = 0; r < 8; r++){
+      html += '<span class="wk-h">' + HOURS[r] + '</span>';
+      for (var c = 0; c < 5; c++){
+        var k = c * 8 + r, admin = MAP.charAt(k) === '1';
+        var label = admin ? set.admin[ai++ % set.admin.length] : set.people[pi++ % set.people.length];
+        html += admin
+          ? '<button type="button" class="wk-t" data-r="' + r + '" data-c="' + c + '" aria-pressed="false" aria-label="' + DAYS[c] + ' ' + HOURS[r] + ': ' + label + '"><span class="f">' + label + '</span><span class="b">' + label + '</span></button>'
+          : '<span class="wk-t p"><span class="f">' + label + '</span></span>';
+      }
+    }
+    html += '</div><div class="wk-legend"><span><i class="lg-a"></i>Admin</span><span><i class="lg-p"></i>Client &amp; candidate time</span><span><i class="lg-g"></i>Handled by Groundwork</span></div>' +
+      '<div class="wk-out"><div><b class="wk-hrs">0</b><span>hours back a month</span></div><div><b class="wk-val">$0</b><span>of time back a month</span></div></div>' +
+      '<div class="wk-ctl"><label>People on your team <output class="o-n">10</output><input type="range" class="wk-n" min="1" max="50" value="10"></label>' +
+      '<label>What an hour of their time is worth <output class="o-r">$120</output><input type="range" class="wk-r" min="40" max="300" step="10" value="120"></label></div>' +
+      '<p class="wk-hint">Drag across the grey hours to hand them off.</p>';
+    box.innerHTML = html;
+
+    var tiles = Array.prototype.slice.call(box.querySelectorAll('button.wk-t'));
+    var hrsEl = box.querySelector('.wk-hrs'), valEl = box.querySelector('.wk-val');
+    var nEl = box.querySelector('.wk-n'), rEl = box.querySelector('.wk-r'), allBtn = box.querySelector('.wk-all');
+    var shown = {h:0, v:0}, touched = false, painting = null;
+
+    function on(t){ return t.classList.contains('on'); }
+    function set1(t, v, delay){
+      t.style.setProperty('--dl', (delay || 0) + 'ms');
+      t.classList.toggle('on', v); t.setAttribute('aria-pressed', v ? 'true' : 'false');
+    }
+    function update(){
+      var handed = tiles.filter(on).length, n = +nEl.value, rate = +rEl.value;
+      box.querySelector('.o-n').textContent = n;
+      box.querySelector('.o-r').textContent = '$' + rate;
+      var h = handed * n * 4.33, v = h * rate;
+      allBtn.textContent = handed === tiles.length ? 'Put it back' : 'Hand it all off';
+      tween(h, v);
+    }
+    var raf = 0;
+    function tween(h, v){
+      cancelAnimationFrame(raf);
+      var h0 = shown.h, v0 = shown.v, t0 = performance.now();
+      (function step(now){
+        var p = Math.min(1, (now - t0) / 650), e = 1 - Math.pow(1 - p, 3);
+        shown.h = h0 + (h - h0) * e; shown.v = v0 + (v - v0) * e;
+        hrsEl.textContent = Math.round(shown.h).toLocaleString('en-US');
+        valEl.textContent = money(shown.v);
+        if (p < 1) raf = requestAnimationFrame(step);
+      })(t0);
+    }
+    function wave(v){
+      tiles.forEach(function(t){
+        var d = calm ? 0 : (+t.dataset.c * 90 + +t.dataset.r * 45);
+        set1(t, v, d);
+      });
+      setTimeout(update, calm ? 0 : 400);
+    }
+    function touch(){ touched = true; box.classList.add('used'); }
+
+    allBtn.addEventListener('click', function(){ touch(); wave(!tiles.every(on)); });
+    [nEl, rEl].forEach(function(el){ el.addEventListener('input', function(){ touch(); update(); }); });
+
+    // paint: press on a tile, drag across others; they all take the first tile's new state
+    box.querySelector('.wk-grid').addEventListener('pointerdown', function(e){
+      var t = e.target.closest('button.wk-t'); if (!t) return;
+      e.preventDefault(); touch();
+      painting = !on(t); set1(t, painting, 0); update();
+      try { this.setPointerCapture(e.pointerId); } catch(_){}
+    });
+    box.querySelector('.wk-grid').addEventListener('pointermove', function(e){
+      if (painting === null) return;
+      var el = document.elementFromPoint(e.clientX, e.clientY);
+      var t = el && el.closest && el.closest('button.wk-t');
+      if (t && box.contains(t) && on(t) !== painting){ set1(t, painting, 0); update(); }
+    });
+    function stop(){ painting = null; }
+    box.querySelector('.wk-grid').addEventListener('pointerup', stop);
+    box.querySelector('.wk-grid').addEventListener('pointercancel', stop);
+    tiles.forEach(function(t){ t.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); touch(); set1(t, !on(t), 0); update(); } }); });
+
+    update();
+    // self-demo until the visitor plays with it
+    if (!calm){
+      var vis = true;
+      if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis = es[0].isIntersecting; }).observe(box);
+      var phase = false;
+      setTimeout(function loop(){
+        if (touched) return;
+        if (vis && !document.hidden){ phase = !phase; wave(phase); }
+        setTimeout(loop, phase ? 4200 : 2600);
+      }, 1800);
+    }
+  });
 })();
