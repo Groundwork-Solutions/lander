@@ -560,17 +560,17 @@
   });
 })();
 
-/* Hero headline: "We build ___ for consulting and recruiting firms." The middle
-   line cycles through what we build, ending on "whatever you need". It sits on
+/* Hero headline: "Your ___, built and run for you." The middle line cycles
+   through what we build, ending on "next big idea". It sits on
    its own line so changing its width never pushes the other words around.
    Reduced motion: stays on the first phrase. */
 (function(){
   var box = document.getElementById('rot');
   if (!box) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var WORDS = ['custom CRMs','candidate sourcing','CV screening','interview scheduling','ATS integrations',
-               'client reports','call notes','proposal drafts','research briefs','timesheet checks',
-               'placement billing','knowledge search','lead prospecting','client acquisition','whatever you need'];
+  var WORDS = ['custom CRM','candidate sourcing','client acquisition','interview scheduling','CV screening',
+               'lead prospecting','ATS sync','client reports','proposal drafts','timesheet checks',
+               'placement billing','call notes','next big idea'];
   var i = 0;
   setInterval(function(){
     if (document.hidden) return;
@@ -578,7 +578,7 @@
     var old = box.querySelector('.rot-w');
     var next = document.createElement('span');
     next.className = 'rot-w in';
-    next.textContent = WORDS[i];
+    next.textContent = WORDS[i] + ',';
     box.appendChild(next);
     if (old){ old.classList.add('out'); setTimeout(function(){ old.remove(); }, 520); }
     setTimeout(function(){ next.classList.remove('in'); }, 30);
@@ -621,7 +621,7 @@
     var keys = SETS[el.getAttribute('data-set')] || SETS.home;
     var NS = 'http://www.w3.org/2000/svg';
     var gid = 'ng' + Math.random().toString(36).slice(2, 7);
-    el.innerHTML = '<svg class="net-lines" aria-hidden="true"><defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9db4ff"/><stop offset="1" stop-color="#c7a8ff"/></linearGradient><radialGradient id="' + gid + 'p"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#c7d4ff"/><stop offset="1" stop-color="#7a4fe3" stop-opacity="0"/></radialGradient></defs></svg>' +
+    el.innerHTML = '<svg class="net-lines" aria-hidden="true"><defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#15140f"/><stop offset="1" stop-color="#15140f"/></linearGradient><radialGradient id="' + gid + 'p"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#c7d4ff"/><stop offset="1" stop-color="#7a4fe3" stop-opacity="0"/></radialGradient></defs></svg>' +
       '<button type="button" class="net-core" aria-label="Sync every tool"><span class="core-ring"></span><span class="core-ring r2"></span><svg class="core-mark"><use href="#i-root"/></svg><b>Your CRM</b><small>Click to sync</small></button>' +
       '<div class="net-cap" aria-live="polite"><i></i><span>Drag a tool. Click one to see what it does.</span></div>';
     var svg = el.querySelector('svg'), core = el.querySelector('.net-core'), cap = el.querySelector('.net-cap span'), capDot = el.querySelector('.net-cap i');
@@ -664,7 +664,7 @@
     }
     function pulse(o, delay){
       var g = document.createElementNS(NS, 'circle');
-      g.setAttribute('r', '9'); g.setAttribute('fill', 'url(#' + gid + 'p)'); g.setAttribute('class', 'net-pulse');
+      g.setAttribute('r', '3.2'); g.setAttribute('fill', '#9c7a45'); g.setAttribute('class', 'net-pulse');
       svg.appendChild(g);
       pulses.push({o:o, t:-(delay || 0), sp:.011 + Math.random()*.006, g:g});
     }
@@ -759,8 +759,7 @@
   });
 })();
 
-/* ── Page polish: sections rise in as they scroll into view, cards tilt toward
-   the pointer, and the hero glow follows the mouse. All skipped under reduced motion. */
+/* ── Page polish: sections rise in gently as they scroll into view. Skipped under reduced motion. */
 (function(){
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var sel = '.s-head, .pipe li, .feat, .firm, .col, .stepcard, .plan-card, .build-fee, .included, .split-copy, .split > .card, .teaser, .faq details, .term, .stat, .side-card, .ptable-wrap, .closer';
@@ -775,19 +774,4 @@
       n.classList.add('rv'); io.observe(n);
     });
   }
-  Array.prototype.forEach.call(document.querySelectorAll('.firm, .feat, .plan-card'), function(c){
-    c.addEventListener('pointermove', function(e){
-      if (e.pointerType !== 'mouse') return;
-      var r = c.getBoundingClientRect(), x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
-      c.style.transform = 'perspective(900px) rotateX(' + (-y*6).toFixed(2) + 'deg) rotateY(' + (x*6).toFixed(2) + 'deg) translateY(-3px)';
-      c.style.setProperty('--gx', ((x + .5)*100).toFixed(1) + '%'); c.style.setProperty('--gy', ((y + .5)*100).toFixed(1) + '%');
-    });
-    c.addEventListener('pointerleave', function(){ c.style.transform = ''; });
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('.hero, .page-hero'), function(h){
-    h.addEventListener('pointermove', function(e){
-      var r = h.getBoundingClientRect();
-      h.style.setProperty('--mx', (e.clientX - r.left) + 'px'); h.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
-  });
 })();

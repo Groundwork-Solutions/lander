@@ -1,7 +1,7 @@
 <title>Groundwork Solutions — The AI engineering team for consulting and recruiting firms</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
 <style>
 /* Light-only by design */
 :root{
@@ -953,6 +953,198 @@ footer .copy{color:rgba(255,255,255,.45);border-top-color:rgba(255,255,255,.1)}
 .logo-set i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:15px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
 @media (prefers-reduced-motion:reduce){.logo-track{animation:none}}
 
+/* ════════════════════════════════════════════════════════════════════
+   2026-12-15 v4: premium (Azi: "needs to feel more bougee and less ai generated, it
+   feels cheap"). Restraint over effects: warm ivory paper, near-black ink, one antique
+   gold accent, Instrument Serif headlines with italics instead of coloured words,
+   Instrument Sans body, hairline rules, square buttons. No gradients, glows, dot grids,
+   glass or coloured icon tiles. Dark sections are warm black, not navy.
+   ════════════════════════════════════════════════════════════════════ */
+:root{
+  --paper:#f5f1ea; --paper-2:#ece6db; --card:#fbf9f5;
+  --surface:#f5f1ea; --frame:#f5f1ea; --canvas:#ece6db; --sunk:#e4ddd0;
+  --ink:#15140f; --ink-soft:#2b2924; --ink-muted:#615b50; --ink-faint:#9a9386;
+  --hair:rgba(21,20,15,.12); --hair-firm:rgba(21,20,15,.24);
+  --brand:#15140f; --brand-deep:#15140f; --gold:#9c7a45; --gold-soft:#cdb183; --accent-bright:#cdb183;
+  --grad:none; --navy:#15140f; --navy-2:#1c1a15; --night:#15140f; --on-dark:rgba(245,241,234,.66);
+  --display:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --product:var(--sans);
+  --shadow-lift:none; --shadow-panel:0 40px 70px -45px rgba(21,20,15,.45);
+  --jade:#4f6b4a; --flame:#a5543a; --blue:#3d5a80; --teal:#2f5d5a; --amber:#9c7a45; --violet:#6b5a7d; --positive:#4f6b4a;
+  --ai-bg:#15140f;
+}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans)}
+main{background:var(--paper)}
+::selection{background:#e2d4b8}
+.display,.h2{font-family:var(--display);font-weight:400;letter-spacing:-.012em}
+.display{line-height:.98}
+.h2{font-size:clamp(2.4rem,4.8vw,3.8rem);line-height:1.02}
+.h3{font-family:var(--sans);font-weight:600;letter-spacing:-.01em}
+.logo,.kpi b,.stat b,.price b,.plan-nums b,.term h3,.pipe b,.faq summary,.net-core b{font-weight:400}
+.accent,.s .accent,.closer .accent,.teaser .accent,.page-hero .accent,.acq .accent{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit;font-style:italic}
+.eyebrow,.page-hero .eyebrow,.teaser .eyebrow,.acq .eyebrow{font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.lead{color:var(--ink-muted)}
+.col .n,.stepcard .n,.person .role{color:var(--gold);letter-spacing:.2em}
+.checks svg{color:var(--gold)}
+:focus-visible{outline-color:var(--ink)}
+.skip{background:var(--ink)}
+
+/* header: ivory with a hairline */
+header{background:rgba(245,241,234,.9);border-bottom:1px solid var(--hair)}
+header.scrolled{box-shadow:none}
+header .logo,.logo{color:var(--ink);font-family:var(--display);font-size:1.6rem;letter-spacing:-.01em}
+.logo-mark{background:var(--ink);border-radius:6px;color:var(--paper)}
+.navlinks a{color:var(--ink-muted);font-size:.9rem}
+.navlinks a:hover,.navlinks a[aria-current="page"]{color:var(--ink)}
+.navlinks a[aria-current="page"]{box-shadow:inset 0 -1px 0 var(--ink)}
+.menu summary{border-color:var(--hair-firm)}
+.menu summary span{background:var(--ink)}
+.menu nav{background:var(--card);border:1px solid var(--hair);border-radius:4px}
+.menu nav a{border-radius:2px}
+
+/* buttons: square, ink, no sheen */
+.btn{border-radius:2px;font-weight:500;letter-spacing:.01em;height:46px;padding:0 24px}
+.btn-lg{height:54px;padding:0 30px}
+.btn-ink,.navcta .btn-ink,.teaser .btn-ink,.closer .contact .btn-ink{background:var(--ink);color:var(--paper);box-shadow:none;filter:none}
+.btn-ink:hover,.navcta .btn-ink:hover,.teaser .btn-ink:hover,.closer .contact .btn-ink:hover{background:#000;color:var(--paper);filter:none}
+.btn-ink::after{display:none}
+.btn-line,.page-hero .btn-line{border-radius:2px;border:1px solid var(--hair-firm);color:var(--ink);background:transparent}
+.btn-line:hover,.page-hero .btn-line:hover{border-color:var(--ink);background:transparent}
+
+/* hero: ivory, oversized serif, quiet */
+.hero,.page-hero{background:var(--paper);color:var(--ink)}
+.page-hero{border-bottom:1px solid var(--hair)}
+.hero::before,.hero::after,.page-hero::after{display:none}
+.hero .display{color:var(--ink);font-size:clamp(3.1rem,6.6vw,5.8rem)}
+.page-hero .display{color:var(--ink);font-size:clamp(2.8rem,5.6vw,5rem)}
+.hero .hero-copy .lead,.page-hero .lead{color:var(--ink-muted)}
+.hero .chip-tag{background:none;border:0;padding:0;box-shadow:none;color:var(--gold);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:600}
+.hero .chip-tag svg{display:none}
+.rot-w{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);font-style:italic;line-height:1.08}
+.rot{height:1.12em}
+.hero .capture,.capture{background:var(--card);border:1px solid var(--hair-firm);border-radius:2px;box-shadow:none;padding:5px 5px 5px 18px}
+.hero .capture:focus-within,.capture:focus-within{box-shadow:none;border-color:var(--ink)}
+.capture .btn{height:44px}
+.hero-links a{color:var(--ink);border-bottom:1px solid var(--hair-firm);padding-bottom:1px}
+.hero-links a:hover{text-decoration:none;border-color:var(--ink)}
+.hero-links span{color:var(--ink-faint)}
+.hero .caption{color:var(--ink-faint)}
+.hero .caption a{color:var(--ink);border-bottom-color:var(--hair-firm)}
+
+/* connection map, in ink and gold */
+.net-lines path{stroke:rgba(21,20,15,.28);stroke-width:1}
+.net-lines path.on{stroke:var(--gold);stroke-width:1.6}
+.net-pulse{fill:var(--gold)}
+.net-core{background:var(--ink);color:var(--paper);box-shadow:0 0 0 14px rgba(21,20,15,.04),0 0 0 30px rgba(21,20,15,.025),0 30px 50px -25px rgba(21,20,15,.6)}
+.net-core b{font-family:var(--display);font-style:italic;font-size:1.35rem}
+.net-core small{opacity:.6}
+.core-mark{color:var(--gold-soft)}
+.core-ring{border-color:rgba(156,122,69,.45);border-width:1px}
+.net-node{background:var(--card);border:1px solid var(--hair-firm);color:var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:2px;box-shadow:0 8px 18px -12px rgba(21,20,15,.35);font-weight:500;padding:6px 12px 6px 6px}
+.net-node i{background:transparent !important;color:var(--gold);border:1px solid var(--hair-firm);box-shadow:none;font-family:var(--display);font-style:italic;font-weight:400;font-size:14px}
+.net-node:hover,.net-node.on{background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:0 14px 26px -14px rgba(21,20,15,.6)}
+.net-node:hover i,.net-node.on i{border-color:rgba(245,241,234,.3);color:var(--gold-soft)}
+.net-node.drag{box-shadow:0 22px 40px -16px rgba(21,20,15,.6)}
+.net-node:focus-visible{outline-color:var(--ink)}
+.net-cap{background:none;border:0;border-top:1px solid var(--hair);border-radius:0;color:var(--ink-muted);-webkit-backdrop-filter:none;backdrop-filter:none;font-size:13px;padding:10px 4px 0}
+.net-cap i{background:var(--gold) !important;box-shadow:none;width:6px;height:6px}
+
+/* ticker: an italic serif line between two rules */
+.ticker{background:var(--paper);color:var(--ink);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.ticker-row span{font-family:var(--display);font-style:italic;font-size:1.45rem;padding:18px 0 18px 32px;gap:32px}
+.ticker-row span::after{width:5px;height:5px;background:var(--gold);opacity:1}
+
+/* cards: hairlines, no shadows, no colour tiles, no tilt */
+.firm,.feat,.col,.plan-card,.stat,.card,.field,.build-fee,.included,.side-card,.ptable-wrap,.pricing,.teaser,.closer,.contact,.app{border-radius:4px}
+.firm,.feat,.col,.plan-card,.stat,.side-card{background:var(--card);border:1px solid var(--hair);box-shadow:none}
+.firm:hover,.feat:hover{transform:none;border-color:var(--hair-firm);box-shadow:none}
+.firm::after,.feat::after,.plan-card::after{display:none}
+.ic,.firm + .firm .ic{background:transparent;border:1px solid var(--hair-firm);color:var(--ink);border-radius:50%}
+.ic svg{width:19px;height:19px;stroke-width:1.5}
+.feat:hover .ic{transform:none}
+.firm .h3{font-family:var(--display);font-weight:400;font-size:2rem;letter-spacing:-.01em}
+.firm .go{color:var(--ink);border-bottom:1px solid var(--ink);align-self:flex-start;padding-bottom:2px}
+.feat .h3{font-size:1.05rem}
+.stat b{color:var(--ink);font-family:var(--display)}
+.stepcard{border-top-color:var(--ink)}
+.timeline .stepcard::before{background:var(--gold)}
+
+/* acquisition: warm black band */
+.acq{background:var(--night);color:var(--paper)}
+.acq .h2{color:var(--paper)}
+.acq .lead{color:var(--on-dark)}
+.acq .eyebrow{color:var(--gold-soft)}
+.pipe::before{background:rgba(245,241,234,.16)}
+.pipe::after{background:var(--gold-soft);box-shadow:0 0 10px 1px rgba(205,177,131,.55);width:7px;height:7px;top:31px}
+.pipe .ic{background:transparent;border:1px solid rgba(245,241,234,.22);color:var(--gold-soft);border-radius:50%;-webkit-backdrop-filter:none;backdrop-filter:none}
+.pipe li:hover .ic{background:rgba(245,241,234,.05);transform:none}
+.pipe b{font-family:var(--display);font-size:1.75rem}
+.pipe b::before{color:var(--gold-soft);font-style:italic}
+.acq .btn-ink{background:var(--paper);color:var(--ink)}
+.acq .btn-ink:hover{background:#fff;color:var(--ink)}
+
+/* tools wall: names set in serif, no tiles */
+.logo-wall{gap:8px}
+.logo-set{gap:60px;padding-right:60px}
+.logo-set span{background:none;border:0;box-shadow:none;padding:4px 0;font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,2.8vw,2.4rem);color:var(--ink-soft);letter-spacing:-.01em}
+.logo-row.rev .logo-set span{font-style:italic;color:var(--ink-muted)}
+.logo-set span:hover{transform:none;color:var(--gold);box-shadow:none}
+.logo-set i{display:none}
+.crm-tools span,.crm-tools.wall span{border-radius:2px;background:var(--card)}
+.crm-tools span::before{background:var(--gold)}
+
+/* widgets: earthier */
+.app{border:1px solid var(--hair);box-shadow:var(--shadow-panel)}
+.app-bar{background:var(--paper-2)}
+.row.new{background:#efe7d6}
+.p-hand{background:#ece2cf;color:var(--ink)}
+.p-done{background:#e2e8da;color:#3f5a3a}
+.tag,.pill{border-radius:2px}
+.crm-av{background:var(--paper-2);color:var(--ink)}
+.crm-stages span{border-radius:2px;background:var(--card)}
+.crm-stages .now{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.field{--bg:var(--card) !important;--acc:var(--ink) !important;--acc-soft:rgba(21,20,15,.06) !important;--acc-glow:rgba(21,20,15,.22) !important;--acc-ink:var(--paper) !important;border:1px solid var(--hair)}
+.ring.ring-on .ring-floor{background:radial-gradient(closest-side,rgba(156,122,69,.12),transparent)}
+.ring-tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink)}
+.sup-top .logo-mark,.crm-top .logo-mark{background:var(--ink)}
+
+/* pricing */
+.build-fee,.included,.pricing{background:var(--paper-2);border:1px solid var(--hair);box-shadow:none}
+.plan-card.hot{border-color:var(--ink);box-shadow:none}
+.price b{font-family:var(--display);font-size:clamp(3rem,5vw,4rem);letter-spacing:-.02em}
+.plan-card.hot .price b{color:var(--ink)}
+.ptable .hot{background:var(--paper-2)}
+.ptable thead th.hot{color:var(--ink)}
+.faq summary{font-family:var(--display);font-size:1.6rem;letter-spacing:-.01em}
+.faq summary::after{color:var(--gold);font-family:var(--sans);font-weight:300}
+.faq a,.side-card a:not(.btn){color:var(--ink);border-bottom:1px solid var(--hair-firm)}
+
+/* teaser and closing */
+.teaser{background:var(--card);color:var(--ink);border:1px solid var(--hair)}
+.teaser .h2{color:var(--ink)}
+.teaser .lead{color:var(--ink-muted)}
+.teaser .eyebrow{color:var(--gold)}
+.closing{background:var(--paper)}
+.closer{background:var(--night);color:var(--paper);border:0}
+.closer .h2{color:var(--paper)}
+.closer p,.closer .or{color:var(--on-dark)}
+.closer .or a{color:var(--paper);border-bottom-color:rgba(245,241,234,.35)}
+.closer-btns .btn-ink{background:var(--paper);color:var(--ink)}
+.closer-btns .btn-ink:hover{background:#fff;color:var(--ink)}
+.closer .btn-line{color:var(--paper);border-color:rgba(245,241,234,.3)}
+.closer .btn-line:hover{border-color:var(--paper);background:transparent}
+.contact{background:var(--card);border:1px solid var(--hair);box-shadow:none}
+.contact input,.contact select,.contact textarea{border-radius:2px;background:#fff}
+.contact input:focus,.contact select:focus,.contact textarea:focus{border-color:var(--ink);box-shadow:none}
+
+/* footer: warm black */
+footer{background:var(--night);color:var(--on-dark)}
+footer .logo{color:var(--paper)}
+footer .logo-mark{background:var(--paper);color:var(--ink)}
+.foot-cols b{color:var(--gold-soft)}
+.rv{transform:translateY(16px);transition-duration:1s}
+
 </style>
 
 <a class="skip" href="#main">Skip to content</a>
@@ -973,7 +1165,7 @@ footer .copy{color:rgba(255,255,255,.45);border-top-color:rgba(255,255,255,.1)}
   <symbol id="i-loop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></g></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
-  <symbol id="i-root" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v7m0 0-5 5v5m5-10 5 5v5m-5-10v10"/></g></symbol>
+  <symbol id="i-root" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="M17.6 6.9A7.5 7.5 0 1 0 19.5 12H13.4"/><circle cx="12.3" cy="12" r="2.1" fill="currentColor"/></symbol>
 </svg>
 
 
@@ -999,8 +1191,8 @@ footer .copy{color:rgba(255,255,255,.45);border-top-color:rgba(255,255,255,.1)}
   <div class="wrap hero-split">
     <div class="hero-copy">
       <span class="chip-tag fade"><svg><use href="#i-shield"/></svg>Built for consulting and recruiting firms</span>
-      <h1 class="display rot-h" aria-label="We build custom CRMs, client acquisition, sourcing, screening, scheduling, reporting and billing workflows, and whatever else your firm needs, for consulting and recruiting firms."><span aria-hidden="true"><span class="w" style="--i:0">We</span> <span class="w" style="--i:1">build</span><span class="rot" id="rot"><span class="rot-w">custom CRMs</span></span><span class="w" style="--i:3">for consulting</span> <span class="w" style="--i:4">and recruiting firms.</span></span></h1>
-      <p class="lead fade" style="--d:380ms">One engineering team for everything your firm runs on: a custom CRM connected to every tool you use, and every workflow around it, from finding new clients to billing them. We build it, plug it in and run it 24/7. You run the firm.</p>
+      <h1 class="display rot-h" aria-label="Your custom CRM, sourcing, scheduling and client acquisition, built and run for you."><span aria-hidden="true"><span class="w" style="--i:0">Your</span><span class="rot" id="rot"><span class="rot-w">custom CRM,</span></span><span class="w" style="--i:2">built and run</span> <span class="w" style="--i:3">for you.</span></span></h1>
+      <p class="lead fade" style="--d:380ms">One engineering team for your whole firm: a CRM connected to every tool you use, and every workflow around it, from finding clients to billing them. You run the firm.</p>
       <form class="capture fade" id="capture" style="--d:480ms" action="#contact" novalidate>
         <label class="sr" for="capture-email">Work email</label>
         <input id="capture-email" type="email" autocomplete="email" placeholder="you@yourfirm.com">
@@ -1856,17 +2048,17 @@ footer .copy{color:rgba(255,255,255,.45);border-top-color:rgba(255,255,255,.1)}
   });
 })();
 
-/* Hero headline: "We build ___ for consulting and recruiting firms." The middle
-   line cycles through what we build, ending on "whatever you need". It sits on
+/* Hero headline: "Your ___, built and run for you." The middle line cycles
+   through what we build, ending on "next big idea". It sits on
    its own line so changing its width never pushes the other words around.
    Reduced motion: stays on the first phrase. */
 (function(){
   var box = document.getElementById('rot');
   if (!box) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var WORDS = ['custom CRMs','candidate sourcing','CV screening','interview scheduling','ATS integrations',
-               'client reports','call notes','proposal drafts','research briefs','timesheet checks',
-               'placement billing','knowledge search','lead prospecting','client acquisition','whatever you need'];
+  var WORDS = ['custom CRM','candidate sourcing','client acquisition','interview scheduling','CV screening',
+               'lead prospecting','ATS sync','client reports','proposal drafts','timesheet checks',
+               'placement billing','call notes','next big idea'];
   var i = 0;
   setInterval(function(){
     if (document.hidden) return;
@@ -1874,7 +2066,7 @@ footer .copy{color:rgba(255,255,255,.45);border-top-color:rgba(255,255,255,.1)}
     var old = box.querySelector('.rot-w');
     var next = document.createElement('span');
     next.className = 'rot-w in';
-    next.textContent = WORDS[i];
+    next.textContent = WORDS[i] + ',';
     box.appendChild(next);
     if (old){ old.classList.add('out'); setTimeout(function(){ old.remove(); }, 520); }
     setTimeout(function(){ next.classList.remove('in'); }, 30);
@@ -1917,7 +2109,7 @@ footer .copy{color:rgba(255,255,255,.45);border-top-color:rgba(255,255,255,.1)}
     var keys = SETS[el.getAttribute('data-set')] || SETS.home;
     var NS = 'http://www.w3.org/2000/svg';
     var gid = 'ng' + Math.random().toString(36).slice(2, 7);
-    el.innerHTML = '<svg class="net-lines" aria-hidden="true"><defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9db4ff"/><stop offset="1" stop-color="#c7a8ff"/></linearGradient><radialGradient id="' + gid + 'p"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#c7d4ff"/><stop offset="1" stop-color="#7a4fe3" stop-opacity="0"/></radialGradient></defs></svg>' +
+    el.innerHTML = '<svg class="net-lines" aria-hidden="true"><defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#15140f"/><stop offset="1" stop-color="#15140f"/></linearGradient><radialGradient id="' + gid + 'p"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#c7d4ff"/><stop offset="1" stop-color="#7a4fe3" stop-opacity="0"/></radialGradient></defs></svg>' +
       '<button type="button" class="net-core" aria-label="Sync every tool"><span class="core-ring"></span><span class="core-ring r2"></span><svg class="core-mark"><use href="#i-root"/></svg><b>Your CRM</b><small>Click to sync</small></button>' +
       '<div class="net-cap" aria-live="polite"><i></i><span>Drag a tool. Click one to see what it does.</span></div>';
     var svg = el.querySelector('svg'), core = el.querySelector('.net-core'), cap = el.querySelector('.net-cap span'), capDot = el.querySelector('.net-cap i');
@@ -1960,7 +2152,7 @@ footer .copy{color:rgba(255,255,255,.45);border-top-color:rgba(255,255,255,.1)}
     }
     function pulse(o, delay){
       var g = document.createElementNS(NS, 'circle');
-      g.setAttribute('r', '9'); g.setAttribute('fill', 'url(#' + gid + 'p)'); g.setAttribute('class', 'net-pulse');
+      g.setAttribute('r', '3.2'); g.setAttribute('fill', '#9c7a45'); g.setAttribute('class', 'net-pulse');
       svg.appendChild(g);
       pulses.push({o:o, t:-(delay || 0), sp:.011 + Math.random()*.006, g:g});
     }
@@ -2055,8 +2247,7 @@ footer .copy{color:rgba(255,255,255,.45);border-top-color:rgba(255,255,255,.1)}
   });
 })();
 
-/* ── Page polish: sections rise in as they scroll into view, cards tilt toward
-   the pointer, and the hero glow follows the mouse. All skipped under reduced motion. */
+/* ── Page polish: sections rise in gently as they scroll into view. Skipped under reduced motion. */
 (function(){
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var sel = '.s-head, .pipe li, .feat, .firm, .col, .stepcard, .plan-card, .build-fee, .included, .split-copy, .split > .card, .teaser, .faq details, .term, .stat, .side-card, .ptable-wrap, .closer';
@@ -2071,21 +2262,6 @@ footer .copy{color:rgba(255,255,255,.45);border-top-color:rgba(255,255,255,.1)}
       n.classList.add('rv'); io.observe(n);
     });
   }
-  Array.prototype.forEach.call(document.querySelectorAll('.firm, .feat, .plan-card'), function(c){
-    c.addEventListener('pointermove', function(e){
-      if (e.pointerType !== 'mouse') return;
-      var r = c.getBoundingClientRect(), x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
-      c.style.transform = 'perspective(900px) rotateX(' + (-y*6).toFixed(2) + 'deg) rotateY(' + (x*6).toFixed(2) + 'deg) translateY(-3px)';
-      c.style.setProperty('--gx', ((x + .5)*100).toFixed(1) + '%'); c.style.setProperty('--gy', ((y + .5)*100).toFixed(1) + '%');
-    });
-    c.addEventListener('pointerleave', function(){ c.style.transform = ''; });
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('.hero, .page-hero'), function(h){
-    h.addEventListener('pointermove', function(e){
-      var r = h.getBoundingClientRect();
-      h.style.setProperty('--mx', (e.clientX - r.left) + 'px'); h.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
-  });
 })();
 
 </script>
