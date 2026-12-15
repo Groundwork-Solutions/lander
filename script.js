@@ -537,9 +537,9 @@
       .then(function(r){ return r.json().catch(function(){ return {ok:false}; }); })
       .then(function(res){
         if (res.ok){ form.reset(); say('Thanks. It’s with us, and we’ll reply within one business day.', 'ok'); }
-        else say(res.error || 'That didn’t send. Please email dothan@trygroundworksolutions.com.', 'err');
+        else say(res.error || 'That didn’t send. Please email azi@trygroundworksolutions.com.', 'err');
       })
-      .catch(function(){ say('That didn’t send. Please email dothan@trygroundworksolutions.com.', 'err'); })
+      .catch(function(){ say('That didn’t send. Please email azi@trygroundworksolutions.com.', 'err'); })
       .then(function(){ btn.disabled = false; });
   });
 })();

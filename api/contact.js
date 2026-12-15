@@ -3,7 +3,7 @@
    CONTACT_TO / CONTACT_FROM are optional overrides; CONTACT_FROM must be on a
    domain verified in Resend, or Resend will refuse to send. */
 
-const TO = process.env.CONTACT_TO || 'dothan@trygroundworksolutions.com';
+const TO = process.env.CONTACT_TO || 'azi@trygroundworksolutions.com';
 const FROM = process.env.CONTACT_FROM || 'Groundwork website <website@trygroundworksolutions.com>';
 
 const SIZES = ['1–10', '11–50', '51–200', '201–1,000', '1,000+'];
