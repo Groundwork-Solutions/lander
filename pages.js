@@ -13,7 +13,7 @@
 const fs = require('fs');
 
 const SITE = 'https://www.trygroundworksolutions.com';
-const CAL = 'https://calendar.app.google/C2f3wrVxgt5ZZfZe9';
+const CAL = 'https://calendar.app.google/Ekydx6XUnrUcvtT69';
 
 const PAGES = {
   recruiting: {
