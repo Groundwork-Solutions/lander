@@ -48,6 +48,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/enquiry",
+      "destination": "https://gw-site.bibbinsazi.workers.dev/contact"
+    },
+    {
       "source": "/crm/",
       "destination": "https://groundwork-au-pipeline.vercel.app/"
     },
