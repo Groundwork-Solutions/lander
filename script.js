@@ -756,3 +756,14 @@
     }
   });
 })();
+
+/* "Who it's for" dropdown: opens on hover (CSS) and on click or tap; closes on a click outside or Escape. */
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.navdrop'), function(d){
+    var b = d.querySelector('.navdrop-btn');
+    function set(open){ d.classList.toggle('open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    b.addEventListener('click', function(e){ e.stopPropagation(); set(!d.classList.contains('open')); });
+    document.addEventListener('click', function(e){ if (!d.contains(e.target)) set(false); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') set(false); });
+  });
+})();

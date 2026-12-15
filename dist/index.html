@@ -986,6 +986,21 @@ header .logo,.logo{color:var(--ink);font-family:var(--display);font-weight:700;l
 .navlinks a:hover,.navlinks a[aria-current="page"]{color:var(--ink)}
 .navlinks a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--brand)}
 .menu summary{border-color:var(--hair-firm)}
+/* "Who it's for" dropdown in the top menu (Recruiting, Consulting, Sales) */
+.navdrop{position:relative;display:flex}
+.navdrop-btn{display:inline-flex;align-items:center;gap:5px;background:none;border:0;padding:0;font:inherit;font-size:.875rem;font-weight:500;color:var(--ink-muted);cursor:pointer;transition:color .15s}
+.navdrop-btn svg{width:12px;height:12px;transition:transform .2s}
+.navdrop-btn:hover,.navdrop.open .navdrop-btn,.navdrop-btn[aria-current="page"]{color:var(--ink)}
+.navdrop-btn[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--brand)}
+.navdrop.open .navdrop-btn svg{transform:rotate(180deg)}
+.navdrop-menu{position:absolute;top:calc(100% + 16px);left:50%;min-width:290px;background:#fff;border:1px solid var(--hair);border-radius:16px;box-shadow:var(--shadow-panel);padding:8px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translate(-50%,6px);transition:opacity .18s,transform .18s,visibility .18s;z-index:60}
+.navdrop-menu::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px}
+.navdrop.open .navdrop-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media (hover:hover){.navdrop:hover .navdrop-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}.navdrop:hover .navdrop-btn svg{transform:rotate(180deg)}}
+.navlinks .navdrop-menu a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;color:var(--ink);box-shadow:none}
+.navlinks .navdrop-menu a b{font-weight:600;font-size:.9rem}
+.navlinks .navdrop-menu a span{font-size:.8rem;color:var(--ink-muted);font-weight:400}
+.navlinks .navdrop-menu a:hover,.navlinks .navdrop-menu a[aria-current="page"]{background:var(--canvas)}
 .menu summary span{background:var(--ink)}
 
 /* buttons */
@@ -1197,9 +1212,10 @@ footer .logo{color:#fff}
   <div class="wrap nav">
     <a class="logo" href="/"><span class="logo-mark"><svg><use href="#i-root"/></svg></span>groundwork</a>
     <nav class="navlinks" aria-label="Main">
-      <a href="/recruiting/">Recruiting</a>
-      <a href="/consulting/">Consulting</a>
-      <a href="/sales/">Sales</a>
+      <div class="navdrop">
+        <button type="button" class="navdrop-btn" aria-haspopup="true" aria-expanded="false">Who it's for<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="navdrop-menu"><a href="/recruiting/"><b>Recruiting &amp; search</b><span>Sourcing, screening, scheduling, billing</span></a><a href="/consulting/"><b>Consulting &amp; advisory</b><span>Proposals, notes, timesheets, research</span></a><a href="/sales/"><b>Sales outreach</b><span>Lead lists, LinkedIn and email, booked calls</span></a></div>
+      </div>
       <a href="/custom-crm/">Custom CRM</a>
       <a href="/custom-build/">Custom build</a>
       <a href="/pricing/">Pricing</a>
@@ -1207,7 +1223,7 @@ footer .logo{color:#fff}
     </nav>
     <div class="navcta">
       <a class="btn btn-ink" href="https://calendar.app.google/Ekydx6XUnrUcvtT69">Book a call<svg><use href="#i-arrow"/></svg></a>
-      <details class="menu"><summary aria-label="Menu"><span></span><span></span></summary><nav aria-label="Menu"><a href="/recruiting/">Recruiting</a><a href="/consulting/">Consulting</a><a href="/sales/">Sales</a><a href="/custom-crm/">Custom CRM</a><a href="/custom-build/">Custom build</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></details>
+      <details class="menu"><summary aria-label="Menu"><span></span><span></span></summary><nav aria-label="Menu"><a href="/recruiting/">Recruiting &amp; search</a><a href="/consulting/">Consulting &amp; advisory</a><a href="/sales/">Sales outreach</a><a href="/custom-crm/">Custom CRM</a><a href="/custom-build/">Custom build</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></details>
     </div>
   </div>
 </header>
@@ -2281,6 +2297,17 @@ footer .logo{color:#fff}
         setTimeout(loop, phase ? 4200 : 2600);
       }, 1800);
     }
+  });
+})();
+
+/* "Who it's for" dropdown: opens on hover (CSS) and on click or tap; closes on a click outside or Escape. */
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.navdrop'), function(d){
+    var b = d.querySelector('.navdrop-btn');
+    function set(open){ d.classList.toggle('open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    b.addEventListener('click', function(e){ e.stopPropagation(); set(!d.classList.contains('open')); });
+    document.addEventListener('click', function(e){ if (!d.contains(e.target)) set(false); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') set(false); });
   });
 })();
 

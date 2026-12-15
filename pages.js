@@ -50,10 +50,14 @@ const PAGES = {
   },
 };
 
+// Azi 2026-12-15: "feel like there's a bit much going": the three team pages sit under one menu item.
+const FOR_TEAMS = [
+  ['recruiting', 'Recruiting &amp; search', 'Sourcing, screening, scheduling, billing'],
+  ['consulting', 'Consulting &amp; advisory', 'Proposals, notes, timesheets, research'],
+  ['sales', 'Sales outreach', 'Lead lists, LinkedIn and email, booked calls'],
+];
+
 const NAV = [
-  ['recruiting', 'Recruiting'],
-  ['consulting', 'Consulting'],
-  ['sales', 'Sales'],
   ['custom-crm', 'Custom CRM'],
   ['custom-build', 'Custom build'],
   ['pricing', 'Pricing'],
@@ -63,9 +67,15 @@ const NAV = [
 const arrow = '<svg><use href="#i-arrow"/></svg>';
 
 function header(active) {
-  const links = NAV.map(([slug, label]) =>
-    `<a href="/${slug}/"${slug === active ? ' aria-current="page"' : ''}>${label}</a>`).join('\n      ');
-  const menu = NAV.concat([['contact', 'Contact']]).map(([slug, label]) =>
+  const inGroup = FOR_TEAMS.some(([slug]) => slug === active);
+  const drop = `<div class="navdrop">
+        <button type="button" class="navdrop-btn" aria-haspopup="true" aria-expanded="false"${inGroup ? ' aria-current="page"' : ''}>Who it's for<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="navdrop-menu">${FOR_TEAMS.map(([slug, label, sub]) =>
+          `<a href="/${slug}/"${slug === active ? ' aria-current="page"' : ''}><b>${label}</b><span>${sub}</span></a>`).join('')}</div>
+      </div>`;
+  const links = [drop].concat(NAV.map(([slug, label]) =>
+    `<a href="/${slug}/"${slug === active ? ' aria-current="page"' : ''}>${label}</a>`)).join('\n      ');
+  const menu = FOR_TEAMS.map(([slug, label]) => [slug, label]).concat(NAV, [['contact', 'Contact']]).map(([slug, label]) =>
     `<a href="/${slug}/">${label}</a>`).join('');
   return `<header id="top">
   <div class="wrap nav">
