@@ -30,7 +30,7 @@ const PAGES = {
   },
   pricing: {
     title: 'Pricing',
-    desc: 'A $1,000 build fee, then a monthly retainer per seat: $500 for 1 to 9 seats, $350 for 10 to 19, $250 for 20 or more. Support, changes and maintenance included.',
+    desc: 'No build fee. A monthly retainer per seat: $500 for 1 to 4 seats, $400 for 5 to 15, $350 for 16 or more. Building, support, changes and maintenance included.',
   },
   about: {
     title: 'About us',
