@@ -23,72 +23,74 @@
 
   // ── conversation scripts: [speaker, text]. them = person, ai = agent, sys = status line
   var SCRIPTS = {
-    rec: [
-      ['sys','Incoming call · Sun 7:40pm'],
-      ['them','Hi, water is coming through my kitchen ceiling. Can someone come out?'],
-      ['ai','I can help. Is it still running, or have you shut off the main?'],
-      ['them','Shut it off. It stopped.'],
-      ['ai','Good. I have a tech at 8am tomorrow, or an emergency visit tonight for $189. Which works?'],
-      ['them','8am is fine.'],
-      ['cal',{day:'Mon, Sep 28',rows:[['7am','Water heater swap','Dave'],['8am','Ceiling leak · 12 Birch Ln','Mike',1],['9am']]}],
-      ['ai','You’re booked for 8am. Mike will text when he’s on the way.'],
-      ['ok','✓ Added to calendar · summary texted to owner']
+    crm: [
+      ['them','Who on the VP Finance search haven’t we spoken to this week?'],
+      ['sys','Checked CRM · Gmail · calendar · call notes'],
+      ['ai','3 of 8. Priya Shah hasn’t replied since Monday, Tom Walsh missed Tuesday’s call, and Ana Ruiz is waiting on the salary range.'],
+      ['them','Draft a nudge for all three.'],
+      ['ai','Done. Three drafts in your outbox, each picking up where you left off.'],
+      ['ok','✓ Logged on each record']
+    ],
+    screen: [
+      ['sys','New applicant · Senior Accountant · Boston'],
+      ['ai','Hi Maya, thanks for applying. Three quick questions: are you a CPA, how many years in audit, and are you open to hybrid in Boston?'],
+      ['them','Yes CPA, 6 years at a Big 4 firm, and hybrid is great.'],
+      ['sys','Scored 88 against the brief'],
+      ['ai','Great fit. Jess on our team can speak Thursday at 11 or 3. Which suits you?'],
+      ['them','11 works'],
+      ['cal',{day:'Thu, Dec 17',rows:[['10am','Client call · Hartwell','Jess'],['11am','Screen · Maya Chen, CPA','Jess',1],['12pm']]}],
+      ['ok','✓ Booked · CV and answers on her record']
     ],
     book: [
-      ['them','Any chance Thursday afternoon for the furnace tune-up?'],
-      ['ai','Thursday works. I have 2:00 or 4:30. Which is better?'],
-      ['them','2 please'],
-      ['cal',{day:'Thu, Oct 1',rows:[['1pm','Boiler service','Ray'],['2pm','Furnace tune-up · 14 Oak St','Ray',1],['3pm']]}],
-      ['ai','You’re booked Thu 2:00pm. I’ll text a reminder Wednesday evening.'],
-      ['ok','✓ Added to calendar · reminder queued']
-    ],
-    tix: [
-      ['them','Where’s my order? #48812'],
-      ['sys','Read order history + shipping policy'],
-      ['ai','Hi Sam, it shipped Monday with UPS and arrives tomorrow by 7pm. Tracking is below.'],
-      ['them','Perfect, thanks!'],
-      ['ok','✓ Ticket closed in 90 seconds']
+      ['them','Can we see Daniel again next week? Tuesday or Wednesday afternoon.'],
+      ['sys','Checked Daniel’s availability · your calendar'],
+      ['ai','Daniel is free Tuesday 2:00 or Wednesday 3:30. Shall I lock in Tuesday?'],
+      ['them','Tuesday please'],
+      ['cal',{day:'Tue, Dec 22',rows:[['1pm','Intake · Corbin Legal','You'],['2pm','2nd interview · Daniel Park','Client',1],['3pm']]}],
+      ['ai','Booked. Invites with the video link are with you and Daniel.'],
+      ['ok','✓ Stage moved to second interview']
     ],
     lead: [
-      ['them','Find more companies like our three best accounts.'],
-      ['sys','Searching 3 counties · checking contacts'],
-      ['leads',{title:'12 matches',meta:'top 3 shown',rows:[
-        ['Ridgeline Property Mgmt','40 rentals · Dana Kim, Ops','Hiring maintenance lead','#2d6a73'],
-        ['Summit HOA Services','12 communities · Raj Patel, GM','Won new contract','#7a4bb0'],
-        ['Blue Oak Apartments','220 units · Lisa Moreno, Owner','Opened 2nd site','#2f6fd6']]}],
-      ['ai','Top pick is Ridgeline. They just posted a maintenance job, so the opener mentions it.'],
-      ['mail',{to:'dana@ridgelinepm.com',subject:'Your maintenance lead opening',body:'Hi Dana, saw Ridgeline is <mark>hiring a maintenance lead</mark> for its 40 rentals. While you look, we can cover after-hours calls for your tenants…'}],
-      ['ai','Queue all 12 for tomorrow morning?'],
+      ['them','Find firms like our three best clients that are hiring right now.'],
+      ['sys','Checked job posts, news and funding · verifying contacts'],
+      ['leads',{title:'14 matches',meta:'top 3 shown',rows:[
+        ['Harbor Logistics','600 staff · Dana Kim, VP People','Posted 4 finance roles','#2d6a73'],
+        ['Summit Health Partners','3 clinics · Raj Patel, COO','Opened a new site','#7a4bb0'],
+        ['Blue Oak Capital','80 staff · Lisa Moreno, CFO','Raised a new fund','#2f6fd6']]}],
+      ['ai','Top pick is Harbor. They posted four finance roles this month, so the opener mentions it.'],
+      ['mail',{label:'Draft opener',count:'1 of 14',to:'dana@harborlogistics.com',subject:'Your finance hiring',body:'Hi Dana, saw Harbor has <mark>four finance roles open</mark> right now. We place senior finance people in logistics, and have two candidates you might want to meet…'}],
+      ['ai','Send all 14 tomorrow at 9am?'],
       ['them','Yes, queue them.'],
-      ['ok','✓ 12 openers scheduled for 9am']
+      ['ok','✓ 14 openers scheduled · logged in your CRM']
     ],
     inv: [
-      ['sys','New email from Ferguson · 1 PDF attached'],
-      ['doc',{name:'INV-88412.pdf',po:'PO #2207',more:'10 more lines match',rows:[
-        ['L7','1/2" PEX, 100 ft','6','6'],
-        ['L8','SharkBite couplings','30','30'],
-        ['L9','3/4" copper elbows','40','24'],
-        ['L10','Pipe insulation','12','12']]}],
-      ['ai','13 of 14 lines match. Line 9 bills 40 elbows, but you ordered 24. That\u2019s $38.40 extra.'],
-      ['them','Good catch. Post the rest, I’ll call them about line 9.'],
-      ['ai','Posted to QuickBooks. Line 9 is held with a note.'],
-      ['ok','✓ Posted · 1 exception']
+      ['sys','Week ending Dec 11 · 4 timesheets in'],
+      ['doc',{name:'Timesheets · Week 50',po:'SOW limits',cols:['Hours','Limit'],more:'12 more consultants match',rows:[
+        ['MK','M. Kaplan · Acme rollout','40','40'],
+        ['JL','J. Lee · Acme rollout','38','38'],
+        ['RN','R. Nair · Delta audit','46','40'],
+        ['SO','S. Ortiz · Delta audit','32','32']]}],
+      ['ai','15 of 16 match. Raj Nair billed 46 hours on Delta, but the SOW caps him at 40.'],
+      ['them','Invoice the rest. I’ll ask Delta to approve the extra 6.'],
+      ['ai','Invoices sent. Raj’s week is held with a note.'],
+      ['ok','✓ 15 invoiced · 1 held']
+    ],
+    notes: [
+      ['sys','Call ended · Corbin Legal intake · 32 min'],
+      ['ai','Notes saved to Corbin Legal: two associate roles, litigation, start by March, fee agreed at 22%.'],
+      ['sys','Created 2 roles · set next steps'],
+      ['ai','Follow-up email drafted with the role summary and fee terms for your OK.'],
+      ['them','Looks good, send it.'],
+      ['ok','✓ Sent · reminder set for Friday']
     ],
     sup: [
       ['sys','Sat 11:42pm · message to your engineers'],
-      ['them','The booking bot just sent a customer last week’s address.'],
+      ['them','Interview invites just went out with last week’s video link.'],
       ['ai','On it. Checking the logs now.'],
-      ['sys','Cause found · the calendar app renamed a field today'],
-      ['ai','Fixed. 2 bookings were affected. Both customers have been re-sent the right address.'],
+      ['sys','Cause found · Zoom changed how it returns links today'],
+      ['ai','Fixed. 2 invites were affected. Both candidates and the client have the right link now.'],
       ['them','That was quick, thank you.'],
       ['ok','✓ Ticket closed in 18 min · in your monthly report']
-    ],
-    kb: [
-      ['them','What’s the warranty on the RX-40?'],
-      ['sys','Searched manuals + price lists'],
-      ['ai','3 years parts, 1 year labour. Source: RX-40 manual, page 14.'],
-      ['them','Does that cover the pump?'],
-      ['ai','Yes. The pump is listed under parts, same page, section 2.']
     ]
   };
 
@@ -116,14 +118,14 @@
     }
     if (kind === 'mail'){
       d.className = 'xcard mail';
-      d.innerHTML = '<div class="x-h"><svg><use href="#i-inbox"/></svg>Draft opener<span>1 of 12</span></div>' +
+      d.innerHTML = '<div class="x-h"><svg><use href="#i-inbox"/></svg>' + (text.label || 'Draft opener') + '<span>' + (text.count || '1 of 12') + '</span></div>' +
         '<div class="to"><span>To</span><b>' + text.to + '</b><span>Subject</span><b>' + text.subject + '</b></div><p>' + text.body + '</p>';
       return d;
     }
     if (kind === 'doc'){
       d.className = 'xcard doc';
       var g = '<span class="scan"></span><div class="x-h"><svg><use href="#i-doc"/></svg>' + text.name + '<span>vs ' + text.po + '</span></div>' +
-        '<div class="drow head"><span>#</span><span>Item</span><span class="n">Billed</span><span class="n">PO</span><span></span></div>';
+        '<div class="drow head"><span>#</span><span>Item</span><span class="n">' + ((text.cols||[])[0] || 'Billed') + '</span><span class="n">' + ((text.cols||[])[1] || 'PO') + '</span><span></span></div>';
       text.rows.forEach(function(r, i){
         var bad = r[3] !== r[2];
         g += '<div class="drow' + (bad ? ' flag' : '') + '" style="--k:' + i + '"><code>' + r[0] + '</code><span>' + r[1] + '</span>' +
@@ -200,14 +202,14 @@
   // ── hero dashboard: a week of work from the client's Groundwork team
   // [colour, icon, what happened, detail, pill class, pill text, kpi to bump, by how much]
   var POOL = [
-    ['brand','i-check','Went live','Missed-call text-back, watched by us','p-done','Live','wf',1],
-    ['jade','i-shield','Fixed','Booking app changed its API, workflow updated','p-done','Fixed',null,0],
-    ['flame','i-inbox','Your ticket','Change the wording on quote follow-ups','p-done','Done','hrs',2],
-    ['blue','i-chat','Weekly call','New idea: reorder alerts from stock levels','p-hand','Priced','hrs',3],
-    ['teal','i-doc','Report','Morning sales brief sent to the owner','p-done','Sent','hrs',1],
-    ['brand','i-check','Went live','Supplier invoices checked against POs','p-done','Live','wf',1],
+    ['brand','i-check','Went live','Applicant screening for the Boston roles','p-done','Live','wf',1],
+    ['jade','i-shield','Fixed','Calendar app changed its API, scheduling updated','p-done','Fixed',null,0],
+    ['flame','i-inbox','Your ticket','Add a "client feedback" field to candidates','p-done','Done','hrs',2],
+    ['blue','i-chat','Weekly call','New idea: weekly pipeline email to each client','p-hand','Priced','hrs',3],
+    ['teal','i-doc','Report','Monday pipeline summary sent to the partners','p-done','Sent','hrs',1],
+    ['brand','i-check','Went live','Timesheets checked against every SOW','p-done','Live','wf',1],
     ['jade','i-shield','Monitoring','All workflows healthy, 0 open issues','p-done','OK','hrs',2],
-    ['amber','i-target','Spec ready','Lead research workflow, waiting for your yes','p-you','Your call',null,0]
+    ['amber','i-target','Spec ready','Client acquisition workflow, waiting for your yes','p-you','Your call',null,0]
   ];
   var feed = document.getElementById('feed');
   var K = {wf: document.getElementById('k-wf'), hrs: document.getElementById('k-hrs')};
@@ -307,24 +309,24 @@
   // Side notes, keyed by each card's conversation id (data-s). Every line restates
   // or narrows something the card copy already says.
   var NOTES = {
-    rec:  {does:['Answers on the first ring, day or night','Qualifies the caller','Books real jobs into your calendar'],
-           back:'Big quotes and anything outside your rules get texted to you with a summary.',
-           tools:'Your existing number · SMS · Google Calendar'},
-    book: {does:['Takes requests by text, email or web','Checks real availability first','Confirms, reminds and reschedules'],
-           back:'Anything it can’t fit without breaking a rule you set comes to you.',
-           tools:'Google · Outlook · Calendly'},
-    tix:  {does:['Finds the answer in your docs and order history','Replies in your voice','Logs every action it takes'],
-           back:'Refunds over your limit and the hard cases go to a person.',
-           tools:'Gmail · Outlook · help desks'},
-    lead: {does:['Finds companies like your best customers','Verifies the contact','Drafts the opener'],
-           back:'You see the list and the drafts. You decide who hears from you.',
-           tools:'Slack · HubSpot'},
-    inv:  {does:['Reads invoices and POs','Checks them against what you expected','Posts the ones that match'],
-           back:'Only what’s wrong, flagged line by line.',
-           tools:'Accounts inbox · QuickBooks'},
-    kb:   {does:['Pricing rules and warranty terms','Which vendor, which part','Answered from your own files, source cited'],
-           back:'Questions your files don’t cover go to the person who knows.',
-           tools:'Teams · Slack · your own files'}
+    crm:    {does:['Candidates, clients, roles and engagements','Kept current from email, calendar and calls','Answers questions about your own pipeline'],
+             back:'You decide what it sends. Drafts wait for your OK.',
+             tools:'Gmail · Outlook · your ATS · Slack'},
+    screen: {does:['Asks your screening questions','Scores each answer against the brief','Books the good ones with a recruiter'],
+             back:'Borderline applicants come to a person with the answers attached.',
+             tools:'Text · email · job boards · your CRM'},
+    book:   {does:['Matches candidate and client calendars','Sends invites with the video link','Handles every reschedule'],
+             back:'Anything that clashes with a rule you set comes to you.',
+             tools:'Google · Outlook · Zoom · Teams'},
+    lead:   {does:['Spots companies hiring, growing or changing','Verifies the right contact','Drafts an opener you approve'],
+             back:'You see the list and the drafts. You decide who hears from you.',
+             tools:'Slack · your CRM · email'},
+    inv:    {does:['Reads every timesheet','Checks it against the contract or SOW','Invoices the ones that match'],
+             back:'Only what doesn’t match, flagged line by line.',
+             tools:'Billing inbox · QuickBooks · Xero'},
+    notes:  {does:['Writes notes on the right record','Creates roles and next steps','Drafts the follow-up email'],
+             back:'Nothing goes to a client or candidate without your OK.',
+             tools:'Zoom · Teams · your CRM'}
   };
 
   function mod(n, m){ return ((n % m) + m) % m; }
@@ -555,5 +557,169 @@
     form.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'});
     var next = v ? form.elements.name : form.elements.email;
     if (next) setTimeout(function(){ next.focus({preventScroll: true}); }, 450);
+  });
+})();
+
+/* Hero headline: "Your ___, built and run for you." The middle line cycles
+   through what we build, ending on "next big idea". It sits on
+   its own line so changing its width never pushes the other words around.
+   Reduced motion: stays on the first phrase. */
+(function(){
+  var box = document.getElementById('rot');
+  if (!box) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var WORDS = ['custom CRM','candidate sourcing','client acquisition','interview scheduling','CV screening',
+               'lead prospecting','ATS sync','client reports','proposal drafts','timesheet checks',
+               'placement billing','call notes','next big idea'];
+  var i = 0;
+  setInterval(function(){
+    if (document.hidden) return;
+    i = (i + 1) % WORDS.length;
+    var old = box.querySelector('.rot-w');
+    var next = document.createElement('span');
+    next.className = 'rot-w in';
+    next.textContent = WORDS[i] + ',';
+    box.appendChild(next);
+    if (old){ old.classList.add('out'); setTimeout(function(){ old.remove(); }, 520); }
+    setTimeout(function(){ next.classList.remove('in'); }, 30);
+  }, 2300);
+})();
+
+/* ── Page polish: sections rise in gently as they scroll into view. Skipped under reduced motion. */
+(function(){
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var sel = '.s-head, .pipe li, .feat, .firm, .col, .stepcard, .plan-card, .build-fee, .included, .split-copy, .split > .card, .teaser, .faq details, .term, .stat, .side-card, .ptable-wrap, .closer';
+  var items = Array.prototype.filter.call(document.querySelectorAll(sel), function(n){ return !n.closest('#ring, .hero, .page-hero'); });
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
+    }, {rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(n){
+      var sib = n.parentElement ? Array.prototype.indexOf.call(n.parentElement.children, n) : 0;
+      n.style.setProperty('--rd', Math.min(sib, 6) * 70 + 'ms');
+      n.classList.add('rv'); io.observe(n);
+    });
+  }
+})();
+
+/* ── "Your week": the centrepiece. One person's working week as 40 hour tiles.
+   Grey tiles are admin, white tiles are client and candidate time. Drag across the
+   grey hours (or press "Hand it all off") and they flip to Groundwork blue. Two
+   sliders turn that into hours and dollars back per month, from the visitor's own
+   numbers, not ours. Until someone touches it, it plays a slow wave on its own.
+   Any element with class "wk" gets one; data-set picks the role. */
+(function(){
+  var boxes = document.querySelectorAll('.wk');
+  if (!boxes.length) return;
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SETS = {
+    recruiting: {who:'A recruiter’s week', admin:['ATS updates','Scheduling','Chasing replies','Call notes','CV formatting','Reference checks','Client updates','Timesheets','Invoicing','Job posts','Data entry','Follow-ups'],
+                 people:['Candidate call','Client call','Interview','Sourcing call','Offer chat','Pitch meeting','Briefing']},
+    consulting: {who:'A consultant’s week', admin:['Meeting notes','Timesheets','Proposal draft','Desk research','CRM updates','Status report','Invoicing','Scheduling','Slide formatting','Follow-ups','Expense reports','Data pulls'],
+                 people:['Client workshop','Client call','Analysis','Partner review','Pitch','Site visit','Strategy session']},
+    home:       {who:'A week at your firm', admin:['CRM updates','Scheduling','Call notes','Chasing replies','Timesheets','Invoicing','Status report','Data entry','Proposal draft','Follow-ups','Reference checks','Lead research'],
+                 people:['Client call','Candidate call','Pitch meeting','Interview','Client workshop','Strategy session','Briefing']}
+  };
+  // which of the 40 hours are admin (1) — fixed so the picture is the same every visit
+  var MAP = '1101001101100110100110011011001101011001';
+  var DAYS = ['Mon','Tue','Wed','Thu','Fri'], HOURS = ['9','10','11','12','1','2','3','4'];
+  function money(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+
+  Array.prototype.forEach.call(boxes, function(box){
+    var set = SETS[box.getAttribute('data-set')] || SETS.home;
+    var html = '<div class="wk-top"><span class="wk-who">' + set.who + '</span><span class="wk-ex">Example</span>' +
+      '<button type="button" class="wk-all">Hand it all off</button></div>' +
+      '<div class="wk-grid" role="group" aria-label="One working week, by the hour. Grey hours are admin; click or drag across them to hand them to Groundwork.">' +
+      '<span></span>' + DAYS.map(function(d){ return '<span class="wk-d">' + d + '</span>'; }).join('');
+    var ai = 0, pi = 0;
+    for (var r = 0; r < 8; r++){
+      html += '<span class="wk-h">' + HOURS[r] + '</span>';
+      for (var c = 0; c < 5; c++){
+        var k = c * 8 + r, admin = MAP.charAt(k) === '1';
+        var label = admin ? set.admin[ai++ % set.admin.length] : set.people[pi++ % set.people.length];
+        html += admin
+          ? '<button type="button" class="wk-t" data-r="' + r + '" data-c="' + c + '" aria-pressed="false" aria-label="' + DAYS[c] + ' ' + HOURS[r] + ': ' + label + '"><span class="f">' + label + '</span><span class="b">' + label + '</span></button>'
+          : '<span class="wk-t p"><span class="f">' + label + '</span></span>';
+      }
+    }
+    html += '</div><div class="wk-legend"><span><i class="lg-a"></i>Admin</span><span><i class="lg-p"></i>Client &amp; candidate time</span><span><i class="lg-g"></i>Handled by Groundwork</span></div>' +
+      '<div class="wk-out"><div><b class="wk-hrs">0</b><span>hours back a month</span></div><div><b class="wk-val">$0</b><span>of time back a month</span></div></div>' +
+      '<div class="wk-ctl"><label>People on your team <output class="o-n">10</output><input type="range" class="wk-n" min="1" max="50" value="10"></label>' +
+      '<label>What an hour of their time is worth <output class="o-r">$120</output><input type="range" class="wk-r" min="40" max="300" step="10" value="120"></label></div>' +
+      '<p class="wk-hint">Drag across the grey hours to hand them off.</p>';
+    box.innerHTML = html;
+
+    var tiles = Array.prototype.slice.call(box.querySelectorAll('button.wk-t'));
+    var hrsEl = box.querySelector('.wk-hrs'), valEl = box.querySelector('.wk-val');
+    var nEl = box.querySelector('.wk-n'), rEl = box.querySelector('.wk-r'), allBtn = box.querySelector('.wk-all');
+    var shown = {h:0, v:0}, touched = false, painting = null;
+
+    function on(t){ return t.classList.contains('on'); }
+    function set1(t, v, delay){
+      t.style.setProperty('--dl', (delay || 0) + 'ms');
+      t.classList.toggle('on', v); t.setAttribute('aria-pressed', v ? 'true' : 'false');
+    }
+    function update(){
+      var handed = tiles.filter(on).length, n = +nEl.value, rate = +rEl.value;
+      box.querySelector('.o-n').textContent = n;
+      box.querySelector('.o-r').textContent = '$' + rate;
+      var h = handed * n * 4.33, v = h * rate;
+      allBtn.textContent = handed === tiles.length ? 'Put it back' : 'Hand it all off';
+      tween(h, v);
+    }
+    var raf = 0;
+    function tween(h, v){
+      cancelAnimationFrame(raf);
+      var h0 = shown.h, v0 = shown.v, t0 = performance.now();
+      (function step(now){
+        var p = Math.min(1, (now - t0) / 650), e = 1 - Math.pow(1 - p, 3);
+        shown.h = h0 + (h - h0) * e; shown.v = v0 + (v - v0) * e;
+        hrsEl.textContent = Math.round(shown.h).toLocaleString('en-US');
+        valEl.textContent = money(shown.v);
+        if (p < 1) raf = requestAnimationFrame(step);
+      })(t0);
+    }
+    function wave(v){
+      tiles.forEach(function(t){
+        var d = calm ? 0 : (+t.dataset.c * 90 + +t.dataset.r * 45);
+        set1(t, v, d);
+      });
+      setTimeout(update, calm ? 0 : 400);
+    }
+    function touch(){ touched = true; box.classList.add('used'); }
+
+    allBtn.addEventListener('click', function(){ touch(); wave(!tiles.every(on)); });
+    [nEl, rEl].forEach(function(el){ el.addEventListener('input', function(){ touch(); update(); }); });
+
+    // paint: press on a tile, drag across others; they all take the first tile's new state
+    box.querySelector('.wk-grid').addEventListener('pointerdown', function(e){
+      var t = e.target.closest('button.wk-t'); if (!t) return;
+      e.preventDefault(); touch();
+      painting = !on(t); set1(t, painting, 0); update();
+      try { this.setPointerCapture(e.pointerId); } catch(_){}
+    });
+    box.querySelector('.wk-grid').addEventListener('pointermove', function(e){
+      if (painting === null) return;
+      var el = document.elementFromPoint(e.clientX, e.clientY);
+      var t = el && el.closest && el.closest('button.wk-t');
+      if (t && box.contains(t) && on(t) !== painting){ set1(t, painting, 0); update(); }
+    });
+    function stop(){ painting = null; }
+    box.querySelector('.wk-grid').addEventListener('pointerup', stop);
+    box.querySelector('.wk-grid').addEventListener('pointercancel', stop);
+    tiles.forEach(function(t){ t.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); touch(); set1(t, !on(t), 0); update(); } }); });
+
+    update();
+    // self-demo until the visitor plays with it
+    if (!calm){
+      var vis = true;
+      if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis = es[0].isIntersecting; }).observe(box);
+      var phase = false;
+      setTimeout(function loop(){
+        if (touched) return;
+        if (vis && !document.hidden){ phase = !phase; wave(phase); }
+        setTimeout(loop, phase ? 4200 : 2600);
+      }, 1800);
+    }
   });
 })();
