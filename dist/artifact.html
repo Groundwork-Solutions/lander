@@ -1,7 +1,7 @@
 <title>Groundwork Solutions — Your outsourced AI engineering team</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap">
 <style>
 /* Light-only by design */
 :root{
@@ -529,6 +529,137 @@ footer{border-top:1px solid var(--hair);padding-block:40px}
 .ring-note p{margin:0;color:var(--ink)}
 .ring-note .tools{font:500 12px/1.6 var(--mono);color:var(--ink-muted);letter-spacing:.02em}
 
+/* ════════════════════════════════════════════════════════════════════
+   2026-12-15 restyle, after finterest.com (Azi: "update my website to look like this").
+   Everything above stays; this layer re-skins it: Inter / Inter Tight, deep-green ink,
+   one teal accent with a teal-to-blue gradient on the main button, a soft grey frame
+   with the page as a rounded white sheet, pill buttons, teal mono section labels,
+   a centered hero, and headings whose second half is in the accent colour.
+   ════════════════════════════════════════════════════════════════════ */
+:root{
+  --surface:#ffffff; --frame:#ecf0ef; --canvas:#f5f8f7; --sunk:#e8eeec;
+  --ink:#0a1614; --ink-soft:#26332f; --ink-muted:#4b5a57; --ink-faint:#8a9794;
+  --hair:rgba(10,22,20,.09); --hair-firm:rgba(10,22,20,.14);
+  --brand:#08806f; --brand-deep:#066a5c; --accent-bright:#00e8c6;
+  --grad:linear-gradient(100deg,#0fa58d,#0e7fa8);
+  --display:"Inter Tight","Inter",ui-sans-serif,system-ui,sans-serif;
+  --sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --product:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --shadow-lift:0 1px 2px rgba(10,22,20,.04),0 8px 24px -12px rgba(10,22,20,.10);
+  --shadow-panel:0 1px 2px rgba(10,22,20,.04),0 30px 70px -30px rgba(10,22,20,.25);
+}
+body{background:var(--frame)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* type: tighter, heavier, centred like theirs */
+.display{font-weight:600;font-size:clamp(2.4rem,5.4vw,4rem);line-height:1.04;letter-spacing:-.025em}
+.h2{font-weight:600;font-size:clamp(1.9rem,3.6vw,2.6rem);line-height:1.08;letter-spacing:-.025em}
+.h3{font-weight:600;letter-spacing:-.02em}
+.accent{color:var(--brand)}
+.lead{color:var(--ink-muted)}
+.eyebrow{font-weight:600;font-size:12px;letter-spacing:.18em;color:var(--brand)}
+
+/* buttons: pills; the main one is the teal gradient */
+.btn{border-radius:999px;font-weight:600;height:42px;padding:0 22px;font-size:.875rem;letter-spacing:-.01em}
+.btn-lg{height:50px;padding:0 28px;font-size:1rem}
+.btn-ink{background:var(--grad);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 2px rgba(10,22,20,.15),0 8px 20px -8px rgba(14,127,168,.6)}
+.btn-ink:hover{background:var(--grad);filter:brightness(1.06)}
+.btn-line{border-radius:999px;border-color:var(--hair-firm)}
+
+/* frame: grey header band, page as a rounded white sheet */
+header{background:rgba(236,240,239,.88);border-bottom:0}
+header.scrolled{border-bottom-color:transparent;box-shadow:0 1px 0 var(--hair)}
+.nav{height:64px}
+.logo{font-family:var(--display);font-weight:700;font-size:1.05rem;letter-spacing:-.02em}
+.logo-mark{background:var(--ink);border-radius:7px}
+.navlinks{gap:28px}
+.navlinks a{font-size:.875rem;color:var(--ink-muted)}
+.navlinks a:hover{color:var(--ink)}
+.navcta .btn-ink{background:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 2px rgba(10,22,20,.2)}
+.navcta .btn-ink:hover{background:#1b2a27;filter:none}
+main{background:var(--surface);margin-inline:clamp(0px,1.4vw,16px);border-radius:28px 28px 0 0;overflow:clip;box-shadow:0 0 0 1px var(--hair)}
+@media (max-width:640px){main{margin-inline:0;border-radius:20px 20px 0 0}}
+
+/* hero: one centred column, the account view underneath like their hero media */
+.hero::before{display:none}
+.hero-center{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(40px,6vw,64px);padding-block:clamp(56px,8vw,104px) clamp(48px,6vw,80px)}
+.hero-copy{align-items:center;text-align:center;gap:20px;max-width:820px}
+.hero-copy .lead{margin:0 auto;max-width:34em}
+.chip-tag{font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:0;color:var(--ink);background:#fff;border:1px solid var(--hair);border-radius:999px;padding:6px 14px;box-shadow:0 1px 2px rgba(10,22,20,.04)}
+.chip-tag::before{display:none}
+.chip-tag svg{width:14px;height:14px;color:var(--brand)}
+.capture{display:flex;align-items:center;gap:8px;width:min(100%,500px);margin-top:6px;background:#fff;border:1px solid var(--hair);border-radius:999px;padding:6px 6px 6px 22px;box-shadow:0 1px 2px rgba(10,22,20,.04),0 12px 32px -14px rgba(10,22,20,.18)}
+.capture input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:1rem;color:var(--ink)}
+.capture input::placeholder{color:var(--ink-faint)}
+.capture:focus-within{box-shadow:0 0 0 3px rgba(8,128,111,.16),0 12px 32px -14px rgba(10,22,20,.18)}
+.capture .btn{height:46px;flex:none}
+@media (max-width:480px){.capture{flex-direction:column;border-radius:22px;padding:8px}.capture input{width:100%;padding:10px 12px;text-align:center}.capture .btn{width:100%}}
+.hero-links{margin:0;display:flex;gap:10px;font-size:.875rem;font-weight:500}
+.hero-links a{color:var(--brand)}
+.hero-links a:hover{text-decoration:underline}
+.hero-links span{color:var(--ink-faint)}
+.caption{color:var(--ink-faint)}
+.hero .app{width:min(100%,900px);border-radius:28px}
+
+/* the example account view, in the new colours */
+.app{border-color:var(--hair)}
+.app-bar{background:var(--canvas)}
+.kpi{border-radius:14px}
+.kpi b{font-family:var(--display)}
+.feed{border-radius:16px}
+.row.new{background:#eaf6f3}
+.tag{border-radius:999px;font-family:var(--sans);font-weight:500}
+.pill{border-radius:999px}
+.p-hand{background:#e3f3ef;color:var(--brand-deep)}
+.p-done{background:#e4f4ea;color:#1f6b3f}
+
+/* sections and cards: hairline borders, 28px corners, soft shadow */
+section.s{padding-block:clamp(72px,9vw,120px)}
+.canvas{background:var(--canvas)}
+.col,.stat,.plan-card,.ptable-wrap,.pricing,.card{border-radius:28px}
+.col,.plan-card,.ptable-wrap{border:1px solid var(--hair);box-shadow:var(--shadow-lift)}
+.col .n,.stepcard .n,.person .role{color:var(--brand);font-weight:600;letter-spacing:.14em}
+.stat{background:#fff;border:1px solid var(--hair);box-shadow:var(--shadow-lift)}
+.stat b{color:var(--brand);font-family:var(--display);font-weight:600;letter-spacing:-.03em}
+.stepcard{border-top-color:var(--hair-firm)}
+.timeline .stepcard::before{background:var(--brand)}
+.checks svg{color:var(--brand)}
+.field{border-radius:28px}
+.fields-foot a{border-bottom-color:var(--brand);color:var(--brand)}
+.ring-tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink)}
+.ring.ring-on .ring-floor{background:radial-gradient(closest-side,rgba(8,128,111,.14),rgba(8,128,111,.04) 60%,transparent)}
+.support{--ai-bg:var(--brand)}
+.sup-top .logo-mark{background:var(--ink)}
+
+/* plans and tables */
+.plan-card.hot{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand),var(--shadow-lift)}
+.plan-nums b{font-family:var(--display)}
+.pricing{background:#eef6f4;border-color:#d4e9e4}
+.ptable .hot{background:#f0f8f6}
+.ptable thead th{font-family:var(--mono);font-weight:600;letter-spacing:.12em}
+.ptable thead th.hot{color:var(--brand)}
+.ptable .grp th{font-family:var(--mono);font-weight:600;letter-spacing:.14em;background:var(--canvas)}
+.term h3{font-family:var(--display)}
+
+/* closing: light, like their final call to action, with the form as a white card */
+.closing{background:var(--surface)}
+.closer{background:linear-gradient(180deg,#f2f8f6,#e5f1ee);background-image:linear-gradient(180deg,#f2f8f6,#e5f1ee);color:var(--ink);border-radius:28px;border:1px solid var(--hair)}
+.closer p{opacity:1;color:var(--ink-muted)}
+.contact{border:1px solid var(--hair);border-radius:24px;box-shadow:0 1px 2px rgba(10,22,20,.04),0 24px 50px -28px rgba(10,22,20,.25)}
+.contact input,.contact select,.contact textarea{border-radius:14px}
+.contact input:focus,.contact select:focus,.contact textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(8,128,111,.15)}
+.closer .contact .btn-ink{background:var(--grad);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px -8px rgba(14,127,168,.6)}
+.closer .contact .btn-ink:hover{background:var(--grad);filter:brightness(1.06)}
+.closer .or{opacity:1;color:var(--ink-muted)}
+.closer .or a{color:var(--brand);border-bottom-color:rgba(8,128,111,.4)}
+
+/* footer back on the grey frame */
+footer{background:var(--frame);border-top:0}
+.foot nav{color:var(--ink-muted)}
+:focus-visible{outline-color:var(--brand)}
+.skip{background:var(--ink)}
+
 </style>
 
 <a class="skip" href="#who">Skip to content</a>
@@ -570,24 +701,22 @@ footer{border-top:1px solid var(--hair);padding-block:40px}
 
 <main>
 <section class="hero">
-  <div class="wrap hero-grid">
+  <div class="wrap hero-center">
     <div class="hero-copy">
-      <span class="chip-tag fade">Your in-house AI department, outsourced</span>
-      <h1 class="display" aria-label="Your outsourced AI engineering team."><span class="w" style="--i:0">Your</span> <span class="w" style="--i:1">outsourced</span> <span class="w" style="--i:2">AI</span> <span class="w" style="--i:3">engineering</span> <span class="w" style="--i:4">team.</span></h1>
+      <span class="chip-tag fade"><svg><use href="#i-shield"/></svg>Your in-house AI department, outsourced</span>
+      <h1 class="display" aria-label="Your outsourced AI engineering team."><span class="w" style="--i:0">Your</span> <span class="w" style="--i:1">outsourced</span> <span class="w" style="--i:2">AI</span> <span class="accent"><span class="w" style="--i:3">engineering</span> <span class="w" style="--i:4">team.</span></span></h1>
       <p class="lead fade" style="--d:380ms">Got something you've always wanted built? Our engineers build it, plug it into the systems you already use, and run it for you, 24/7. You run the business.</p>
-      <div class="hero-cta fade" style="--d:480ms">
-        <a class="btn btn-ink btn-lg" href="https://calendar.app.google/C2f3wrVxgt5ZZfZe9">Tell us what to build<svg><use href="#i-arrow"/></svg></a>
-      </div>
+      <form class="capture fade" id="capture" style="--d:480ms" action="#contact" novalidate>
+        <label class="sr" for="capture-email">Work email</label>
+        <input id="capture-email" type="email" autocomplete="email" placeholder="you@yourcompany.com">
+        <button type="submit" class="btn btn-ink">Tell us what to build</button>
+      </form>
+      <p class="hero-links fade" style="--d:520ms"><a href="https://calendar.app.google/C2f3wrVxgt5ZZfZe9">Book a call</a><span>·</span><a href="#build">See what we build</a></p>
       <p class="caption fade" style="--d:560ms">Less than one engineer's salary · No build fees · 24/7 support</p>
     </div>
 
     <div class="app fade" id="app" style="--d:300ms" role="img" aria-label="Example of what a client sees from their Groundwork team in a week: workflows going live, fixes, weekly calls and the monthly report">
       <div class="app-bar"><span class="logo-mark" style="width:22px;height:22px;border-radius:7px"><svg style="width:13px;height:13px"><use href="#i-root"/></svg></span>Your Groundwork team
-        <span class="agents">
-          <img class="av" src="team/dothan.jpg" alt="">
-          <img class="av" src="team/azi.jpg" alt="">
-          <img class="av" src="team/joe.jpg" alt="">
-        </span>
       </div>
       <div class="main">
         <div class="main-top"><h4>This week on your account</h4><span class="tag">Example client</span></div>
@@ -611,7 +740,7 @@ footer{border-top:1px solid var(--hair);padding-block:40px}
   <div class="wrap">
     <div class="s-head">
       <span class="eyebrow">What we offer</span>
-      <h2 class="h2">One team for everything AI in your business.</h2>
+      <h2 class="h2">One team for <span class="accent">everything AI in your business.</span></h2>
     </div>
     <div class="offer">
       <div class="col"><span class="n">Discover</span><h3 class="h3">Opportunity mapping</h3><p class="body">We learn how your business runs and price each idea in dollars and hours.</p></div>
@@ -626,7 +755,7 @@ footer{border-top:1px solid var(--hair);padding-block:40px}
   <div class="wrap">
     <div class="s-head">
       <span class="eyebrow">What we build</span>
-      <h2 class="h2">If you can describe it, we can build it.</h2>
+      <h2 class="h2">If you can describe it, <span class="accent">we can build it.</span></h2>
       <p class="lead">If something isn't worth building, we'll say so.</p>
     </div>
     <div class="ring" id="ring" aria-roledescription="carousel" aria-label="Example workflows we build">
@@ -679,7 +808,7 @@ footer{border-top:1px solid var(--hair);padding-block:40px}
   <div class="wrap split">
     <div class="split-copy">
       <span class="eyebrow">24/7 support</span>
-      <h2 class="h2">We don't hand it over. We look after it.</h2>
+      <h2 class="h2">We don't hand it over. <span class="accent">We look after it.</span></h2>
       <p class="lead">When something breaks or needs to change, message your engineers and it's handled.</p>
       <ul class="checks">
         <li><svg><use href="#i-check"/></svg>Monitored 24/7, every issue handled as a ticket</li>
@@ -698,7 +827,7 @@ footer{border-top:1px solid var(--hair);padding-block:40px}
   <div class="wrap">
     <div class="s-head">
       <span class="eyebrow">Who we are</span>
-      <h2 class="h2">The AI engineers you don't have to hire.</h2>
+      <h2 class="h2">The AI engineers <span class="accent">you don't have to hire.</span></h2>
       <p class="lead">We find the work that shouldn't need a person and replace it with workflows we build and run for you.</p>
     </div>
     <!-- confirm these four numbers before each publish -->
@@ -723,27 +852,6 @@ footer{border-top:1px solid var(--hair);padding-block:40px}
       </div>
     </div>
 
-    <div class="team-head"><span class="eyebrow">Management</span></div>
-    <div class="people">
-      <article class="person">
-        <img src="team/dothan.jpg" alt="Dothan Bardichev" width="360" height="360" loading="lazy">
-        <h3 class="h3">Dothan Bardichev</h3><span class="role">Co-founder</span>
-        <p class="body">Leads engineering: how every workflow is designed, built and kept running.</p>
-        <a class="li" href="https://www.linkedin.com/in/dothan-r-bardichev-93b359224/">LinkedIn</a>
-      </article>
-      <article class="person">
-        <img src="team/azi.jpg" alt="Azi Bibbins" width="360" height="360" loading="lazy">
-        <h3 class="h3">Azi Bibbins</h3><span class="role">Co-founder</span>
-        <p class="body">Leads client partnerships: weekly calls, finding where AI pays, seeing results.</p>
-        <a class="li" href="https://www.linkedin.com/in/azi-bibbins-761b5523b/">LinkedIn</a>
-      </article>
-      <article class="person">
-        <img src="team/joe.jpg" alt="Joe Schanzer" width="360" height="360" loading="lazy">
-        <h3 class="h3">Joe Schanzer</h3><span class="role">Head of Recruitment &amp; Operations</span>
-        <p class="body">Builds the team, so every client gets the right people on their account.</p>
-        <a class="li" href="https://www.linkedin.com/in/joe-schanzer-90586b395/">LinkedIn</a>
-      </article>
-    </div>
   </div>
 </section>
 
@@ -751,7 +859,7 @@ footer{border-top:1px solid var(--hair);padding-block:40px}
   <div class="wrap">
     <div class="s-head">
       <span class="eyebrow">How we work</span>
-      <h2 class="h2">Your first workflow, free for 14 days.</h2>
+      <h2 class="h2">Your first workflow, <span class="accent">free for 14 days.</span></h2>
       <p class="lead">No build fees. The 14 days start when it goes live on your real business.</p>
     </div>
     <div class="steps timeline">
@@ -767,7 +875,7 @@ footer{border-top:1px solid var(--hair);padding-block:40px}
   <div class="wrap">
     <div class="s-head">
       <span class="eyebrow">Plans</span>
-      <h2 class="h2">What each plan includes.</h2>
+      <h2 class="h2">What each <span class="accent">plan includes.</span></h2>
       <p class="lead">Every plan includes building, running and maintaining everything we make for you.</p>
     </div>
     <div class="plans">
@@ -822,7 +930,7 @@ footer{border-top:1px solid var(--hair);padding-block:40px}
   <div class="wrap">
     <div class="s-head">
       <span class="eyebrow">Working together</span>
-      <h2 class="h2">What you can expect, and what we need.</h2>
+      <h2 class="h2">What you can expect, <span class="accent">and what we need.</span></h2>
     </div>
     <div class="terms">
       <span class="eyebrow">Security and your data</span>
@@ -846,7 +954,7 @@ footer{border-top:1px solid var(--hair);padding-block:40px}
 <section class="closing">
   <div class="wrap">
     <div class="closer">
-      <h2 class="h2">What would you build if you had an AI team?</h2>
+      <h2 class="h2">What would you build <span class="accent">if you had an AI team?</span></h2>
       <p>Tell us, or let us propose it. No build fees, and your first workflow is free for 14 days from the day it goes live.</p>
       <form class="contact" id="contact" action="/api/contact" method="post" novalidate>
         <div class="f-grid">
@@ -1430,6 +1538,22 @@ footer{border-top:1px solid var(--hair);padding-block:40px}
       })
       .catch(function(){ say('That didn’t send. Please email dothan@trygroundworksolutions.com.', 'err'); })
       .then(function(){ btn.disabled = false; });
+  });
+})();
+
+/* Hero email box: carries the email down to the contact form and opens it there,
+   so one form still sends everything. */
+(function(){
+  var cap = document.getElementById('capture');
+  var form = document.getElementById('contact');
+  if (!cap || !form) return;
+  cap.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = cap.querySelector('input').value.trim();
+    if (v && form.elements.email) form.elements.email.value = v;
+    form.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'});
+    var next = v ? form.elements.name : form.elements.email;
+    if (next) setTimeout(function(){ next.focus({preventScroll: true}); }, 450);
   });
 })();
 

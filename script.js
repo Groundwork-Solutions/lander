@@ -541,3 +541,19 @@
       .then(function(){ btn.disabled = false; });
   });
 })();
+
+/* Hero email box: carries the email down to the contact form and opens it there,
+   so one form still sends everything. */
+(function(){
+  var cap = document.getElementById('capture');
+  var form = document.getElementById('contact');
+  if (!cap || !form) return;
+  cap.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = cap.querySelector('input').value.trim();
+    if (v && form.elements.email) form.elements.email.value = v;
+    form.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'});
+    var next = v ? form.elements.name : form.elements.email;
+    if (next) setTimeout(function(){ next.focus({preventScroll: true}); }, 450);
+  });
+})();

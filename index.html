@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Groundwork Solutions — Your outsourced AI engineering team</title>
 <meta name="description" content="Groundwork is a team of engineers that works as your in-house AI department. We find where AI makes you money or saves you time, build it, run it, and keep it working. You run the business.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ecf0ef">
 <meta name="color-scheme" content="light">
 <meta property="og:title" content="Groundwork Solutions — Your outsourced AI engineering team">
 <meta property="og:description" content="We find where AI makes you money or saves you time, build it, run it, and keep it working. You run the business.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.trygroundworksolutions.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="mask-icon" href="favicon.svg" color="#1B44E0">
+<link rel="mask-icon" href="favicon.svg" color="#0a1614">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
 <script src="/v.js" defer></script>
 </head>
@@ -59,14 +59,17 @@
 
 <main>
 <section class="hero">
-  <div class="wrap hero-grid">
+  <div class="wrap hero-center">
     <div class="hero-copy">
-      <span class="chip-tag fade">Your in-house AI department, outsourced</span>
-      <h1 class="display" aria-label="Your outsourced AI engineering team."><span class="w" style="--i:0">Your</span> <span class="w" style="--i:1">outsourced</span> <span class="w" style="--i:2">AI</span> <span class="w" style="--i:3">engineering</span> <span class="w" style="--i:4">team.</span></h1>
+      <span class="chip-tag fade"><svg><use href="#i-shield"/></svg>Your in-house AI department, outsourced</span>
+      <h1 class="display" aria-label="Your outsourced AI engineering team."><span class="w" style="--i:0">Your</span> <span class="w" style="--i:1">outsourced</span> <span class="w" style="--i:2">AI</span> <span class="accent"><span class="w" style="--i:3">engineering</span> <span class="w" style="--i:4">team.</span></span></h1>
       <p class="lead fade" style="--d:380ms">Got something you've always wanted built? Our engineers build it, plug it into the systems you already use, and run it for you, 24/7. You run the business.</p>
-      <div class="hero-cta fade" style="--d:480ms">
-        <a class="btn btn-ink btn-lg" href="https://calendar.app.google/C2f3wrVxgt5ZZfZe9">Tell us what to build<svg><use href="#i-arrow"/></svg></a>
-      </div>
+      <form class="capture fade" id="capture" style="--d:480ms" action="#contact" novalidate>
+        <label class="sr" for="capture-email">Work email</label>
+        <input id="capture-email" type="email" autocomplete="email" placeholder="you@yourcompany.com">
+        <button type="submit" class="btn btn-ink">Tell us what to build</button>
+      </form>
+      <p class="hero-links fade" style="--d:520ms"><a href="https://calendar.app.google/C2f3wrVxgt5ZZfZe9">Book a call</a><span>·</span><a href="#build">See what we build</a></p>
       <p class="caption fade" style="--d:560ms">Less than one engineer's salary · No build fees · 24/7 support</p>
     </div>
 
@@ -95,7 +98,7 @@
   <div class="wrap">
     <div class="s-head">
       <span class="eyebrow">What we offer</span>
-      <h2 class="h2">One team for everything AI in your business.</h2>
+      <h2 class="h2">One team for <span class="accent">everything AI in your business.</span></h2>
     </div>
     <div class="offer">
       <div class="col"><span class="n">Discover</span><h3 class="h3">Opportunity mapping</h3><p class="body">We learn how your business runs and price each idea in dollars and hours.</p></div>
@@ -110,7 +113,7 @@
   <div class="wrap">
     <div class="s-head">
       <span class="eyebrow">What we build</span>
-      <h2 class="h2">If you can describe it, we can build it.</h2>
+      <h2 class="h2">If you can describe it, <span class="accent">we can build it.</span></h2>
       <p class="lead">If something isn't worth building, we'll say so.</p>
     </div>
     <div class="ring" id="ring" aria-roledescription="carousel" aria-label="Example workflows we build">
@@ -163,7 +166,7 @@
   <div class="wrap split">
     <div class="split-copy">
       <span class="eyebrow">24/7 support</span>
-      <h2 class="h2">We don't hand it over. We look after it.</h2>
+      <h2 class="h2">We don't hand it over. <span class="accent">We look after it.</span></h2>
       <p class="lead">When something breaks or needs to change, message your engineers and it's handled.</p>
       <ul class="checks">
         <li><svg><use href="#i-check"/></svg>Monitored 24/7, every issue handled as a ticket</li>
@@ -182,7 +185,7 @@
   <div class="wrap">
     <div class="s-head">
       <span class="eyebrow">Who we are</span>
-      <h2 class="h2">The AI engineers you don't have to hire.</h2>
+      <h2 class="h2">The AI engineers <span class="accent">you don't have to hire.</span></h2>
       <p class="lead">We find the work that shouldn't need a person and replace it with workflows we build and run for you.</p>
     </div>
     <!-- confirm these four numbers before each publish -->
@@ -214,7 +217,7 @@
   <div class="wrap">
     <div class="s-head">
       <span class="eyebrow">How we work</span>
-      <h2 class="h2">Your first workflow, free for 14 days.</h2>
+      <h2 class="h2">Your first workflow, <span class="accent">free for 14 days.</span></h2>
       <p class="lead">No build fees. The 14 days start when it goes live on your real business.</p>
     </div>
     <div class="steps timeline">
@@ -230,7 +233,7 @@
   <div class="wrap">
     <div class="s-head">
       <span class="eyebrow">Plans</span>
-      <h2 class="h2">What each plan includes.</h2>
+      <h2 class="h2">What each <span class="accent">plan includes.</span></h2>
       <p class="lead">Every plan includes building, running and maintaining everything we make for you.</p>
     </div>
     <div class="plans">
@@ -285,7 +288,7 @@
   <div class="wrap">
     <div class="s-head">
       <span class="eyebrow">Working together</span>
-      <h2 class="h2">What you can expect, and what we need.</h2>
+      <h2 class="h2">What you can expect, <span class="accent">and what we need.</span></h2>
     </div>
     <div class="terms">
       <span class="eyebrow">Security and your data</span>
@@ -309,7 +312,7 @@
 <section class="closing">
   <div class="wrap">
     <div class="closer">
-      <h2 class="h2">What would you build if you had an AI team?</h2>
+      <h2 class="h2">What would you build <span class="accent">if you had an AI team?</span></h2>
       <p>Tell us, or let us propose it. No build fees, and your first workflow is free for 14 days from the day it goes live.</p>
       <form class="contact" id="contact" action="/api/contact" method="post" novalidate>
         <div class="f-grid">
