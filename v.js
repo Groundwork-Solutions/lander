@@ -62,10 +62,12 @@
     document.readyState === 'loading' ? addEventListener('DOMContentLoaded', watch) : watch();
   }
 
-  const ping = (beacon) => post([{ k: 'ping', p: pid, a: active, t: Date.now() - now, sc: maxScroll, sec: [...seen] }], beacon);
-  setInterval(() => { if (dirty) { dirty = false; ping(false); } }, 15000);
-  addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') ping(true); });
-  addEventListener('pagehide', () => ping(true));
+  // bye = the tab went to the back or the page closed: the stats page stops showing them as live at once (Azi 2026-12-16).
+  const ping = (beacon, bye) => post([{ k: 'ping', p: pid, a: active, t: Date.now() - now, sc: maxScroll, sec: [...seen], bye: bye ? 1 : 0 }], beacon);
+  // Every 15 s while the tab is in front (a heartbeat even when they're only reading), so "live" stays exact.
+  setInterval(() => { if (dirty || document.visibilityState === 'visible') { dirty = false; ping(false); } }, 15000);
+  addEventListener('visibilitychange', () => { const away = document.visibilityState === 'hidden'; ping(away, away); });
+  addEventListener('pagehide', () => ping(true, true));
 
   // ---- clicks, copies, form sends (only the words on the button and where it goes, never what was typed)
   const words = (el) => (el.getAttribute('aria-label') || el.innerText || el.value || el.title || '').trim().replace(/\s+/g, ' ').slice(0, 100);
