@@ -48,6 +48,11 @@ const PAGES = {
     title: 'Contact',
     desc: 'Tell us how your firm works and what slows the team down. We reply within one business day.',
   },
+  // 2026-12-17: Meta lead forms need a privacy policy link (Azi approved the qualifying form).
+  privacy: {
+    title: 'Privacy policy',
+    desc: 'What Groundwork Solutions collects, why, and how to have it removed.',
+  },
 };
 
 // Azi 2026-12-15: "feel like there's a bit much going": the three team pages sit under one menu item.
