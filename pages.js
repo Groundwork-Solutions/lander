@@ -105,7 +105,7 @@ const FOOTER = `<footer>
       </div>
       <div class="foot-cols">
         <nav aria-label="For firms"><b>For firms</b><a href="/recruiting/">Recruiting &amp; search</a><a href="/consulting/">Consulting &amp; advisory</a><a href="/sales/">Sales outreach</a></nav>
-        <nav aria-label="Product"><b>What we build</b><a href="/custom-crm/">Custom CRM</a><a href="/#build">Workflows</a><a href="/pricing/">Pricing</a></nav>
+        <nav aria-label="Product"><b>What we build</b><a href="/custom-crm/">Custom CRM</a><a href="/custom-build/">Workflows</a><a href="/pricing/">Pricing</a></nav>
         <nav aria-label="Company"><b>Company</b><a href="/about/">About</a><a href="/contact/">Contact</a><a href="${CAL}">Book a call</a></nav>
       </div>
     </div>
