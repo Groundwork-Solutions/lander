@@ -2,7 +2,7 @@
    visits came from an ad and who sent the contact form, so it can find more people like them.
    Dataset "Groundwork Solutions Website" (id 1877333820135611) in the Groundwork Solutions
    business portfolio, connected to the "Groundwork Solutions Ads" ad account.
-   Sends: PageView on every page, Lead when the contact form goes through (script.js) and Lead on a Book a call click.
+   Sends: PageView on every page, Lead when the contact form goes through (script.js) and Lead when someone answers the firm-size question with a team size (q.js).
    Skipped on localhost and for anyone who opted out of the site's own tracker (?notrack=1). */
 (() => {
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
@@ -16,14 +16,13 @@
   document.head.appendChild(s);
   fbq('init', '1877333820135611');
   fbq('track', 'PageView');
-  // Azi 2026-12-17: "I want the goal to be clients and leads not page visits". The ads now optimize for Lead, and most
-  // pages (/recruiting/, /consulting/) have no form, only Book a call buttons (Google booking page, off this site, so the
-  // booking itself can't be seen). A click on one counts as a Lead, once per page view.
+  // Azi 2026-12-17: "I want the goal to be clients and leads not page visits", then "The whole point is to maximize
+  // quality leads". A Book a call click now first asks the firm's size (q.js). Only someone who answers with a team
+  // size counts as a Lead (once per page view), so the ads learn to find firms, not job seekers.
   let booked = false;
-  addEventListener('click', (e) => {
-    const a = e.target.closest && e.target.closest('a[href*="calendar.app.google"]');
-    if (!a || booked) return;
+  addEventListener('gw:qualified', (e) => {
+    if (booked) return;
     booked = true;
-    fbq('track', 'Lead', { content_name: 'Book a call', content_category: location.pathname });
-  }, true);
+    fbq('track', 'Lead', { content_name: 'Book a call (qualified)', content_category: location.pathname, team_size: (e.detail && e.detail.size) || '' });
+  });
 })();
