@@ -41,9 +41,15 @@ body,main{background:var(--canvas)}
 /* ── header: glass strip that fades out at its bottom edge.
       Dark over the dark top of the page, light once you scroll into the light middle
       (body.gw-light, set by script.js). It overlaps the hero, which slides under it. ── */
+/* The fade sits on a background layer (header::before), not on the header itself:
+   a mask on the header also cut off the "Who it's for" list and the phone menu that hang below it. */
 header,header.scrolled{
-  background:linear-gradient(180deg,rgba(15,16,18,.6),rgba(15,16,18,0));border-bottom:0;box-shadow:none;margin-bottom:-72px;
-  -webkit-mask-image:linear-gradient(180deg,#000 86%,transparent);mask-image:linear-gradient(180deg,#000 86%,transparent);
+  background:none;border-bottom:0;box-shadow:none;margin-bottom:-72px;
+  -webkit-backdrop-filter:none;backdrop-filter:none;-webkit-mask-image:none;mask-image:none}
+header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(15,16,18,.6),rgba(15,16,18,0));
+  -webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);
+  -webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent);
   transition:background .3s}
 header .logo{color:#fff;transition:color .3s}
 .navlinks{gap:2px;padding:5px;border-radius:999px;align-items:center;
@@ -51,11 +57,11 @@ header .logo{color:#fff;transition:color .3s}
 .navlinks > a,.navdrop-btn{color:rgba(255,255,255,.82);padding:8px 15px;border-radius:999px;font-size:.9rem;transition:background .2s,color .2s}
 .navlinks > a:hover,.navdrop-btn:hover,.navdrop.open .navdrop-btn{color:#fff;background:rgba(255,255,255,.1)}
 .navlinks > a[aria-current="page"],.navdrop-btn[aria-current="page"]{color:#fff;background:rgba(255,255,255,.16);box-shadow:none}
-.navdrop-menu{box-shadow:none;border:1px solid var(--hair-firm)}
+.navdrop-menu{box-shadow:none;border:1px solid var(--hair-firm);background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
 .menu summary{border:0;background:rgba(255,255,255,.12)}
 .menu summary span{background:#fff}
 .menu nav{box-shadow:none;border:1px solid var(--hair-firm)}
-body.gw-light header{background:linear-gradient(180deg,rgba(244,245,248,.88),rgba(244,245,248,0))}
+body.gw-light header::before{background:linear-gradient(180deg,rgba(244,245,248,.88),rgba(244,245,248,0))}
 body.gw-light header .logo{color:var(--ink)}
 body.gw-light .navlinks{background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.55));border-color:rgba(15,16,18,.08)}
 body.gw-light .navlinks > a,body.gw-light .navdrop-btn{color:var(--ink-soft)}
