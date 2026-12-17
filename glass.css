@@ -1,0 +1,167 @@
+/* ════════════════════════════════════════════════════════════════════
+   2026-12-17 glass (Azi approved the design-demos/glass-site.html demo: "the site looks
+   much better put that up"). Loaded AFTER styles.css on every page, so removing the
+   <link> to this file brings the old look straight back.
+   - One long fade instead of hard bands: ink at the top, through Groundwork blue,
+     into the light canvas, and back through blue to ink at the bottom.
+   - Glass (see-through + blur) for the header menu and the week panel.
+   - Buttons flat: solid blue pills, no shadow, no shine, no outline (Azi: no "weird
+     pop up button highlights", no glossy buttons). Second buttons are plain text.
+   - No card shadows anywhere.
+   Brand only: blue #1b44e0, ink #0f1012, canvas #f4f5f8. No purple, no glow.
+   ════════════════════════════════════════════════════════════════════ */
+:root{
+  --g-soft:#a9bcff;
+  --shadow-lift:none; --shadow-panel:none;
+  --g-hero:linear-gradient(180deg,#0f1012 0,#102063 32%,#1b44e0 68%,#5b7cf0 82%,#c9d4fb 92%,#f4f5f8 100%);
+  --g-grid:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+}
+html{background:var(--ink)}
+body,main{background:var(--canvas)}
+.canvas,section.s,.closing{background:transparent}
+
+/* ── glass ── */
+.wk,.navlinks{
+  -webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);
+}
+
+/* ── buttons: flat pills ── */
+.btn,.btn-lg,.capture .btn{border-radius:999px}
+.btn-ink,.teaser .btn-ink,.closer .contact .btn-ink,.navcta .btn-ink,.page-hero .btn-ink,.closer-btns .btn-ink,.acq .btn-ink,.hero .capture .btn-ink,.per-job .btn{
+  background:var(--brand);color:#fff;box-shadow:none;border:0;filter:none}
+.btn-ink:hover,.teaser .btn-ink:hover,.closer .contact .btn-ink:hover,.navcta .btn-ink:hover,.page-hero .btn-ink:hover,.closer-btns .btn-ink:hover,.acq .btn-ink:hover,.hero .capture .btn-ink:hover,.per-job .btn:hover{
+  background:var(--brand-deep);color:#fff}
+.btn-ink::after{display:none}
+.btn-line{border:0;background:transparent;color:var(--ink);padding-inline:8px}
+.btn-line:hover{background:transparent;text-decoration:underline;text-underline-offset:5px}
+.page-hero .btn-line,.closer .btn-line{border:0;background:transparent;color:#fff}
+.page-hero .btn-line:hover,.closer .btn-line:hover{background:transparent}
+.btn:not(.btn-ink):not(.btn-line){box-shadow:none}
+
+/* ── header: glass strip that fades out at its bottom edge.
+      Dark over the dark top of the page, light once you scroll into the light middle
+      (body.gw-light, set by script.js). It overlaps the hero, which slides under it. ── */
+header,header.scrolled{
+  background:linear-gradient(180deg,rgba(15,16,18,.6),rgba(15,16,18,0));border-bottom:0;box-shadow:none;margin-bottom:-72px;
+  -webkit-mask-image:linear-gradient(180deg,#000 86%,transparent);mask-image:linear-gradient(180deg,#000 86%,transparent);
+  transition:background .3s}
+header .logo{color:#fff;transition:color .3s}
+.navlinks{gap:2px;padding:5px;border-radius:999px;align-items:center;
+  background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.16);transition:background .3s,border-color .3s}
+.navlinks > a,.navdrop-btn{color:rgba(255,255,255,.82);padding:8px 15px;border-radius:999px;font-size:.9rem;transition:background .2s,color .2s}
+.navlinks > a:hover,.navdrop-btn:hover,.navdrop.open .navdrop-btn{color:#fff;background:rgba(255,255,255,.1)}
+.navlinks > a[aria-current="page"],.navdrop-btn[aria-current="page"]{color:#fff;background:rgba(255,255,255,.16);box-shadow:none}
+.navdrop-menu{box-shadow:none;border:1px solid var(--hair-firm)}
+.menu summary{border:0;background:rgba(255,255,255,.12)}
+.menu summary span{background:#fff}
+.menu nav{box-shadow:none;border:1px solid var(--hair-firm)}
+body.gw-light header{background:linear-gradient(180deg,rgba(244,245,248,.88),rgba(244,245,248,0))}
+body.gw-light header .logo{color:var(--ink)}
+body.gw-light .navlinks{background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.55));border-color:rgba(15,16,18,.08)}
+body.gw-light .navlinks > a,body.gw-light .navdrop-btn{color:var(--ink-soft)}
+body.gw-light .navlinks > a:hover,body.gw-light .navdrop-btn:hover,body.gw-light .navdrop.open .navdrop-btn{color:var(--ink);background:rgba(15,16,18,.05)}
+body.gw-light .navlinks > a[aria-current="page"],body.gw-light .navdrop-btn[aria-current="page"]{color:var(--ink);background:rgba(15,16,18,.07)}
+body.gw-light .menu summary{background:rgba(15,16,18,.07)}
+body.gw-light .menu summary span{background:var(--ink)}
+
+/* ── heroes: ink → blue → fade into the canvas, with a faint grid that fades out ── */
+.hero,.page-hero{background:var(--g-hero);color:#fff}
+.hero::after,.page-hero::after{display:none}
+.hero::before,.page-hero::before{display:block;content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:var(--g-grid);background-size:34px 34px;
+  -webkit-mask-image:radial-gradient(70% 55% at 30% 32%,#000,transparent 75%);mask-image:radial-gradient(70% 55% at 30% 32%,#000,transparent 75%)}
+.hero-split{padding-block:calc(72px + clamp(48px,6vw,88px)) clamp(150px,16vw,220px)}
+.page-hero .wrap{padding-block:calc(72px + clamp(56px,7vw,96px)) clamp(140px,15vw,200px)}
+.page-hero .wrap.ph-split{padding-block:calc(72px + clamp(48px,6vw,80px)) clamp(140px,15vw,200px)}
+.hero .accent,.page-hero .accent,.rot-w{color:var(--g-soft);background:none;-webkit-background-clip:border-box;background-clip:border-box}
+.page-hero .eyebrow{color:var(--g-soft);opacity:1}
+.hero .capture{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;box-shadow:none;
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.hero .capture:focus-within{box-shadow:none;border-color:rgba(255,255,255,.5)}
+.hero .capture input{color:#fff}
+.hero .capture input::placeholder{color:rgba(255,255,255,.55)}
+@media (max-width:480px){.hero .capture{border-radius:26px}}
+
+/* ticker: no band, it sits on the canvas */
+.ticker{background:transparent;color:var(--ink)}
+.ticker-row span::after{background:var(--brand)}
+
+/* ── cards: flat, no shadow ── */
+.firm,.firm:hover,.feat,.feat:hover,.card,.app,.contact,.calcard,.xcard,.plan-card,.plan-card.hot,.field:hover{box-shadow:none}
+.plan-card.hot{box-shadow:inset 0 0 0 1px var(--brand)}
+.timeline .stepcard::before{box-shadow:0 0 0 4px var(--canvas)}
+.pipe::after{box-shadow:none}
+.pipe .ic{box-shadow:none}
+.teaser{background:transparent;padding-inline:0}
+
+/* client acquisition: the page dips back into ink and blue, then fades out again */
+.acq{background:linear-gradient(180deg,var(--canvas) 0,#5b7cf0 9%,#102063 22%,var(--ink) 50%,#102063 78%,#5b7cf0 91%,var(--canvas) 100%);
+  padding-block:clamp(180px,20vw,260px)}
+
+/* ── the end of the page: canvas → blue → ink, the closing panel is no longer a box ── */
+.closing{background:linear-gradient(180deg,var(--canvas) 0,#b9c7fa 14%,var(--brand) 38%,#0c1a52 78%,var(--ink) 100%);padding-top:clamp(160px,18vw,240px)}
+.closer,.closer.rv.on{background:transparent;border-radius:0;box-shadow:none}
+footer{background:var(--ink)}
+
+/* ── the week: glass panel ── */
+.wk{position:relative;color:#fff;border-radius:26px;padding:clamp(16px,2vw,20px);
+  background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);
+  transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.wk.tilting{transition:transform .08s linear}
+.wk-sheen{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:var(--so,0);transition:opacity .4s;
+  background:radial-gradient(380px 260px at var(--mx,50%) var(--my,0%),rgba(255,255,255,.16),transparent 60%)}
+.wk-top{flex-wrap:wrap}
+.wk-who{font-size:1.1rem;transition:opacity .25s}
+.wk-seg{margin-left:auto;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(15,16,18,.28);position:relative}
+.wk-seg button{position:relative;z-index:1;border:0;background:none;color:rgba(255,255,255,.72);font:600 12.5px var(--sans);padding:6px 11px;border-radius:999px;cursor:pointer;transition:color .25s}
+.wk-seg button.on{color:var(--ink)}
+.wk-seg .pill{position:absolute;top:3px;bottom:3px;padding:0;border-radius:999px;background:#fff;transition:left .35s cubic-bezier(.3,1.3,.5,1),width .35s cubic-bezier(.3,1.3,.5,1)}
+.wk-d{color:rgba(255,255,255,.5)}
+.wk-h{color:rgba(255,255,255,.45)}
+.wk-t .f{background:rgba(255,255,255,.09);border:1px dashed rgba(255,255,255,.24);color:rgba(255,255,255,.66);border-radius:8px}
+.wk-t:hover .f{background:rgba(255,255,255,.16)}
+.wk-t .b{background:var(--brand);border-radius:8px}
+.wk-t.p .f{background:rgba(255,255,255,.93);border:0;color:var(--ink)}
+.wk-t .f,.wk-t .b{transition:transform .65s cubic-bezier(.3,1.35,.5,1) var(--dl,0ms),background .2s,opacity .25s}
+.wk-t.swap .f,.wk-t.swap .b{opacity:0}
+.wk-log{position:relative;height:66px;margin:14px 0 4px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%)}
+.wk-log div{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:9px;font-size:13px;color:rgba(255,255,255,.88);height:22px;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s}
+.wk-log div i{width:7px;height:7px;border-radius:50%;background:var(--g-soft);flex:none}
+.wk-log div span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wk-log div time{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:rgba(255,255,255,.45);flex:none}
+.wk-out{display:grid;grid-template-columns:auto 1fr 1fr;gap:16px;align-items:center;margin-top:0;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}
+.wk-out div{background:none;padding:0;border-radius:0}
+.wk-ringwrap{display:flex !important;flex-direction:row !important;align-items:center;gap:10px}
+.wk-ring{position:relative;width:62px;height:62px}
+.wk-ring svg{width:62px;height:62px;transform:rotate(-90deg)}
+.wk-ring circle{fill:none;stroke-width:5}
+.wk-ring .bg{stroke:rgba(255,255,255,.14)}
+.wk-ring .fg{stroke:#fff;stroke-linecap:round}
+.wk-ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:15px;letter-spacing:-.02em;color:#fff}
+.wk-ringwrap > span{font-size:11.5px;color:rgba(255,255,255,.62);max-width:6.5em;line-height:1.3}
+.wk-out .k b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(1.4rem,2.4vw,1.9rem);letter-spacing:-.04em;line-height:1.05;color:#fff;font-variant-numeric:tabular-nums;transition:transform .25s;transform-origin:left center}
+.wk-out .k b.pop{transform:scale(1.08)}
+.wk-out .k span{font-size:11.5px;color:rgba(255,255,255,.62)}
+.wk-ctl{grid-template-columns:1fr 1fr auto;gap:14px;align-items:end;margin-top:14px}
+.wk-ctl label{color:rgba(255,255,255,.62)}
+.wk-ctl output{color:#fff}
+.wk-ctl input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;margin:8px 0 4px;cursor:pointer;
+  background:linear-gradient(90deg,#fff var(--p,30%),rgba(255,255,255,.2) var(--p,30%))}
+.wk-ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--brand)}
+.wk-ctl input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--brand)}
+.wk-all{margin:0;height:36px;padding:0 14px;border-radius:999px;font-size:13px;white-space:nowrap}
+.wk-spark{position:fixed;left:0;top:0;z-index:80;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff;pointer-events:none}
+.wk-cur{position:absolute;z-index:5;left:0;top:0;width:22px;height:22px;pointer-events:none;opacity:0;transition:opacity .4s}
+.wk-cur svg{width:22px;height:22px;fill:#fff;stroke:var(--ink);stroke-width:1.2;transition:transform .12s}
+.wk-cur.down svg{transform:scale(.82)}
+.wk.used .wk-cur{display:none}
+.wk-hint{position:absolute;left:0;right:0;bottom:-30px;margin:0;color:rgba(255,255,255,.65)}
+@media (max-width:560px){
+  .wk-seg{margin-left:0;width:100%;justify-content:space-between}
+  .wk-seg button{flex:1}
+  .wk-ringwrap > span{display:none}
+  .wk-out{gap:12px}
+  .wk-ctl{grid-template-columns:1fr 1fr}
+  .wk-all{grid-column:1 / -1}
+}
+@media (prefers-reduced-motion:reduce){.wk,.wk-t .f,.wk-t .b,.wk-log div{transition:none}}

@@ -1183,6 +1183,7 @@ footer .logo{color:#fff}
 .addon > a svg{width:16px;height:16px}
 
 </style>
+<link rel="stylesheet" href="/glass.css">
 <script src="/v.js" defer></script>
 <script src="/mp.js" defer></script>
 <script src="/q.js" defer></script>
@@ -2175,130 +2176,262 @@ footer .logo{color:#fff}
   }
 })();
 
-/* ── "Your week": the centrepiece. One person's working week as 40 hour tiles.
-   Grey tiles are admin, white tiles are client and candidate time. Drag across the
-   grey hours (or press "Hand it all off") and they flip to Groundwork blue. Two
-   sliders turn that into hours and dollars back per month, from the visitor's own
-   numbers, not ours. Until someone touches it, it plays a slow wave on its own.
+/* ── "Your week": the centrepiece (glass version, 2026-12-17). One person's working week
+   as 40 hour tiles. Grey dashed tiles are admin, white tiles are client and candidate
+   time. Drag across the grey hours (or press "Hand it all off") and they flip to
+   Groundwork blue: a dot flies from each hour into the counter, a live log says what
+   got done, and a ring shows how much of the week is now spent with people. Two
+   sliders turn it into hours and dollars back per month, from the visitor's own
+   numbers. On the home page (data-set="home") a switch picks Recruiting, Consulting
+   or Sales. Until someone touches it, a pointer demos it by itself.
    Any element with class "wk" gets one; data-set picks the role. */
 (function(){
   var boxes = document.querySelectorAll('.wk');
   if (!boxes.length) return;
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && matchMedia('(pointer:fine)').matches;
+  var sleep = function(ms){ return new Promise(function(r){ setTimeout(r, ms); }); };
   var SETS = {
     recruiting: {who:'A recruiter’s week', admin:['ATS updates','Scheduling','Chasing replies','Call notes','CV formatting','Reference checks','Client updates','Timesheets','Invoicing','Job posts','Data entry','Follow-ups'],
                  people:['Candidate call','Client call','Interview','Sourcing call','Offer chat','Pitch meeting','Briefing']},
     consulting: {who:'A consultant’s week', admin:['Meeting notes','Timesheets','Proposal draft','Desk research','CRM updates','Status report','Invoicing','Scheduling','Slide formatting','Follow-ups','Expense reports','Data pulls'],
                  people:['Client workshop','Client call','Analysis','Partner review','Pitch','Site visit','Strategy session']},
     sales:      {who:'A sales rep’s week', admin:['CRM updates','Lead research','List building','Chasing replies','Call notes','Follow-ups','Scheduling','Pipeline report','Data entry','Proposal draft','Quote prep','Writing openers'],
-                 people:['Discovery call','Demo','Prospect call','Negotiation','Client meeting','Pitch','Renewal call']},
-    home:       {who:'A week at your firm', admin:['CRM updates','Scheduling','Call notes','Chasing replies','Timesheets','Invoicing','Status report','Data entry','Proposal draft','Follow-ups','Reference checks','Lead research'],
-                 people:['Client call','Candidate call','Pitch meeting','Interview','Client workshop','Strategy session','Briefing']}
+                 people:['Discovery call','Demo','Prospect call','Negotiation','Client meeting','Pitch','Renewal call']}
   };
-  // which of the 40 hours are admin (1) — fixed so the picture is the same every visit
+  // what "handled" looks like for each kind of hour (the live log)
+  var DONE = {
+    'ATS updates':'ATS updated after every call','Scheduling':'Interview booked for Tue 2:00','Chasing replies':'3 replies chased in your voice',
+    'Call notes':'Call notes written and filed','CV formatting':'CV formatted to your template','Reference checks':'Reference requests sent',
+    'Client updates':'Client update sent','Timesheets':'Timesheets collected','Invoicing':'Invoices sent','Job posts':'Role posted to 4 job boards',
+    'Data entry':'CRM records cleaned up','Follow-ups':'Follow ups sent to every lead','Meeting notes':'Meeting notes sent to the client',
+    'Proposal draft':'Proposal drafted from past work','Desk research':'Research brief ready','CRM updates':'CRM updated from your inbox',
+    'Status report':'Status report sent','Slide formatting':'Deck formatted','Expense reports':'Expenses filed','Data pulls':'Data pulled into the model',
+    'Lead research':'40 new leads researched','List building':'List built from your best clients','Pipeline report':'Pipeline report sent',
+    'Quote prep':'Quote prepared','Writing openers':'Openers written in your voice'
+  };
+  // which of the 40 hours are admin (1), fixed so the picture is the same every visit
   var MAP = '1101001101100110100110011011001101011001';
   var DAYS = ['Mon','Tue','Wed','Thu','Fri'], HOURS = ['9','10','11','12','1','2','3','4'];
-  function money(n){ return '
- + Math.round(n).toLocaleString('en-US'); }
+  var PEOPLE = MAP.split('').filter(function(x){ return x === '0'; }).length;
 
   Array.prototype.forEach.call(boxes, function(box){
-    var set = SETS[box.getAttribute('data-set')] || SETS.home;
-    var html = '<div class="wk-top"><span class="wk-who">' + set.who + '</span><span class="wk-ex">Example</span>' +
-      '<button type="button" class="wk-all">Hand it all off</button></div>' +
-      '<div class="wk-grid" role="group" aria-label="One working week, by the hour. Grey hours are admin; click or drag across them to hand them to Groundwork.">' +
-      '<span></span>' + DAYS.map(function(d){ return '<span class="wk-d">' + d + '</span>'; }).join('');
-    var ai = 0, pi = 0;
-    for (var r = 0; r < 8; r++){
-      html += '<span class="wk-h">' + HOURS[r] + '</span>';
-      for (var c = 0; c < 5; c++){
-        var k = c * 8 + r, admin = MAP.charAt(k) === '1';
-        var label = admin ? set.admin[ai++ % set.admin.length] : set.people[pi++ % set.people.length];
-        html += admin
-          ? '<button type="button" class="wk-t" data-r="' + r + '" data-c="' + c + '" aria-pressed="false" aria-label="' + DAYS[c] + ' ' + HOURS[r] + ': ' + label + '"><span class="f">' + label + '</span><span class="b">' + label + '</span></button>'
-          : '<span class="wk-t p"><span class="f">' + label + '</span></span>';
-      }
-    }
-    html += '</div><div class="wk-legend"><span><i class="lg-a"></i>Admin</span><span><i class="lg-p"></i>Client &amp; candidate time</span><span><i class="lg-g"></i>Handled by Groundwork</span></div>' +
-      '<div class="wk-out"><div><b class="wk-hrs">0</b><span>hours back a month</span></div><div><b class="wk-val">$0</b><span>of time back a month</span></div></div>' +
+    var asked = box.getAttribute('data-set');
+    var tabs = !SETS[asked];                       // "home" (or anything else) gets the role switch
+    var setKey = tabs ? 'recruiting' : asked;
+    box.innerHTML =
+      '<div class="wk-sheen"></div>' +
+      '<div class="wk-cur"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z"/></svg></div>' +
+      '<div class="wk-top"><span class="wk-who"></span>' +
+      (tabs ? '<div class="wk-seg"><span class="pill"></span><button type="button" data-set="recruiting" class="on">Recruiting</button><button type="button" data-set="consulting">Consulting</button><button type="button" data-set="sales">Sales</button></div>' : '') +
+      '</div>' +
+      '<div class="wk-grid" role="group" aria-label="One working week, by the hour. Grey hours are admin; click or drag across them to hand them to Groundwork."></div>' +
+      '<div class="wk-log" aria-live="polite"></div>' +
+      '<div class="wk-out">' +
+        '<div class="wk-ringwrap"><div class="wk-ring"><svg viewBox="0 0 44 44"><circle class="bg" cx="22" cy="22" r="18"/><circle class="fg" cx="22" cy="22" r="18" stroke-dasharray="113.1" stroke-dashoffset="113.1"/></svg><b class="wk-pct">0%</b></div><span>of the week with people</span></div>' +
+        '<div class="k"><b class="wk-hrs">0</b><span>hours back a month</span></div>' +
+        '<div class="k"><b class="wk-val">$0</b><span>of time back a month</span></div>' +
+      '</div>' +
       '<div class="wk-ctl"><label>People on your team <output class="o-n">10</output><input type="range" class="wk-n" min="1" max="50" value="10"></label>' +
-      '<label>What an hour of their time is worth <output class="o-r">$120</output><input type="range" class="wk-r" min="40" max="300" step="10" value="120"></label></div>' +
-      '<p class="wk-hint">Drag across the grey hours to hand them off.</p>';
-    box.innerHTML = html;
+      '<label>Their hour is worth <output class="o-r">$120</output><input type="range" class="wk-r" min="40" max="300" step="10" value="120"></label>' +
+      '<button type="button" class="wk-all">Hand it all off</button></div>' +
+      '<p class="wk-hint">Drag across the grey hours to hand them off</p>';
 
-    var tiles = Array.prototype.slice.call(box.querySelectorAll('button.wk-t'));
-    var hrsEl = box.querySelector('.wk-hrs'), valEl = box.querySelector('.wk-val');
-    var nEl = box.querySelector('.wk-n'), rEl = box.querySelector('.wk-r'), allBtn = box.querySelector('.wk-all');
-    var shown = {h:0, v:0}, touched = false, painting = null;
+    var grid = box.querySelector('.wk-grid'), log = box.querySelector('.wk-log'), who = box.querySelector('.wk-who');
+    var hrsEl = box.querySelector('.wk-hrs'), valEl = box.querySelector('.wk-val'), pctEl = box.querySelector('.wk-pct'), ringFg = box.querySelector('.wk-ring .fg');
+    var nEl = box.querySelector('.wk-n'), rEl = box.querySelector('.wk-r'), allBtn = box.querySelector('.wk-all'), cur = box.querySelector('.wk-cur');
+    var tiles = [], touched = false, painting = null;
 
-    function on(t){ return t.classList.contains('on'); }
-    function set1(t, v, delay){
-      t.style.setProperty('--dl', (delay || 0) + 'ms');
-      t.classList.toggle('on', v); t.setAttribute('aria-pressed', v ? 'true' : 'false');
+    function build(){
+      var set = SETS[setKey], html = '<span></span>' + DAYS.map(function(d){ return '<span class="wk-d">' + d + '</span>'; }).join('');
+      var ai = 0, pi = 0;
+      for (var r = 0; r < 8; r++){
+        html += '<span class="wk-h">' + HOURS[r] + '</span>';
+        for (var c = 0; c < 5; c++){
+          var admin = MAP.charAt(c * 8 + r) === '1';
+          var label = admin ? set.admin[ai++ % set.admin.length] : set.people[pi++ % set.people.length];
+          html += admin
+            ? '<button type="button" class="wk-t" data-r="' + r + '" data-c="' + c + '" data-l="' + label + '" aria-pressed="false" aria-label="' + DAYS[c] + ' ' + HOURS[r] + ': ' + label + '"><span class="f">' + label + '</span><span class="b">' + label + '</span></button>'
+            : '<span class="wk-t p"><span class="f">' + label + '</span></span>';
+        }
+      }
+      grid.innerHTML = html;
+      tiles = Array.prototype.slice.call(grid.querySelectorAll('button.wk-t'));
+      who.textContent = set.who;
     }
+    function on(t){ return t.classList.contains('on'); }
+    function setTile(t, v, delay, spark){
+      if (on(t) === v) return;
+      delay = delay || 0;
+      t.style.setProperty('--dl', delay + 'ms');
+      t.classList.toggle('on', v); t.setAttribute('aria-pressed', v ? 'true' : 'false');
+      if (v) setTimeout(function(){ if (on(t)){ if (spark !== false) fly(t); say(DONE[t.getAttribute('data-l')] || t.getAttribute('data-l') + ' handled'); } }, delay + 250);
+    }
+
+    // a dot flies from the hour into the counter, which bumps when it lands
+    var flying = 0;
+    function fly(t){
+      if (calm || flying > 14 || !document.body.animate) return;
+      var a = t.getBoundingClientRect(), b = hrsEl.getBoundingClientRect();
+      var s = document.createElement('i'); s.className = 'wk-spark'; document.body.appendChild(s); flying++;
+      var x0 = a.left + a.width / 2, y0 = a.top + a.height / 2, x1 = b.left + 14, y1 = b.top + b.height / 2;
+      var mx = (x0 + x1) / 2 + (Math.random() * 80 - 40), my = Math.min(y0, y1) - 60 - Math.random() * 40;
+      s.animate([
+        {transform:'translate(' + x0 + 'px,' + y0 + 'px) scale(1)', opacity:1},
+        {transform:'translate(' + mx + 'px,' + my + 'px) scale(1.3)', opacity:1, offset:.5},
+        {transform:'translate(' + x1 + 'px,' + y1 + 'px) scale(.4)', opacity:.2}
+      ], {duration:700, easing:'cubic-bezier(.5,0,.3,1)'}).onfinish = function(){
+        s.remove(); flying--; hrsEl.classList.add('pop'); setTimeout(function(){ hrsEl.classList.remove('pop'); }, 180);
+      };
+    }
+
+    // live log: newest line slides in at the bottom, older ones drift up and fade
+    var lines = [], lastSay = 0;
+    function say(text){
+      var now = Date.now(); if (now - lastSay < 160) return; lastSay = now;
+      var d = document.createElement('div'); d.innerHTML = '<i></i><span></span><time>just now</time>'; d.querySelector('span').textContent = text;
+      d.style.transform = 'translateY(22px)'; d.style.opacity = '0'; log.appendChild(d); lines.unshift(d);
+      lines.slice(3).forEach(function(l){ l.style.opacity = '0'; l.style.transform = 'translateY(-66px)'; setTimeout(function(){ l.remove(); }, 500); });
+      lines = lines.slice(0, 3);
+      var keep = lines.slice();
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){
+        keep.forEach(function(l, i){ if (lines.indexOf(l) > -1){ l.style.transform = 'translateY(' + (-i * 22) + 'px)'; l.style.opacity = String(1 - i * .36); } });
+      }); });
+    }
+
+    // hours and dollars back a month (visitor's own team size and hourly value); ring = share of the week with people
+    var shown = {h:0, v:0, p:PEOPLE / 40}, raf = 0;
     function update(){
       var handed = tiles.filter(on).length, n = +nEl.value, rate = +rEl.value;
-      box.querySelector('.o-n').textContent = n;
-      box.querySelector('.o-r').textContent = '
+      box.querySelector('.o-n').textContent = n; box.querySelector('.o-r').textContent = '
  + rate;
-      var h = handed * n * 4.33, v = h * rate;
+      [nEl, rEl].forEach(function(el){ el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min)) * 100 + '%'); });
       allBtn.textContent = handed === tiles.length ? 'Put it back' : 'Hand it all off';
-      tween(h, v);
-    }
-    var raf = 0;
-    function tween(h, v){
+      var h = handed * n * 4.33, v = h * rate, p = PEOPLE / (40 - handed);
       cancelAnimationFrame(raf);
-      var h0 = shown.h, v0 = shown.v, t0 = performance.now();
-      (function step(now){
-        var p = Math.min(1, (now - t0) / 650), e = 1 - Math.pow(1 - p, 3);
-        shown.h = h0 + (h - h0) * e; shown.v = v0 + (v - v0) * e;
+      var s0 = {h:shown.h, v:shown.v, p:shown.p}, t0 = performance.now();
+      function paint(e){
+        shown.h = s0.h + (h - s0.h) * e; shown.v = s0.v + (v - s0.v) * e; shown.p = s0.p + (p - s0.p) * e;
         hrsEl.textContent = Math.round(shown.h).toLocaleString('en-US');
-        valEl.textContent = money(shown.v);
-        if (p < 1) raf = requestAnimationFrame(step);
+        valEl.textContent = '
+ + Math.round(shown.v).toLocaleString('en-US');
+        pctEl.textContent = Math.round(shown.p * 100) + '%';
+        ringFg.style.strokeDashoffset = String(113.1 * (1 - shown.p));
+      }
+      if (calm) return paint(1);
+      (function step(now){
+        var k = Math.min(1, (now - t0) / 700); paint(1 - Math.pow(1 - k, 3));
+        if (k < 1) raf = requestAnimationFrame(step);
       })(t0);
     }
     function wave(v){
-      tiles.forEach(function(t){
-        var d = calm ? 0 : (+t.dataset.c * 90 + +t.dataset.r * 45);
-        set1(t, v, d);
-      });
-      setTimeout(update, calm ? 0 : 400);
+      tiles.forEach(function(t, i){ setTile(t, v, calm ? 0 : (+t.getAttribute('data-c') * 90 + +t.getAttribute('data-r') * 45), v && i % 2 === 0); });
+      setTimeout(update, calm ? 0 : 450);
     }
-    function touch(){ touched = true; box.classList.add('used'); }
+    function touch(){ if (!touched){ touched = true; box.classList.add('used'); cur.style.opacity = '0'; } }
 
-    allBtn.addEventListener('click', function(){ touch(); wave(!tiles.every(on)); });
+    allBtn.addEventListener('click', function(e){ if (e.isTrusted) touch(); wave(!tiles.every(on)); });
     [nEl, rEl].forEach(function(el){ el.addEventListener('input', function(){ touch(); update(); }); });
 
     // paint: press on a tile, drag across others; they all take the first tile's new state
-    box.querySelector('.wk-grid').addEventListener('pointerdown', function(e){
+    grid.addEventListener('pointerdown', function(e){
       var t = e.target.closest('button.wk-t'); if (!t) return;
       e.preventDefault(); touch();
-      painting = !on(t); set1(t, painting, 0); update();
-      try { this.setPointerCapture(e.pointerId); } catch(_){}
+      painting = !on(t); setTile(t, painting); update();
+      try { grid.setPointerCapture(e.pointerId); } catch(_){}
     });
-    box.querySelector('.wk-grid').addEventListener('pointermove', function(e){
+    grid.addEventListener('pointermove', function(e){
       if (painting === null) return;
-      var el = document.elementFromPoint(e.clientX, e.clientY);
-      var t = el && el.closest && el.closest('button.wk-t');
-      if (t && box.contains(t) && on(t) !== painting){ set1(t, painting, 0); update(); }
+      var el = document.elementFromPoint(e.clientX, e.clientY), t = el && el.closest && el.closest('button.wk-t');
+      if (t && grid.contains(t) && on(t) !== painting){ setTile(t, painting); update(); }
     });
-    function stop(){ painting = null; }
-    box.querySelector('.wk-grid').addEventListener('pointerup', stop);
-    box.querySelector('.wk-grid').addEventListener('pointercancel', stop);
-    tiles.forEach(function(t){ t.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); touch(); set1(t, !on(t), 0); update(); } }); });
+    ['pointerup', 'pointercancel'].forEach(function(ev){ grid.addEventListener(ev, function(){ painting = null; }); });
+    grid.addEventListener('keydown', function(e){
+      var t = e.target.closest('button.wk-t'); if (!t || (e.key !== 'Enter' && e.key !== ' ')) return;
+      e.preventDefault(); touch(); setTile(t, !on(t)); update();
+    });
 
-    update();
-    // self-demo until the visitor plays with it
-    if (!calm){
-      var vis = true;
-      if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis = es[0].isIntersecting; }).observe(box);
-      var phase = false;
-      setTimeout(function loop(){
-        if (touched) return;
-        if (vis && !document.hidden){ phase = !phase; wave(phase); }
-        setTimeout(loop, phase ? 4200 : 2600);
-      }, 1800);
+    // role switch: sliding pill, tiles fade out, re-label, fade back in with the same hours still handed off
+    var seg = box.querySelector('.wk-seg');
+    function placePill(){ if (!seg) return; var b = seg.querySelector('button.on'), pill = seg.querySelector('.pill'); pill.style.left = b.offsetLeft + 'px'; pill.style.width = b.offsetWidth + 'px'; }
+    if (seg) seg.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if (!b || b.classList.contains('on')) return;
+      if (e.isTrusted) touch();
+      Array.prototype.forEach.call(seg.querySelectorAll('button'), function(x){ x.classList.toggle('on', x === b); }); placePill();
+      var keep = tiles.map(on);
+      Array.prototype.forEach.call(grid.querySelectorAll('.wk-t'), function(t, i){ setTimeout(function(){ t.classList.add('swap'); }, i * 6); });
+      who.style.opacity = '0';
+      setTimeout(function(){
+        setKey = b.getAttribute('data-set'); build();
+        tiles.forEach(function(t, i){ if (keep[i]){ t.style.setProperty('--dl', '0ms'); t.classList.add('on'); t.setAttribute('aria-pressed', 'true'); } });
+        Array.prototype.forEach.call(grid.querySelectorAll('.wk-t'), function(t, i){ t.classList.add('swap'); setTimeout(function(){ t.classList.remove('swap'); }, 30 + i * 8); });
+        who.style.opacity = '1'; update();
+      }, 300);
+    });
+
+    // 3D tilt + a light that follows the mouse (mouse only, never while dragging)
+    if (!calm && fine){
+      box.addEventListener('pointermove', function(e){
+        if (painting !== null) return;
+        var r = box.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        box.classList.add('tilting');
+        box.style.setProperty('--ry', (x - .5) * 7 + 'deg'); box.style.setProperty('--rx', (.5 - y) * 6 + 'deg');
+        box.style.setProperty('--mx', x * 100 + '%'); box.style.setProperty('--my', y * 100 + '%'); box.style.setProperty('--so', '1');
+      });
+      box.addEventListener('pointerleave', function(){ box.classList.remove('tilting'); box.style.setProperty('--rx', '0deg'); box.style.setProperty('--ry', '0deg'); box.style.setProperty('--so', '0'); });
     }
+
+    // a pointer demos the drag by itself until someone touches the week
+    var cx = 0, cy = 0;
+    function center(el){ var a = el.getBoundingClientRect(), w = box.getBoundingClientRect(); return [a.left - w.left + a.width / 2 - 4, a.top - w.top + a.height / 2 - 2]; }
+    function moveCur(p, ms){
+      var a = cur.animate([{transform:'translate(' + cx + 'px,' + cy + 'px)'}, {transform:'translate(' + p[0] + 'px,' + p[1] + 'px)'}], {duration:ms, easing:'cubic-bezier(.45,0,.25,1)', fill:'forwards'});
+      cx = p[0]; cy = p[1];
+      return new Promise(function(r){ a.onfinish = r; });
+    }
+    var visible = true;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }).observe(box);
+    async function demo(){
+      await sleep(1700);
+      var p0 = center(tiles[0]); cx = p0[0]; cy = p0[1] + 60;
+      while (!touched){
+        if (!visible || document.hidden){ await sleep(800); continue; }
+        cur.style.opacity = '1';
+        for (var k = 0, cols = [0, 2, 4]; k < cols.length; k++){
+          var col = tiles.filter(function(t){ return +t.getAttribute('data-c') === cols[k]; });
+          if (touched) return;
+          await moveCur(center(col[0]), 650); cur.classList.add('down');
+          for (var j = 0; j < col.length; j++){ if (touched) return; await moveCur(center(col[j]), 190); setTile(col[j], true); update(); }
+          cur.classList.remove('down'); await sleep(250);
+        }
+        if (touched) return;
+        await moveCur(center(allBtn), 700); cur.classList.add('down'); await sleep(140); cur.classList.remove('down');
+        allBtn.click(); await sleep(3600);
+        if (touched) return;
+        cur.style.opacity = '0'; wave(false); await sleep(2400);
+      }
+    }
+
+    build(); update(); requestAnimationFrame(placePill); window.addEventListener('resize', placePill);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(placePill);
+    if (!calm && cur.animate) demo().catch(function(){});
   });
+})();
+
+/* ── header: dark glass over the dark top of the page, light glass over the light middle */
+(function(){
+  var top = document.querySelector('.hero, .page-hero'), end = document.querySelector('.closing') || document.querySelector('footer');
+  function tone(){
+    var y = window.scrollY;
+    var heroEnd = top ? top.offsetTop + top.offsetHeight - 140 : 0;
+    var lightEnd = end ? end.getBoundingClientRect().top + y + (end.classList.contains('closing') ? 260 : 0) - 40 : Infinity;
+    var dark = false;
+    Array.prototype.forEach.call(document.querySelectorAll('.acq'), function(a){
+      var r = a.getBoundingClientRect(); if (r.top < 60 && r.bottom > 60 && r.top + r.height * .1 < 60 && r.bottom - r.height * .1 > 60) dark = true;
+    });
+    document.body.classList.toggle('gw-light', y > heroEnd && y < lightEnd && !dark);
+  }
+  window.addEventListener('scroll', tone, {passive:true}); window.addEventListener('resize', tone); tone();
 })();
 
 /* "Who it's for" dropdown: opens on hover (CSS) and on click or tap; closes on a click outside or Escape. */
