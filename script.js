@@ -922,14 +922,16 @@
   });
   form.addEventListener('submit', function(e){
     e.preventDefault();
-    var name = form.elements.name.value.trim(), email = form.elements.email.value.trim();
+    var name = form.elements.name.value.trim(), email = form.elements.email.value.trim(), desk = form.elements.desk.value.trim();
     var okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     form.elements.name.setAttribute('aria-invalid', name ? 'false' : 'true');
     form.elements.email.setAttribute('aria-invalid', okEmail ? 'false' : 'true');
+    form.elements.desk.setAttribute('aria-invalid', desk.length >= 3 ? 'false' : 'true');
     if (!size) chips.classList.add('err');
-    if (!name || !okEmail || !size){ say('Please add your name, a valid work email and your firm size.', 'err'); (!name ? form.elements.name : !okEmail ? form.elements.email : chips.firstElementChild).focus(); return; }
+    var who = form.dataset.firm === 'consulting' ? 'who you sell to' : 'the roles you fill';
+    if (!name || !okEmail || !size || desk.length < 3){ say('Please add your name, a valid work email, your firm size and ' + who + '.', 'err'); (!name ? form.elements.name : !okEmail ? form.elements.email : !size ? chips.firstElementChild : form.elements.desk).focus(); return; }
     btn.disabled = true; say('Sending\u2026');
-    var data = {kind:'sample', name:name, email:email, size:size, desk:form.elements.desk.value.trim(), website:form.elements.website.value, page:location.pathname};
+    var data = {kind:'sample', name:name, email:email, size:size, desk:desk, website:form.elements.website.value, page:location.pathname};
     fetch(form.action, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)})
       .then(function(r){ return r.json().catch(function(){ return {ok:false}; }); })
       .then(function(res){
