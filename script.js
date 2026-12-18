@@ -899,3 +899,48 @@
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape') set(false); });
   });
 })();
+
+/* Free list offer on /recruiting/ (Azi 2026-12-18): name, work email and firm size are needed; "who do you place"
+   is optional. Posts to /api/enquiry with kind 'sample' (the gw-site Worker emails it to azi@). A sent request is a
+   Meta Lead (only firms reach the button: "This isn't for you yet" ends it for everyone else). */
+(function(){
+  var form = document.getElementById('sample-form');
+  if (!form) return;
+  var status = document.getElementById('sample-status');
+  var btn = form.querySelector('button[type="submit"]');
+  var chips = form.querySelector('.chips');
+  var size = '';
+  function say(text, cls){ status.textContent = text; status.className = 'fine' + (cls ? ' ' + cls : ''); }
+  chips.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    size = b.textContent.trim();
+    chips.classList.remove('err');
+    Array.prototype.forEach.call(chips.children, function(c){ c.setAttribute('aria-checked', c === b ? 'true' : 'false'); });
+  });
+  form.querySelector('[data-notfirm]').addEventListener('click', function(){
+    form.innerHTML = '<p class="q" style="font-size:1.15rem">Thanks for checking</p><p class="notfirm" style="margin:0;font-size:15px">This is built for recruiting firms, so it isn\u2019t a fit right now.</p>';
+  });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = form.elements.name.value.trim(), email = form.elements.email.value.trim();
+    var okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    form.elements.name.setAttribute('aria-invalid', name ? 'false' : 'true');
+    form.elements.email.setAttribute('aria-invalid', okEmail ? 'false' : 'true');
+    if (!size) chips.classList.add('err');
+    if (!name || !okEmail || !size){ say('Please add your name, a valid work email and your firm size.', 'err'); (!name ? form.elements.name : !okEmail ? form.elements.email : chips.firstElementChild).focus(); return; }
+    btn.disabled = true; say('Sending\u2026');
+    var data = {kind:'sample', name:name, email:email, size:size, desk:form.elements.desk.value.trim(), website:form.elements.website.value, page:location.pathname};
+    fetch(form.action, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)})
+      .then(function(r){ return r.json().catch(function(){ return {ok:false}; }); })
+      .then(function(res){
+        if (res.ok){
+          if (window.fbq) fbq('track', 'Lead', {content_name:'Free list (20 people)', content_category:location.pathname, team_size:size});
+          form.reset(); size = '';
+          Array.prototype.forEach.call(chips.children, function(c){ c.setAttribute('aria-checked', 'false'); });
+          say('Got it. Your list is on its way within one business day.', 'ok');
+        } else say(res.error || 'That didn\u2019t send. Please email azi@trygroundworksolutions.com.', 'err');
+      })
+      .catch(function(){ say('That didn\u2019t send. Please email azi@trygroundworksolutions.com.', 'err'); })
+      .then(function(){ btn.disabled = false; });
+  });
+})();

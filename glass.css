@@ -171,3 +171,34 @@ footer{background:var(--ink)}
   .wk-all{grid-column:1 / -1}
 }
 @media (prefers-reduced-motion:reduce){.wk,.wk-t .f,.wk-t .b,.wk-log div{transition:none}}
+
+/* Azi 2026-12-18: free list offer on /recruiting/ ("See who we'd reach for your firm") + the button under the week demo. */
+.after-wk{margin-top:14px;border-radius:18px;background:#fff;color:var(--ink);padding:16px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.after-wk p{margin:0;flex:1;min-width:220px;font-size:15px;line-height:1.45;color:var(--ink-soft)}
+.after-wk p b{display:block;font-size:16.5px;color:var(--ink)}
+.after-wk .btn{white-space:nowrap}
+.offer{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.offer .eyebrow{color:#1b44e0}
+.offer-lead{margin:14px 0 0;text-align:left}
+.offer-list{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.offer-list li{display:flex;gap:10px;align-items:flex-start;color:var(--ink-soft)}
+.offer-list li svg{width:20px;height:20px;color:#1b44e0;flex:none;margin-top:2px}
+.sform{background:#fff;border:1px solid var(--hair);border-radius:20px;padding:clamp(18px,3vw,26px);display:grid;gap:14px;position:relative}
+.sform label{display:grid;gap:6px;font-weight:600;font-size:14px;color:var(--ink)}
+.sform label small{font-weight:500;color:var(--ink-faint)}
+.sform input{font:inherit;font-weight:400;font-size:16px;padding:12px 14px;border:1px solid #c9cbd3;border-radius:12px;background:#fff;color:var(--ink)}
+.sform input:focus{outline:none;border-color:#1b44e0}
+.sform input[aria-invalid="true"]{border-color:#c8402f}
+.sform .q{font-weight:600;font-size:14px;margin:0}
+.sform .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.chips button{font:inherit;font-size:14.5px;padding:11px 6px;border-radius:12px;border:1px solid #c9cbd3;background:#fff;color:var(--ink);cursor:pointer}
+.chips button[aria-checked="true"]{border-color:#1b44e0;background:#eef2ff;color:#1b44e0;font-weight:700}
+.chips.err button{border-color:#c8402f}
+.notfirm{font-size:13px;color:var(--ink-muted);margin:-6px 0 0}
+.linkish{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.sform .btn{justify-content:center;width:100%}
+.sform .fine{margin:0;font-size:12.5px;color:var(--ink-muted);text-align:center}
+.sform .fine.ok{color:var(--positive,#15803d);font-weight:600;font-size:14px}
+.sform .fine.err{color:#c8402f;font-weight:600}
+@media (max-width:860px){.offer{grid-template-columns:1fr}.chips{grid-template-columns:repeat(2,1fr)}}

@@ -6,7 +6,36 @@
     <p class="lead">We build your firm a custom CRM and the workflows around it, connected to your ATS, inbox, calendar and job boards. Then we run it for you, 24/7.</p>
     <div class="hero-btns"><a class="btn btn-ink btn-lg" href="/contact/">Tell us what to build<svg><use href="#i-arrow"/></svg></a><a class="btn btn-line btn-lg" href="/pricing/">See pricing</a></div>
     </div>
-    <div class="wk-wrap"><div class="wk" data-set="recruiting"></div></div>
+    <div class="wk-wrap"><div class="wk" data-set="recruiting"></div>
+      <div class="after-wk"><p><b>Want these hours back for your team?</b>We'll show you what we'd take off first, with real names we'd reach for you.</p><a class="btn btn-ink" href="#sample">Get my free breakdown<svg><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- Azi 2026-12-18: the free list offer. Sends to /api/enquiry (kind: sample), which emails azi@ (gw-site Worker). -->
+<section class="s" id="sample">
+  <div class="wrap offer">
+    <div>
+      <span class="eyebrow">Free · no call needed</span>
+      <h2 class="h2">See who we'd reach <span class="accent">for your firm.</span></h2>
+      <p class="lead offer-lead">Tell us who you place. Within one business day you get a short list of real people we'd contact for you, and the first message we'd send each one, written the way you write.</p>
+      <ul class="offer-list">
+        <li><svg><use href="#i-check"/></svg>20 real people that fit your desk, with why each one fits</li>
+        <li><svg><use href="#i-check"/></svg>The opener we'd send each of them, in your voice</li>
+        <li><svg><use href="#i-check"/></svg>The hours your team would get back each month</li>
+      </ul>
+    </div>
+    <form class="sform" id="sample-form" action="/api/enquiry" method="post" novalidate>
+      <label>Name<input name="name" autocomplete="name" required maxlength="120" placeholder="Jane Smith"></label>
+      <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="200" placeholder="jane@yourfirm.com"></label>
+      <p class="q" id="sample-size-q">How big is your recruiting firm?</p>
+      <div class="chips" role="radiogroup" aria-labelledby="sample-size-q"><button type="button" role="radio" aria-checked="false">Just me</button><button type="button" role="radio" aria-checked="false">2 to 5</button><button type="button" role="radio" aria-checked="false">6 to 20</button><button type="button" role="radio" aria-checked="false">21 or more</button></div>
+      <p class="notfirm">Not at a recruiting firm? <button type="button" class="linkish" data-notfirm>This isn't for you yet.</button></p>
+      <label><span>Who do you place? <small>optional</small></span><input name="desk" maxlength="300" placeholder="e.g. software engineers in Austin"></label>
+      <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="btn btn-ink btn-lg" type="submit">Send me my 20<svg><use href="#i-arrow"/></svg></button>
+      <p class="fine" id="sample-status" role="status" aria-live="polite">No call, no card. We reply within one business day.</p>
+    </form>
   </div>
 </section>
 
