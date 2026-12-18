@@ -918,7 +918,7 @@
     Array.prototype.forEach.call(chips.children, function(c){ c.setAttribute('aria-checked', c === b ? 'true' : 'false'); });
   });
   form.querySelector('[data-notfirm]').addEventListener('click', function(){
-    form.innerHTML = '<p class="q" style="font-size:1.15rem">Thanks for checking</p><p class="notfirm" style="margin:0;font-size:15px">This is built for recruiting firms, so it isn\u2019t a fit right now.</p>';
+    form.innerHTML = '<p class="q" style="font-size:1.15rem">Thanks for checking</p><p class="notfirm" style="margin:0;font-size:15px">This is built for ' + (form.dataset.firm || 'recruiting') + ' firms, so it isn\u2019t a fit right now.</p>';
   });
   form.addEventListener('submit', function(e){
     e.preventDefault();

@@ -74,7 +74,34 @@
     <p class="lead">We build your firm a custom CRM for clients and engagements, and the workflows around it: proposals, research, meeting notes, timesheets and billing. Then we run it for you, 24/7.</p>
     <div class="hero-btns"><a class="btn btn-ink btn-lg" href="/contact/">Tell us what to build<svg><use href="#i-arrow"/></svg></a><a class="btn btn-line btn-lg" href="/pricing/">See pricing</a></div>
     </div>
-    <div class="wk-wrap"><div class="wk" data-set="consulting"></div></div>
+    <div class="wk-wrap"><div class="wk" data-set="consulting"></div>
+      <div class="after-wk"><p><b>Want to see who you could be talking to?</b>We'll send you 20 real people we could reach for your firm. Free.</p><a class="btn btn-ink" href="#sample">See who we'd reach<svg><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- Azi 2026-12-18 "do the same for the consulting page": the free list offer. Sends to /api/enquiry (kind: sample), which emails azi@ (gw-site Worker). -->
+<section class="s" id="sample">
+  <div class="wrap offer">
+    <div>
+      <span class="eyebrow">Free · no call needed</span>
+      <h2 class="h2">See who we'd reach <span class="accent">for your firm.</span></h2>
+      <p class="lead offer-lead">Tell us who you sell to. Within one business day you get a list of 20 real people we could reach for you.</p>
+      <ul class="offer-list">
+        <li><svg><use href="#i-check"/></svg>20 real people that fit your work, with why each one fits</li>
+      </ul>
+    </div>
+    <form class="sform" id="sample-form" action="/api/enquiry" method="post" novalidate data-firm="consulting">
+      <label>Name<input name="name" autocomplete="name" required maxlength="120" placeholder="Jane Smith"></label>
+      <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="200" placeholder="jane@yourfirm.com"></label>
+      <p class="q" id="sample-size-q">How big is your consulting firm?</p>
+      <div class="chips" role="radiogroup" aria-labelledby="sample-size-q"><button type="button" role="radio" aria-checked="false">Just me</button><button type="button" role="radio" aria-checked="false">2 to 5</button><button type="button" role="radio" aria-checked="false">6 to 20</button><button type="button" role="radio" aria-checked="false">21 or more</button></div>
+      <p class="notfirm">Not at a consulting firm? <button type="button" class="linkish" data-notfirm>This isn't for you yet.</button></p>
+      <label><span>Who do you sell to? <small>optional</small></span><input name="desk" maxlength="300" placeholder="e.g. CFOs at mid-size manufacturers"></label>
+      <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="btn btn-ink btn-lg" type="submit">Send me my 20<svg><use href="#i-arrow"/></svg></button>
+      <p class="fine" id="sample-status" role="status" aria-live="polite">No call, no card. We reply within one business day.</p>
+    </form>
   </div>
 </section>
 
