@@ -42,6 +42,56 @@
       "source": "/filter",
       "destination": "/filter/",
       "permanent": false
+    },
+    {
+      "source": "/pricing",
+      "destination": "/#pricing",
+      "permanent": false
+    },
+    {
+      "source": "/pricing/",
+      "destination": "/#pricing",
+      "permanent": false
+    },
+    {
+      "source": "/about",
+      "destination": "/#about",
+      "permanent": false
+    },
+    {
+      "source": "/about/",
+      "destination": "/#about",
+      "permanent": false
+    },
+    {
+      "source": "/contact",
+      "destination": "/#ask",
+      "permanent": false
+    },
+    {
+      "source": "/contact/",
+      "destination": "/#ask",
+      "permanent": false
+    },
+    {
+      "source": "/custom-crm",
+      "destination": "/#solutions",
+      "permanent": false
+    },
+    {
+      "source": "/custom-crm/",
+      "destination": "/#solutions",
+      "permanent": false
+    },
+    {
+      "source": "/custom-build",
+      "destination": "/#projects",
+      "permanent": false
+    },
+    {
+      "source": "/custom-build/",
+      "destination": "/#projects",
+      "permanent": false
     }
   ],
   "rewrites": [

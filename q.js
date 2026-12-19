@@ -12,8 +12,8 @@
 
   const css = `
 .gwq{position:fixed;inset:0;z-index:9999;background:rgba(15,16,18,.55);display:flex;align-items:center;justify-content:center;padding:16px}
-.gwq-card{background:#fff;color:#0f1012;border-radius:18px;max-width:420px;width:100%;padding:24px;font-family:"Hanken Grotesk",system-ui,sans-serif;position:relative}
-.gwq-card h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.35rem;line-height:1.25;margin:0 28px 6px 0}
+.gwq-card{background:#fff;color:#0f1012;border-radius:18px;max-width:420px;width:100%;padding:24px;font-family:DM,"Hanken Grotesk",system-ui,sans-serif;position:relative}
+.gwq-card h2{font-family:DM,"Bricolage Grotesque",system-ui,sans-serif;font-weight:650;letter-spacing:-.04em;font-size:1.35rem;line-height:1.25;margin:0 28px 6px 0}
 .gwq-card p{color:#3d3d40;margin:0 0 16px;line-height:1.5}
 .gwq-opt{display:block;width:100%;text-align:left;font:inherit;font-size:1rem;color:#0f1012;background:#fff;border:1px solid #c9cbd3;border-radius:12px;padding:12px 14px;margin:0 0 8px;cursor:pointer}
 .gwq-opt:hover,.gwq-opt:focus-visible{border-color:#1b44e0;outline:none;background:#f4f5f8}
@@ -65,7 +65,7 @@ ${FIT.map((t) => `<button class="gwq-opt" data-fit="${t}">${t}</button>`).join('
   addEventListener('click', (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = e.target.closest && e.target.closest('a[href*="calendar.app.google"]');
-    if (!a) return;
+    if (!a || window.gwSize) return; // gwSize: they gave their firm size in the free list form (app.js), already a Lead
     e.preventDefault();
     open(a.href, a.target === '_blank');
   });

@@ -2,256 +2,181 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Groundwork Solutions — The AI engineering team for consulting and recruiting firms</title>
-<meta name="description" content="Groundwork is the outsourced AI engineering team for consulting and recruiting firms. Custom CRMs that connect to every tool you use, plus the workflows around them: client and lead acquisition, sourcing, screening, scheduling, notes, timesheets and billing. We build it, run it and keep it working.">
-<meta name="theme-color" content="#1b44e0">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Groundwork Solutions · Your custom CRM, built and run for you</title>
+<meta name="description" content="The AI engineering team for recruiting, consulting and sales firms. A custom CRM and the workflows around it, built, connected and run for you.">
 <meta name="color-scheme" content="light">
-<meta property="og:title" content="Groundwork Solutions — The AI engineering team for consulting and recruiting firms">
-<meta property="og:description" content="Custom CRMs and AI workflows for consulting and recruiting firms, connected to the tools you already use. We build it, run it and keep it working. You run the firm.">
+<meta property="og:title" content="Groundwork Solutions · Your custom CRM, built and run for you">
+<meta property="og:description" content="The AI engineering team for recruiting, consulting and sales firms. A custom CRM and the workflows around it, built, connected and run for you.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.trygroundworksolutions.com/">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="mask-icon" href="favicon.svg" color="#1b44e0">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Instrument+Serif:ital@1&display=swap">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="/glass.css">
+<meta property="og:image" content="https://www.trygroundworksolutions.com/assets/share.jpg">
+<link rel="canonical" href="https://www.trygroundworksolutions.com/">
+<meta name="theme-color" content="#c4e8ff">
+<link rel="icon" href="/assets/groundwork.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/dm.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
 <script src="/v.js" defer></script>
 <script src="/mp.js" defer></script>
 <script src="/q.js" defer></script>
+<script src="/app.js" defer></script>
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
-  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
-  <symbol id="i-inbox" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5.5 5h13L21 13v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z"/></g></symbol>
-  <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></g></symbol>
-  <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></g></symbol>
-  <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6"/></g></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></g></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/></g></symbol>
-  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/></symbol>
-  <symbol id="i-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></g></symbol>
-  <symbol id="i-plug" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></g></symbol>
-  <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></g></symbol>
-  <symbol id="i-loop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></g></symbol>
-  <symbol id="i-chart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
-  <symbol id="i-root" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="M17.6 6.9A7.5 7.5 0 1 0 19.5 12H13.4"/><circle cx="12.3" cy="12" r="2.1" fill="currentColor"/></symbol>
+<body data-page="home" data-team="0">
+<!-- generated by site.js from site/template.html. Edit that, then run: node site.js -->
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+ <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M8 14h1m3 0h1m3 0h.5M8 17h1m3 0h1"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.85a1.8 1.8 0 0 1 2.71-1.56l12.04 7.14a1.83 1.83 0 0 1 0 3.14L8.71 20.7A1.8 1.8 0 0 1 6 19.15z"/></symbol>
+ <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.6 4.6L19 7"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+ <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+ <symbol id="restart" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8m-2-8h6m-6 0V4"/></symbol>
+ <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6.8 6.8 0 0 1 13.6 0v1m1-15a3.5 3.5 0 0 1 0 6.5m2 2a6 6 0 0 1 3.4 6"/></symbol>
+ <symbol id="case" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2M2 12q10 4 20 0m-10 1v3"/></symbol>
+ <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r=".8"/></symbol>
+ <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 7 9-7"/></symbol>
 </svg>
-
-<header id="top">
-  <div class="wrap nav">
-    <a class="logo" href="/"><span class="logo-mark"><svg><use href="#i-root"/></svg></span>groundwork</a>
-    <nav class="navlinks" aria-label="Main">
-      <div class="navdrop">
-        <button type="button" class="navdrop-btn" aria-haspopup="true" aria-expanded="false">Who it's for<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="navdrop-menu"><a href="/recruiting/"><b>Recruiting &amp; search</b><span>Sourcing, screening, scheduling, billing</span></a><a href="/consulting/"><b>Consulting &amp; advisory</b><span>Proposals, notes, timesheets, research</span></a><a href="/sales/"><b>Sales outreach</b><span>Lead lists, LinkedIn and email, booked calls</span></a></div>
-      </div>
-      <a href="/custom-crm/">Custom CRM</a>
-      <a href="/custom-build/">Custom build</a>
-      <a href="/pricing/">Pricing</a>
-      <a href="/about/">About</a>
-    </nav>
-    <div class="navcta">
-      <a class="btn btn-ink" href="https://calendar.app.google/Ekydx6XUnrUcvtT69">Book a call<svg><use href="#i-arrow"/></svg></a>
-      <details class="menu"><summary aria-label="Menu"><span></span><span></span></summary><nav aria-label="Menu"><a href="/recruiting/">Recruiting &amp; search</a><a href="/consulting/">Consulting &amp; advisory</a><a href="/sales/">Sales outreach</a><a href="/custom-crm/">Custom CRM</a><a href="/custom-build/">Custom build</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></details>
+<a class="skip" href="#solutions">Skip to solutions</a>
+<header id="topbar">
+ <div class="bar">
+  <a class="brand" href="/" aria-label="Groundwork home"><img src="/assets/groundwork.svg" alt="">groundwork</a>
+  <nav id="nav" aria-label="Main">
+   <div class="drop">
+    <button id="solutionsButton" aria-expanded="false" aria-controls="choices">Solutions <svg><use href="#chevron"/></svg></button>
+    <div id="choices" hidden>
+     <a href="/recruiting/"><svg><use href="#people"/></svg>Recruiting &amp; search</a>
+     <a href="/consulting/"><svg><use href="#case"/></svg>Consulting &amp; advisory</a>
+     <a href="/sales/"><svg><use href="#target"/></svg>Sales outreach</a>
+     <a href="#projects"><svg><use href="#mail"/></svg>Custom projects</a>
     </div>
-  </div>
+   </div>
+   <a href="#process">How it works</a><a href="#pricing">Pricing</a><a href="#about">About</a>
+  </nav>
+  <div class="nav-act"><a class="btn dark" href="https://calendar.app.google/Ekydx6XUnrUcvtT69" target="_blank" rel="noopener"><svg><use href="#cal"/></svg>Book a call</a>
+  <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><svg><use href="#menu"/></svg></button></div>
+ </div>
 </header>
-
-<main id="main">
-<section class="hero">
-  <div class="wrap hero-split">
-    <div class="hero-copy">
-      <h1 class="display rot-h" aria-label="Your custom CRM, sourcing, scheduling and client acquisition, built and run for you."><span aria-hidden="true"><span class="w" style="--i:0">Your</span><span class="rot" id="rot"><span class="rot-w">custom CRM,</span></span><span class="w" style="--i:2">built and run</span> <span class="w" style="--i:3">for you.</span></span></h1>
-      <p class="lead fade" style="--d:380ms">One engineering team for your whole firm: a CRM connected to every tool you use, and every workflow around it, from finding clients to billing them. You run the firm.</p>
-      <form class="capture fade" id="capture" style="--d:480ms" action="#contact" novalidate>
-        <label class="sr" for="capture-email">Work email</label>
-        <input id="capture-email" type="email" autocomplete="email" placeholder="you@yourfirm.com">
-        <button type="submit" class="btn btn-ink">Tell us what to build</button>
-      </form>
-      <p class="hero-links fade" style="--d:520ms"><a href="https://calendar.app.google/Ekydx6XUnrUcvtT69">Book a call</a><span>·</span><a href="/recruiting/">For recruiters</a><span>·</span><a href="/consulting/">For consultants</a><span>·</span><a href="/sales/">For sales teams</a></p>
-      <p class="caption fade" style="--d:560ms">No build fee · from $350 a seat a month · <a href="/pricing/">See pricing</a></p>
-    </div>
-
-    <div class="wk-wrap fade" style="--d:300ms"><div class="wk" data-set="home"></div></div>
+<main>
+ <section id="home" class="hero">
+  <img class="scene" src="/assets/valley.webp" srcset="/assets/valley-sm.webp 980w, /assets/valley.webp 1672w" sizes="100vw" alt="" fetchpriority="high">
+  <div class="sky"></div>
+  <div class="intro">
+   <h1>Your custom CRM,<br><em>built and run for you.</em></h1>
+   <p>Our AI engineers connect your tools and automate the busywork for recruiting, consulting, and sales teams.</p>
+   <div class="actions"><button class="btn blue" data-request="hero">Tell us what to build</button><button class="btn glass" data-demo="0"><svg><use href="#play"/></svg>Try a workflow</button></div>
+   <a href="#pricing" class="hero-price">No build fee · From $350 per seat / month</a>
   </div>
-</section>
-<div class="ticker" aria-label="Some of what we build"><div class="ticker-track"><div class="ticker-row"><span>Custom CRMs</span><span>Candidate sourcing</span><span>CV screening</span><span>Interview scheduling</span><span>ATS sync</span><span>Job board posting</span><span>Client shortlists</span><span>Reference checks</span><span>Offer letters &amp; e-sign</span><span>Placement invoicing</span><span>Lead prospecting</span><span>Client acquisition</span><span>Call notes</span><span>Meeting follow-ups</span><span>Proposal drafts</span><span>Research briefs</span><span>Timesheets vs SOW</span><span>Utilisation reports</span><span>Knowledge search</span><span>Onboarding</span><span>Weekly pipeline emails</span><span>Data migration</span><span>Dashboards</span></div><div class="ticker-row" aria-hidden="true"><span>Custom CRMs</span><span>Candidate sourcing</span><span>CV screening</span><span>Interview scheduling</span><span>ATS sync</span><span>Job board posting</span><span>Client shortlists</span><span>Reference checks</span><span>Offer letters &amp; e-sign</span><span>Placement invoicing</span><span>Lead prospecting</span><span>Client acquisition</span><span>Call notes</span><span>Meeting follow-ups</span><span>Proposal drafts</span><span>Research briefs</span><span>Timesheets vs SOW</span><span>Utilisation reports</span><span>Knowledge search</span><span>Onboarding</span><span>Weekly pipeline emails</span><span>Data migration</span><span>Dashboards</span></div></div></div>
-
-<section class="s" id="firms">
-  <div class="wrap">
-    <div class="s-head">
-      <span class="eyebrow">Who it's for</span>
-      <h2 class="h2">Three kinds of teams. <span class="accent">Built around how each one works.</span></h2>
-    </div>
-    <div class="firms">
-      <a class="firm" href="/recruiting/">
-        <span class="ic"><svg><use href="#i-target"/></svg></span>
-        <h3 class="h3">Recruiting &amp; executive search</h3>
-        <p class="body">Less time in the ATS, more time with candidates and clients.</p>
-        <ul class="checks"><li><svg><use href="#i-check"/></svg>Sourcing and screening</li><li><svg><use href="#i-check"/></svg>Interview scheduling</li><li><svg><use href="#i-check"/></svg>Client updates and shortlists</li><li><svg><use href="#i-check"/></svg>Placements and invoicing</li><li><svg><use href="#i-check"/></svg>Finding new clients</li></ul>
-        <span class="go">See recruiting <svg><use href="#i-arrow"/></svg></span>
-      </a>
-      <a class="firm" href="/consulting/">
-        <span class="ic"><svg><use href="#i-chart"/></svg></span>
-        <h3 class="h3">Consulting &amp; advisory</h3>
-        <p class="body">Less admin around the work, more hours billed on it.</p>
-        <ul class="checks"><li><svg><use href="#i-check"/></svg>Proposals and research briefs</li><li><svg><use href="#i-check"/></svg>Meeting notes and follow-ups</li><li><svg><use href="#i-check"/></svg>Timesheets checked against the SOW</li><li><svg><use href="#i-check"/></svg>Answers from your past work</li><li><svg><use href="#i-check"/></svg>Finding new clients</li></ul>
-        <span class="go">See consulting <svg><use href="#i-arrow"/></svg></span>
-      </a>
-      <a class="firm" href="/sales/">
-        <span class="ic"><svg><use href="#i-loop"/></svg></span>
-        <h3 class="h3">Sales outreach</h3>
-        <p class="body">Fewer hours building lists, more of them on calls.</p>
-        <ul class="checks"><li><svg><use href="#i-check"/></svg>Lead lists that fit your best customers</li><li><svg><use href="#i-check"/></svg>LinkedIn and email in your own voice</li><li><svg><use href="#i-check"/></svg>Replies answered the same hour</li><li><svg><use href="#i-check"/></svg>Meetings booked on your calendar</li><li><svg><use href="#i-check"/></svg>Pipeline reports every Monday</li></ul>
-        <span class="go">See sales <svg><use href="#i-arrow"/></svg></span>
-      </a>
-    </div>
-    <div class="per-job rv">
-      <div><span class="eyebrow">Something else?</span><h3 class="h3">Looking for something else, or more specific?</h3><p class="body">We also consult and take on one-off projects, quoted per job. Tell us what you need and we'll quote it before any work starts.</p></div>
-      <a class="btn btn-lg" href="/contact/">Get a quote<svg><use href="#i-arrow"/></svg></a>
-    </div>
+  <div class="route" role="group" aria-label="Explore a sample workflow by app">
+   <svg class="trail" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1440 240">
+    <path id="routeLine" d="M-60 160 Q38 40 141 66 C232 89 240 159 343 152 S469 72 518 88 C608 110 642 172 720 172 S832 104 922 88 S994 148 1097 152 S1210 95 1299 66 Q1403 25 1500 155"/>
+    <use href="#routeLine" class="dash"/>
+   </svg>
+   <div id="apps"></div>
   </div>
-</section>
-
-<section class="acq" id="acquire">
-  <div class="wrap">
-    <div class="s-head">
-      <span class="eyebrow">Client &amp; lead acquisition</span>
-      <h2 class="h2">We find your next clients, too. <span class="accent">The whole workflow, end to end.</span></h2>
-      <p class="lead">From the first list of firms that look like your best clients, to a meeting in your calendar. Every message goes out in your own voice, and every step runs on your CRM, so nothing falls through.</p>
-    </div>
-    <ol class="pipe">
-      <li><span class="ic"><svg><use href="#i-target"/></svg></span><b>Find</b><p>Firms that match your best clients, and the moments they need you: hiring, growing, changing.</p></li>
-      <li><span class="ic"><svg><use href="#i-check"/></svg></span><b>Qualify</b><p>The right person at each one, a verified contact, and why now.</p></li>
-      <li><span class="ic"><svg><use href="#i-inbox"/></svg></span><b>Reach out</b><p>Openers in your own voice, about their situation, on LinkedIn and email. WhatsApp too, as an add-on. You approve what goes out.</p></li>
-      <li><span class="ic"><svg><use href="#i-loop"/></svg></span><b>Follow up</b><p>Every thread followed up on time, still in your own voice, until they answer, yes or no.</p></li>
-      <li><span class="ic"><svg><use href="#i-cal"/></svg></span><b>Book</b><p>The meeting lands in your calendar, with the research on the record.</p></li>
-    </ol>
-    <div class="pipe-foot"><a class="btn btn-ink btn-lg" href="/contact/">Fill your pipeline<svg><use href="#i-arrow"/></svg></a></div>
+ </section>
+ <section class="wrap solutions" id="solutions">
+  <div class="solution-copy">
+   <p class="eyebrow">Solutions</p>
+   <h2>One CRM.<br><em>Your way of working.</em></h2>
+   <div class="teams" id="teams"></div>
   </div>
-</section>
-
-<section class="s canvas connects" id="connects">
-  <div class="wrap">
-    <div class="s-head">
-      <span class="eyebrow">Connects to everything</span>
-      <h2 class="h2">Your CRM, your ATS, your inbox. <span class="accent">We connect it all and run it for you.</span></h2>
-      <p class="lead">Keep the tools your team likes. We plug them into one system, keep every connection working, and fix it when something changes.</p>
-    </div>
+  <div class="preview" id="preview"></div>
+ </section>
+ <section class="integrations wrap" aria-labelledby="compatible">
+  <h3 id="compatible">Works with the tools you already use</h3>
+  <div class="tool-list" id="toolList"></div>
+  <button class="text-btn" id="moreTools" aria-expanded="false" aria-controls="directory">Explore integrations <svg><use href="#chevron"/></svg></button>
+  <div id="directory" hidden>
+   <div><b>CRM &amp; data</b><p>Salesforce, HubSpot, Pipedrive, Zoho CRM, Microsoft Dynamics, Attio, Affinity, Airtable, Notion</p></div>
+   <div><b>Hiring &amp; prospecting</b><p>LinkedIn, Apollo, ZoomInfo, Clay, Bullhorn, Vincere, Loxo, JobAdder, Greenhouse, Lever, Workable</p></div>
+   <div><b>Communication</b><p>Gmail, Outlook, Google Calendar, Zoom, Microsoft Teams, Slack, Calendly</p></div>
+   <div><b>Documents &amp; billing</b><p>DocuSign, PandaDoc, QuickBooks, Xero, Stripe, Harvest, Google Drive, SharePoint, Dropbox</p></div>
   </div>
-  <div class="logo-wall" aria-label="Some of the tools we connect to and run">
-    <div class="logo-row"><div class="logo-track"><div class="logo-set"><span><i style="background:#00a1e0">S</i>Salesforce</span><span><i style="background:#ff7a59">H</i>HubSpot</span><span><i style="background:#1a1a1a">P</i>Pipedrive</span><span><i style="background:#e42527">Z</i>Zoho CRM</span><span><i style="background:#002050">M</i>Microsoft Dynamics</span><span><i style="background:#111827">A</i>Attio</span><span><i style="background:#4a6cf7">A</i>Affinity</span><span><i style="background:#ff3d57">M</i>Monday.com</span><span><i style="background:#18bfff">A</i>Airtable</span><span><i style="background:#191919">N</i>Notion</span><span><i style="background:#2a64f6">C</i>Close</span><span><i style="background:#f45d48">C</i>Copper</span><span><i style="background:#c8102e">R</i>Redtail</span><span><i style="background:#2e7d6b">W</i>Wealthbox</span></div><div class="logo-set" aria-hidden="true"><span><i style="background:#00a1e0">S</i>Salesforce</span><span><i style="background:#ff7a59">H</i>HubSpot</span><span><i style="background:#1a1a1a">P</i>Pipedrive</span><span><i style="background:#e42527">Z</i>Zoho CRM</span><span><i style="background:#002050">M</i>Microsoft Dynamics</span><span><i style="background:#111827">A</i>Attio</span><span><i style="background:#4a6cf7">A</i>Affinity</span><span><i style="background:#ff3d57">M</i>Monday.com</span><span><i style="background:#18bfff">A</i>Airtable</span><span><i style="background:#191919">N</i>Notion</span><span><i style="background:#2a64f6">C</i>Close</span><span><i style="background:#f45d48">C</i>Copper</span><span><i style="background:#c8102e">R</i>Redtail</span><span><i style="background:#2e7d6b">W</i>Wealthbox</span></div></div></div>
-    <div class="logo-row rev"><div class="logo-track"><div class="logo-set"><span><i style="background:#0a66c2">L</i>LinkedIn</span><span><i style="background:#1f2937">A</i>Apollo</span><span><i style="background:#d71920">Z</i>ZoomInfo</span><span><i style="background:#111111">C</i>Clay</span><span><i style="background:#ff6b00">B</i>Bullhorn</span><span><i style="background:#2e3b8f">V</i>Vincere</span><span><i style="background:#5b3cc4">L</i>Loxo</span><span><i style="background:#00a3e0">J</i>JobAdder</span><span><i style="background:#24a47f">G</i>Greenhouse</span><span><i style="background:#2d2d2d">L</i>Lever</span><span><i style="background:#1fa58a">W</i>Workable</span><span><i style="background:#5c6bc0">R</i>Recruit CRM</span><span><i style="background:#0b7bc1">C</i>Crelate</span><span><i style="background:#2164f3">I</i>Indeed</span><span><i style="background:#14a43a">Z</i>ZipRecruiter</span><span><i style="background:#006bff">C</i>Calendly</span></div><div class="logo-set" aria-hidden="true"><span><i style="background:#0a66c2">L</i>LinkedIn</span><span><i style="background:#1f2937">A</i>Apollo</span><span><i style="background:#d71920">Z</i>ZoomInfo</span><span><i style="background:#111111">C</i>Clay</span><span><i style="background:#ff6b00">B</i>Bullhorn</span><span><i style="background:#2e3b8f">V</i>Vincere</span><span><i style="background:#5b3cc4">L</i>Loxo</span><span><i style="background:#00a3e0">J</i>JobAdder</span><span><i style="background:#24a47f">G</i>Greenhouse</span><span><i style="background:#2d2d2d">L</i>Lever</span><span><i style="background:#1fa58a">W</i>Workable</span><span><i style="background:#5c6bc0">R</i>Recruit CRM</span><span><i style="background:#0b7bc1">C</i>Crelate</span><span><i style="background:#2164f3">I</i>Indeed</span><span><i style="background:#14a43a">Z</i>ZipRecruiter</span><span><i style="background:#006bff">C</i>Calendly</span></div></div></div>
-    <div class="logo-row"><div class="logo-track"><div class="logo-set"><span><i style="background:#ea4335">G</i>Gmail</span><span><i style="background:#0a64d6">O</i>Outlook</span><span><i style="background:#1a73e8">G</i>Google Calendar</span><span><i style="background:#2d8cff">Z</i>Zoom</span><span><i style="background:#5059c9">M</i>Microsoft Teams</span><span><i style="background:#7a3e8f">S</i>Slack</span><span><i style="background:#d4a017">D</i>DocuSign</span><span><i style="background:#26a65b">P</i>PandaDoc</span><span><i style="background:#2ca01c">Q</i>QuickBooks</span><span><i style="background:#13b5ea">X</i>Xero</span><span><i style="background:#635bff">S</i>Stripe</span><span><i style="background:#f36c00">H</i>Harvest</span><span><i style="background:#0f9d58">G</i>Google Drive</span><span><i style="background:#038387">S</i>SharePoint</span><span><i style="background:#0061ff">D</i>Dropbox</span><span><i style="background:#d83b01">M</i>Microsoft 365</span><span><i style="background:#4285f4">G</i>Google Workspace</span></div><div class="logo-set" aria-hidden="true"><span><i style="background:#ea4335">G</i>Gmail</span><span><i style="background:#0a64d6">O</i>Outlook</span><span><i style="background:#1a73e8">G</i>Google Calendar</span><span><i style="background:#2d8cff">Z</i>Zoom</span><span><i style="background:#5059c9">M</i>Microsoft Teams</span><span><i style="background:#7a3e8f">S</i>Slack</span><span><i style="background:#d4a017">D</i>DocuSign</span><span><i style="background:#26a65b">P</i>PandaDoc</span><span><i style="background:#2ca01c">Q</i>QuickBooks</span><span><i style="background:#13b5ea">X</i>Xero</span><span><i style="background:#635bff">S</i>Stripe</span><span><i style="background:#f36c00">H</i>Harvest</span><span><i style="background:#0f9d58">G</i>Google Drive</span><span><i style="background:#038387">S</i>SharePoint</span><span><i style="background:#0061ff">D</i>Dropbox</span><span><i style="background:#d83b01">M</i>Microsoft 365</span><span><i style="background:#4285f4">G</i>Google Workspace</span></div></div></div>
+ </section>
+ <section id="about" class="about">
+  <div class="wrap process">
+   <div class="studio"><img src="/assets/studio.webp" srcset="/assets/studio-sm.webp 980w, /assets/studio.webp 1254w" sizes="(max-width:850px) 95vw, 45vw" loading="lazy" alt="Illustration of a sunlit studio overlooking an alpine lake"></div>
+   <div class="process-copy"><p class="eyebrow">About Groundwork</p><h2>Your AI team,<br><em>from day one.</em></h2>
+    <p>We’re engineers who work alongside your firm. The same team that builds your CRM keeps it running and changes it as you grow.</p>
+    <div id="process" class="process-list">
+     <h3>How it works</h3>
+     <details open><summary>Map a real day at your firm</summary><p>Walk us through a search, a client engagement, or a sale. We’ll find the repetitive steps and estimate what each one costs in hours and dollars.</p></details>
+     <details><summary>Build around your tools</summary><p>We set up your stages, permissions, and reports, connect your existing software, and move your records. Your team tests the workflow with us before it goes live.</p></details>
+     <details><summary>Keep it running, day and night</summary><p>We monitor your workflows 24/7, fix broken connections, and make changes as you request them. Each month, you get a report on time and costs.</p></details>
+    </div>
+   </div>
   </div>
-  <p class="wall-note">Not listed? If your tool has a way in, we can connect it.</p>
-</section>
-
-<section class="s" id="crm">
-  <div class="wrap split">
-    <div class="split-copy">
-      <span class="eyebrow">Custom CRM</span>
-      <h2 class="h2">A CRM built around your firm, <span class="accent">connected to everything.</span></h2>
-      <p class="lead">Candidates, clients, roles and engagements in one place, shaped to how your team works, not the other way round. It talks to the tools you already use, so nobody copies anything twice.</p>
-      <ul class="checks">
-        <li><svg><use href="#i-check"/></svg>Your stages, your fields, your reports. Changed whenever you ask</li>
-        <li><svg><use href="#i-check"/></svg>Email, calendar, calls and notes logged on the right record by themselves</li>
-        <li><svg><use href="#i-check"/></svg>Syncs with your ATS, job boards, e-sign and accounting</li>
-        <li><svg><use href="#i-check"/></svg>Your data stays yours, and we move what you have today</li>
-      </ul>
-    </div>
-    <div class="card crm" role="img" aria-label="Example custom CRM record for a candidate, with the connected tools listed">
-      <div class="crm-top"><span class="logo-mark"><svg><use href="#i-grid"/></svg></span><div><b>Your firm's CRM</b><small>Example record</small></div><span class="pill p-done">Synced</span></div>
-      <div class="crm-rec">
-        <div class="crm-who"><span class="crm-av">JR</span><div><b>Jordan Reyes</b><small>VP Finance search · Second interview</small></div></div>
-        <div class="crm-stages"><span class="on">Sourced</span><span class="on">Screened</span><span class="on">Client interview</span><span class="now">Second interview</span><span>Offer</span></div>
-        <div class="crm-log">
-          <div><time>Today</time><span>Interview confirmed for Thu 2pm, invite sent to both sides</span></div>
-          <div><time>Mon</time><span>Call notes saved, salary expectations updated</span></div>
-          <div><time>Fri</time><span>CV parsed, scored 91 against the brief</span></div>
-        </div>
-      </div>
-      <div class="crm-conn"><span class="eyebrow">Connected</span>
-        <div class="crm-tools"><span>LinkedIn</span><span>Gmail</span><span>Outlook</span><span>Google Calendar</span><span>Zoom</span><span>Teams</span><span>Slack</span><span>Your ATS</span><span>Job boards</span><span>DocuSign</span><span>QuickBooks</span><span>Xero</span><span>Spreadsheets</span></div>
-      </div>
-    </div>
+ </section>
+ <section id="pricing" class="price-section">
+  <div class="wrap pricing">
+   <div class="price-copy"><p class="eyebrow">Pricing</p><h2>No build fee.<br><em>One monthly rate.</em></h2>
+    <p>A seat is one person using your system. Your monthly rate covers everything we build and maintain.</p>
+    <ul class="ticks"><li>Custom CRM, data migration, and integrations</li><li>AI workflows, outreach, and reporting</li><li>24/7 monitoring, support, and ongoing changes</li></ul>
+   </div>
+   <div class="calculator">
+    <div class="calc-top"><label for="count">Team size</label><div class="stepper"><button id="less" aria-label="Remove one seat">−</button><input id="count" type="number" min="1" max="9999" value="8" aria-label="Seats"><button id="more" aria-label="Add one seat">+</button></div></div>
+    <input id="seats" type="range" min="1" max="50" value="8" aria-label="Adjust team size">
+    <div class="ranges"><span>1 seat</span><span>50+ seats</span></div>
+    <div class="total" aria-live="polite"><strong id="amount">$3,200</strong><span>/ month</span></div>
+    <p id="formula">8 seats at $400 per seat</p>
+    <div class="tiers"><button data-seats="1">1–4 seats<b>$500</b></button><button data-seats="5">5–15 seats<b>$400</b></button><button data-seats="16">16+ seats<b>$350</b></button></div>
+    <a class="btn blue" href="https://calendar.app.google/Ekydx6XUnrUcvtT69" target="_blank" rel="noopener"><svg><use href="#cal"/></svg>Book a call</a>
+    <p class="fine">AI and software usage is billed separately at cost.</p><button class="text-btn" data-request="pricing">Ask about my team</button>
+   </div>
   </div>
-</section>
-
-<section class="s" id="start">
-  <div class="wrap">
-    <div class="s-head">
-      <span class="eyebrow">How we work</span>
-      <h2 class="h2">From first call to live, <span class="accent">no build fee.</span></h2>
-      <p class="lead">You tell us how the firm runs. We build it, connect it and keep it running.</p>
-    </div>
-    <div class="steps timeline">
-      <div class="stepcard"><span class="n">Kickoff</span><h3 class="h3">Tell us how you work</h3><p class="body">Your searches or engagements, your tools, and what slows the team down.</p></div>
-      <div class="stepcard"><span class="n">Build · included</span><h3 class="h3">We build and connect it</h3><p class="body">Your CRM and workflows, tested and plugged into your tools. Your data moved over.</p></div>
-      <div class="stepcard"><span class="n">Go live</span><h3 class="h3">Your team starts using it</h3><p class="body">Nothing new to learn beyond your own CRM. Watched by us around the clock.</p></div>
-      <div class="stepcard"><span class="n">Every month</span><h3 class="h3">We run it and improve it</h3><p class="body">Fixes, changes and new ideas, with a report in dollars and hours.</p></div>
-    </div>
+ </section>
+ <section class="wrap questions" id="faq">
+  <div><p class="eyebrow">FAQ</p><h2>Good <em>questions.</em></h2></div>
+  <div class="answers">
+   <details><summary>Can we keep our current CRM or ATS?</summary><p>Yes. We can build around the systems you already use or migrate your data to a custom CRM. We’ll work out which approach fits on our first call.</p></details>
+   <details><summary>Who owns the data?</summary><p>Your firm owns its data, content, and workflow outputs. You can export your records at any time. We delete our copy on request or within 30 days of the engagement ending.</p></details>
+   <details><summary>Can we change the number of seats?</summary><p>Yes. Add or remove seats at the start of any month. The rate for your new team size applies to every seat. You can cancel with 30 days’ notice.</p></details>
+   <details><summary>What costs extra?</summary><p>We bill AI and software usage at cost and share the expected amount before we start. WhatsApp outreach is an optional add-on we quote separately.</p></details>
+   <details id="projects"><summary>Can you build a one-off project?</summary><p>Yes. We also build internal tools, client portals, searchable libraries, and dashboards for a fixed quote. <button class="inline" data-request="project">Tell us what you need</button> and we’ll scope it with you.</p></details>
   </div>
-</section>
-
-<section class="s canvas" id="plans">
-  <div class="wrap">
-    <div class="teaser">
-      <div><span class="eyebrow">Pricing</span><h2 class="h2">No build fee. <span class="accent">From $350 a seat a month.</span></h2><p class="lead">Building, support, changes and maintenance all included. The more seats, the less each one costs.</p><p class="per-job-line">Looking for something else, or more specific? We consult and quote per job. <a href="/contact/">Get a quote</a></p></div>
-      <a class="btn btn-ink btn-lg" href="/pricing/">See pricing<svg><use href="#i-arrow"/></svg></a>
-    </div>
-  </div>
-</section>
-
-<section class="closing">
-  <div class="wrap">
-    <div class="closer">
-      <h2 class="h2">What would you build <span class="accent">if your firm had an AI team?</span></h2>
-      <p>Tell us how your firm works, or let us propose it. No build fee, just a monthly retainer per seat.</p>
-      <form class="contact" id="contact" action="/api/enquiry" method="post" novalidate>
-        <div class="f-grid">
-          <label>Name<input name="name" autocomplete="name" required maxlength="120"></label>
-          <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
-          <label>Company<input name="company" autocomplete="organization" maxlength="160"></label>
-          <label>Company size<select name="size"><option value="">Choose…</option><option>1–10</option><option>11–50</option><option>51–200</option><option>201–1,000</option><option>1,000+</option></select></label>
-          <label class="wide">What do you want built?<textarea name="message" rows="4" required maxlength="5000" placeholder="Your CRM, sourcing, scheduling, timesheets, or the work that eats your week. Not sure yet? Tell us about the firm."></textarea></label>
-          <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-        </div>
-        <div class="f-foot">
-          <button type="submit" class="btn btn-ink btn-lg">Send<svg><use href="#i-arrow"/></svg></button>
-          <p class="f-status" id="contact-status" role="status" aria-live="polite">We reply within one business day.</p>
-        </div>
-      </form>
-      <p class="or">Prefer to talk? <a href="https://calendar.app.google/Ekydx6XUnrUcvtT69">Book the kickoff call</a> or email <a href="mailto:azi@trygroundworksolutions.com">azi@trygroundworksolutions.com</a></p>
-    </div>
-  </div>
-</section>
+ </section>
+ <section class="contact" id="contact">
+  <h2>What should we <em>build for you?</em></h2>
+  <div class="actions"><a class="btn blue" href="https://calendar.app.google/Ekydx6XUnrUcvtT69" target="_blank" rel="noopener"><svg><use href="#cal"/></svg>Book a call</a><button class="btn glass" data-request="footer"><svg><use href="#mail"/></svg>Tell us about it</button></div>
+ </section>
 </main>
-
 <footer>
-  <div class="wrap">
-    <div class="foot">
-      <div class="foot-brand">
-        <a class="logo" href="/"><span class="logo-mark"><svg><use href="#i-root"/></svg></span>groundwork</a>
-        <p>The AI engineering team for consulting and recruiting firms. Custom CRMs and workflows, built, connected and run 24/7.</p>
-      </div>
-      <div class="foot-cols">
-        <nav aria-label="For firms"><b>For firms</b><a href="/recruiting/">Recruiting &amp; search</a><a href="/consulting/">Consulting &amp; advisory</a><a href="/sales/">Sales outreach</a></nav>
-        <nav aria-label="Product"><b>What we build</b><a href="/custom-crm/">Custom CRM</a><a href="/custom-build/">Workflows</a><a href="/pricing/">Pricing</a></nav>
-        <nav aria-label="Company"><b>Company</b><a href="/about/">About</a><a href="/contact/">Contact</a><a href="https://calendar.app.google/Ekydx6XUnrUcvtT69">Book a call</a></nav>
-      </div>
-    </div>
-    <p class="copy">© 2026 Groundwork Solutions LLC</p>
-  </div>
+ <div class="wrap foot"><div><a class="brand" href="/"><img src="/assets/groundwork.svg" alt="">groundwork</a><p>© 2026 Groundwork Solutions LLC</p></div>
+ <div><b>Solutions</b><a href="/recruiting/">Recruiting</a><a href="/consulting/">Consulting</a><a href="/sales/">Sales outreach</a></div>
+ <div><b>Company</b><a href="#about">About</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="/privacy/">Privacy</a></div>
+ <div><b>Get in touch</b><a href="mailto:azi@trygroundworksolutions.com">azi@trygroundworksolutions.com</a><a href="#ask">Send a message</a><a href="https://calendar.app.google/Ekydx6XUnrUcvtT69" target="_blank" rel="noopener">Book a call</a></div></div>
 </footer>
-
-<script src="script.js"></script>
+<dialog id="lab" aria-labelledby="lab-title">
+ <div class="lab-top"><h2 id="lab-title"><img src="/assets/groundwork.svg" alt="">Workflow playground</h2><button class="close" aria-label="Close workflow playground"><svg><use href="#close"/></svg></button></div>
+ <div class="lab-body">
+  <div class="switcher" role="group" aria-label="Choose a workflow"><button data-flow="0">Recruiting</button><button data-flow="1">Consulting</button><button data-flow="2">Sales</button></div>
+  <div id="flowTitle"></div><div id="track"></div>
+  <div id="stage" aria-live="polite" aria-atomic="true"></div>
+ </div>
+ <div class="lab-footer"><span>Simulation only. Nothing is sent.</span><button class="text-btn" id="reset"><svg><use href="#restart"/></svg>Restart</button></div>
+</dialog>
+<dialog id="inquiry" aria-labelledby="form-title">
+ <div class="lab-top"><h2 id="form-title">Tell us about your project</h2><button class="close" aria-label="Close project form"><svg><use href="#close"/></svg></button></div>
+ <form id="brief" action="/api/enquiry" method="post">
+  <p id="explain"></p>
+  <label>Name<input name="name" autocomplete="name" required maxlength="120" placeholder="Jane Smith"></label>
+  <label>Work email<input name="email" type="email" required autocomplete="email" autocapitalize="none" inputmode="email" maxlength="180" placeholder="jane@yourfirm.com"></label>
+  <fieldset id="sizeBox"><legend></legend>
+   <div class="chips"><label><input type="radio" name="size" value="Just me"><span>Just me</span></label><label><input type="radio" name="size" value="2 to 5"><span>2 to 5</span></label><label><input type="radio" name="size" value="6 to 20"><span>6 to 20</span></label><label><input type="radio" name="size" value="21 or more"><span>21 or more</span></label></div>
+   <p class="notfirm"> <button type="button" class="inline" id="notFirm">This isn’t for you yet.</button></p>
+  </fieldset>
+  <label><span id="need"></span><textarea name="brief" rows="2" required minlength="3" maxlength="600"></textarea></label>
+  <input type="text" name="website" tabindex="-1" autocomplete="off" hidden>
+  <div role="alert" id="error" hidden></div>
+  <button type="submit" class="btn blue" id="submitLead">Send request</button>
+  <small>No call, no card. We reply within one business day.</small>
+ </form>
+ <div id="saved" hidden>
+  <div class="ok"><svg><use href="#check"/></svg></div><h3 id="savedTitle">Got it.</h3>
+  <p id="savedText"></p>
+  <a class="btn blue" id="savedBook" href="https://calendar.app.google/Ekydx6XUnrUcvtT69" target="_blank" rel="noopener"><svg><use href="#cal"/></svg>Book a call</a>
+ </div>
+</dialog>
 </body>
 </html>

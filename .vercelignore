@@ -3,3 +3,6 @@ README.md
 build.js
 dist/
 _variants/
+_old-site/
+site/
+site.js
