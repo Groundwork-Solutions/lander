@@ -1,7 +1,7 @@
 /* Builds every page of the site from one design (2026-12-20, the mountain redesign Azi picked).
 
    Run after any change to the words or the design:   node site.js
-   Writes index.html, recruiting/, consulting/, sales/ and privacy/ (committed; Vercel serves them as they are).
+   Writes index.html, recruiting/, consulting/, sales/, ai-consulting/ and privacy/ (committed; Vercel serves them as they are).
 
      site/template.html   the page: header, sections, pricing, questions, forms, footer
      PAGES below          what differs per page: headline, buttons, the form's question
@@ -84,3 +84,17 @@ const inner = fill('privacy', { ...PAGES.home, TITLE: 'Privacy policy · Groundw
   .replace('<header id="topbar">', '<header id="topbar" class="scrolled">')
   .replace(/href="#(about|pricing|faq|ask)"/g, 'href="/#$1"');
 write('privacy', inner);
+
+// AI consulting (2026-12-24, Azi: "add consulting to the website and a quote for it"): its own design and quote builder.
+//   site/ai-consulting.html  what goes inside <main>     ai-consulting.css / ai-consulting.js  its looks and the quote builder
+// Same head, header and footer; no home demo (app.js) and no form windows. The quote form sends to /api/enquiry like the rest.
+const aic = fill('ai-consulting', { ...PAGES.home, TEAM: 1,
+  TITLE: 'AI consulting with fixed prices · Groundwork Solutions',
+  DESC: 'We map how your firm works, show where the hours and money go, and build the fix. Strategy session $300, audit and roadmap $2,500, builds at a fixed quote.' })
+  .replace(/<main>[\s\S]*<\/main>/, () => `<main>\n${fs.readFileSync('site/ai-consulting.html', 'utf8').trim()}\n</main>`)
+  .replace(/<dialog[\s\S]*<\/dialog>\n/, '')
+  .replace('<script src="/app.js" defer></script>\n', '<script src="/ai-consulting.js" defer></script>\n')
+  .replace('<link rel="stylesheet" href="/site.css">', '<link rel="stylesheet" href="/site.css">\n<link rel="stylesheet" href="/ai-consulting.css">')
+  .replace('<a class="skip" href="#solutions">Skip to solutions</a>', '<a class="skip" href="#main-content">Skip to content</a>')
+  .replace(/href="#(about|pricing|faq|ask|process|projects)"/g, 'href="/#$1"');
+write('ai-consulting', aic);

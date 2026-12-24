@@ -5,20 +5,9 @@ const pic=name=>'<img src="/assets/'+name+'.svg" alt="">';
 const page=document.body.dataset.page, primary=Number(document.body.dataset.team);
 const flowNames=['recruiting','consulting','sales'];
 // Visits, clicks and form sends are counted by v.js (the /stats page); Meta leads by mp.js. Nothing to report here.
-const header=$('#topbar'),menu=$('.menu'),dropdown=$('#solutionsButton');
-function updateBar(){header.classList.toggle('scrolled',scrollY>42)}
-updateBar();addEventListener('scroll',updateBar,{passive:true});
-function toggleDrop(open){dropdown.setAttribute('aria-expanded',open);$('#choices').hidden=!open}
-function toggleNav(open){header.classList.toggle('expanded',open);menu.setAttribute('aria-expanded',open);menu.querySelector('use').setAttribute('href',open?'#close':'#menu');toggleDrop(false)}
-menu.onclick=e=>{e.stopPropagation();toggleNav(!header.classList.contains('expanded'))};
-dropdown.onclick=()=>toggleDrop($('#choices').hidden);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#choices').hidden){toggleDrop(false);dropdown.focus()}else if(header.classList.contains('expanded')){toggleNav(false);menu.focus()}}});
+// The header (scrolled bar, menu, Solutions drop-down) is in nav.js.
 document.addEventListener('click',e=>{
- if(!e.target.closest('.drop'))toggleDrop(false);
- if(header.classList.contains('expanded')&&(e.target.closest('a')||!e.target.closest('header')))toggleNav(false);
  if(e.target.closest('a[href="#projects"]'))$('#projects').open=true;
- const booking=e.target.closest('a[href*="calendar.app.google"]');
- if(booking)all('dialog[open]').forEach(d=>d.close()); // q.js asks its one question on the page, under any open window
  const trigger=e.target.closest('[data-demo]');
  if(trigger)start(Number(trigger.dataset.demo),trigger.closest('.route')?'app':trigger.closest('#preview')?'preview':'hero');
  const ask=e.target.closest('[data-request]');
