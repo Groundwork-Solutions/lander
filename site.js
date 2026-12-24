@@ -89,8 +89,8 @@ write('privacy', inner);
 //   site/ai-consulting.html  what goes inside <main>     ai-consulting.css / ai-consulting.js  its looks and the quote builder
 // Same head, header and footer; no home demo (app.js) and no form windows. The quote form sends to /api/enquiry like the rest.
 const aic = fill('ai-consulting', { ...PAGES.home, TEAM: 1,
-  TITLE: 'AI consulting with fixed prices · Groundwork Solutions',
-  DESC: 'We map how your firm works, show where the hours and money go, and build the fix. Strategy session $300, audit and roadmap $2,500, builds at a fixed quote.' })
+  TITLE: 'AI consulting at $120 an hour · Groundwork Solutions',
+  DESC: 'We map how your firm works, show where the hours and money go, and build the fix. $120 an hour, hours agreed up front: strategy session $120, audit and roadmap $2,400, builds quoted in hours.' })
   .replace(/<main>[\s\S]*<\/main>/, () => `<main>\n${fs.readFileSync('site/ai-consulting.html', 'utf8').trim()}\n</main>`)
   .replace(/<dialog[\s\S]*<\/dialog>\n/, '')
   .replace('<script src="/app.js" defer></script>\n', '<script src="/ai-consulting.js" defer></script>\n')

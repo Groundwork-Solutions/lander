@@ -60,19 +60,20 @@
       const back = round(cost * 0.6);
       const audit = cost >= 25000;
       const first = audit ? 'AI audit and roadmap' : 'Strategy session';
-      const price = audit ? 2500 : 300;
+      const price = audit ? 2400 : 120;
       const range = find('#aic-range');
       let build = '';
       range.hidden = !audit;
-      if (audit && back * 0.15 > 25000) {
+      // Builds are hours at $120 (Azi 2026-12-24): roughly 15-35% of what it saves a year, 40 to 200 hours.
+      const RATE = 120, five = n => Math.round(n / 5) * 5;
+      if (audit && 0.15 * back / RATE > 200) {
         build = 'Larger builds are quoted after the audit';
         range.textContent = build + '.';
       } else if (audit) {
-        const minimum = Math.max(5000, round(0.15 * back));
-        const low = money(minimum);
-        const high = money(Math.min(25000, Math.max(minimum + 3000, round(0.35 * back))));
-        build = low + ' to ' + high;
-        range.textContent = 'Builds for work this size usually land between ' + low + ' and ' + high + '. We fix the real price after the audit.';
+        const lowH = Math.max(40, five(0.15 * back / RATE));
+        const highH = Math.min(200, Math.max(lowH + 25, five(0.35 * back / RATE)));
+        build = lowH + ' to ' + highH + ' hours (' + money(lowH * RATE) + ' to ' + money(highH * RATE) + ')';
+        range.textContent = 'Builds for work this size usually take ' + build + '. We set the real hours after the audit.';
       } else {
         range.textContent = '';
       }
