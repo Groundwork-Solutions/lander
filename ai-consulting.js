@@ -142,6 +142,7 @@
         'Suggested first step: ' + q.first + ' (' + money(q.price) + ')'
       ];
       if (q.build) lines.push('Rough build range: ' + q.build);
+      lines.push('Keep it running: monthly price to quote with the build');
       lines.push('Notes: ' + (data.get('notes').trim() || 'None'));
       const body = {name, email, company:data.get('company').trim(), website:data.get('website'), message:lines.join('\n')};
       submit.disabled = true;
