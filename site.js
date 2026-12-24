@@ -90,7 +90,7 @@ write('privacy', inner);
 // Same head, header and footer; no home demo (app.js) and no form windows. The quote form sends to /api/enquiry like the rest.
 const aic = fill('ai-consulting', { ...PAGES.home, TEAM: 1,
   TITLE: 'AI consulting at $120 an hour · Groundwork Solutions',
-  DESC: 'We map how your firm works, show where the hours and money go, and build the fix. $120 an hour with an estimate up front: strategy session $120, audit and roadmap $5,000, builds billed by the hour.' })
+  DESC: 'We map how your firm works, show where the hours and money go, and build the fix. $120 an hour with an estimate up front: consulting from 10 hours ($1,200), audit and roadmap $5,000, builds billed by the hour.' })
   .replace(/<main>[\s\S]*<\/main>/, () => `<main>\n${fs.readFileSync('site/ai-consulting.html', 'utf8').trim()}\n</main>`)
   .replace(/<dialog[\s\S]*<\/dialog>\n/, '')
   .replace('<script src="/app.js" defer></script>\n', '<script src="/ai-consulting.js" defer></script>\n')

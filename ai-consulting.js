@@ -59,8 +59,8 @@
       const cost = round(team * weekly * rate * 48);
       const back = round(cost * 0.6);
       const audit = cost >= 50000; // a $5,000 audit only pays off on bigger problems
-      const first = audit ? 'AI audit and roadmap' : 'Strategy session';
-      const price = audit ? 5000 : 120;
+      const first = audit ? 'AI audit and roadmap' : 'Consulting, 10 hours';
+      const price = audit ? 5000 : 1200; // consulting: $120 an hour, 10-hour minimum (Azi 2026-12-24)
       const range = find('#aic-range');
       let build = '';
       range.hidden = !audit;
